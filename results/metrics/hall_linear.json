@@ -1,0 +1,16 @@
+{
+  "rho_kcal_per_kg": 9100.0,
+  "epsilon_kcal_per_kg_day": 22.0,
+  "time_constant_days": 413.6363636363636,
+  "half_time_days": 286.7108792316137,
+  "baseline_max_abs_change_kg": 0.0,
+  "initial_weight_kg": 105.0,
+  "initial_bmi_kg_per_m2": 35.49215792320173,
+  "restriction_kcal_per_day": -300.0,
+  "weight_change_at_day_180_kg": -4.811482037808486,
+  "weight_change_at_day_900_sustained_kg": -12.088437829583375,
+  "weight_change_at_day_900_released_kg": -0.8439566164710827,
+  "weight_regain_from_day_180_to_900_kg": 3.9675254213374034,
+  "equilibrium_change_under_restriction_kg": -13.636363636363637,
+  "max_abs_analytic_error_kg": 1.73050906937533e-10
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cibernetica"
+version = "0.1.0"
+description = "Modelli dinamici di bilancio energetico per Cibernetica Fisiologica"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+
+[project.optional-dependencies]
+dev = ["matplotlib==3.10.7", "pytest==8.4.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
