@@ -41,3 +41,32 @@ Il modello tipico della revisione FDA dà un picco a 2,95 giorni dopo una dose s
 Come confronto esterno, la monografia canadese riporta 155 ore di emivita, 119 nmol/L di picco e un’AUC settimanale corrispondente a 87,49 nmol/L di concentrazione media. La ricostruzione tipica dà 160,77 ore, 86,87 nmol/L di picco e 75,99 nmol/L di media. Servono serie temporali di concentrazione comparabili per una verifica predittiva esterna. [Monografia canadese, Tab. 7](https://pdf.hres.ca/dpd_pm/00075043.PDF).
 
 La prossima milestone è M05. La PK è stata verificata in isolamento e le ipotesi farmacodinamiche verranno sviluppate separatamente.
+
+## 18 novembre 2026 · iterazione M05–M06
+
+Base di sviluppo `8eacdff`, merge della PR #2 su `main`. L’integrazione riutilizza i bilanci di Hall, le equazioni PK e il solver a eventi di M04. Sono stati condivisi il calendario nominale, la ricostruzione del basale e la legge di salto per usare gli stessi ingressi e condizioni nei benchmark. I cinque esperimenti precedenti riproducono le metriche esistenti.
+
+### Farmacodinamica esplorativa
+
+La soppressione dell’apporto è coerente con gli studi ad libitum. Gli studi differiscono per finestra di osservazione e misurano pasti in laboratorio. Il trial di Tronieri mostra riduzione persistente dell’apporto al pranzo con attenuazione di alcune differenze soggettive a 40 e 60 settimane. La relazione tra concentrazione e guadagno di feedback resta un’ipotesi. PD0 è il caso più semplice, PD1 consente il confronto meccanicistico e PD2 resta subordinata a misure temporali dell’appetito rispetto all’esposizione. [Friedrichsen et al. 2021](https://doi.org/10.1111/dom.14280), [Blundell et al. 2017](https://doi.org/10.1111/dom.12932), [Tronieri et al. 2026](https://doi.org/10.1016/j.ajcnut.2026.101403).
+
+### Risultati delle simulazioni
+
+| Scenario | Risultato in kg |
+| --- | --- |
+| S01, nessuna dose | Peso e composizione in equilibrio. |
+| S02, schema nominale 68 settimane | Variazione del peso −17,43 con PD1/Emax. Nell’alternativa con deficit esogeno 500 kcal/giorno e soppressione farmacologica 800 kcal/giorno a $C_{\mathrm{ref}}$, −17,63. |
+| S03, 104 settimane | Peso −18,70 nel ramo lineare, −18,48 nel ramo non lineare con partizione originale e −17,43 con partizione modificata. Nei due rami non lineari la massa grassa varia di −14,33 e −10,03, la massa priva di grasso di −4,15 e −7,40. |
+| S04, dose omessa alla settimana 20 | Recupero funzionale di +7,17 tra la prima dose omessa e la settimana 68. Il guadagno ritorna a 95 kcal/(kg·giorno) e il peso finale è 0,29 kg sotto il basale. |
+| S05, confronto fra modelli | RMSE di 1,25 rispetto alla traiettoria di peso del modello fenomenologico di Hall. Analisi fra simulazioni. |
+| S06, PD0 e PD1 a 104 settimane | PD0/Emax −11,25, PD0/Hill −11,15, PD1/Emax −18,48, PD1/Hill −18,24. Tutte hanno la stessa soppressione a $C_{\mathrm{ref}}$. |
+
+L’equilibrio teorico lineare a concentrazione di riferimento fissata è −19,12 kg rispetto al basale, con polo −0,006296 giorno⁻¹. Il moltiplicatore settimanale della perturbazione di peso è 0,95679, calcolato dall’ultima settimana a PK periodica. Il peso varia ancora di −0,013 kg fra gli ultimi due campioni separati da una settimana. Variare le tolleranze da $(10^{-5},10^{-7})$ a $(10^{-11},10^{-13})$ modifica il peso nello scenario di sospensione al più di $4.27\times10^{-6}$ kg. Verificati anche equilibrio, riduzione a Hall, continuità agli eventi, positività e bilancio energetico. [Grafico](../results/figures/integrated_pkpd.png) · [Metriche](../results/metrics/integrated_pkpd.json).
+
+### Sensibilità locale e identificabilità
+
+Sono state usate soltanto undici osservazioni **sintetiche** del peso generato da PD1/Hill con partizione originale alle settimane 4–68. Il Jacobiano è calcolato con differenze centrate di passo 0,01 in coordinate logaritmiche per $EC_{50},n,P_\infty,\Delta k_\infty,C_{\mathrm{Forbes}}$. Le ampiezze asintotiche vengono perturbate indipendentemente e poi rimappate al riferimento. I valori singolari sono circa 55,96, 5,43, 2,12, 0,286 e 0,0348 kg per variazione logaritmica unitaria, con numero di condizionamento circa $1.61\times10^3$. Il coseno fra colonne è −0,999 per $EC_{50}$ e $P_\infty$, +0,971 per $P_\infty$ e $\Delta k_\infty$, +0,936 per $n$ e $\Delta k_\infty$. La direzione meno informativa ha una componente dominante sulla partizione.
+
+Per una concentrazione costante, il peso di equilibrio dipende da un rapporto tra soppressione e guadagno totale. Nel limite di esposizione bassa, $P\approx(P_\infty/EC_{50}^n)C^n$. Nel limite di saturazione il peso è poco informativo sulla forma della curva. Il rango numerico sul caso sintetico e i coseni descrivono una sensibilità locale. Non stimano la correlazione di parametri clinici né dimostrano identificabilità strutturale. Il confronto tra ipotesi resta aperto sui dati sperimentali.
+
+La prossima milestone è M07. La simulazione del washout verifica il funzionamento del sistema integrato e non usa le traiettorie cliniche di STEP 4 o STEP 1 Extension per stimare parametri.

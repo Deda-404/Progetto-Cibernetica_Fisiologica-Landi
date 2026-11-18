@@ -1,0 +1,320 @@
+{
+  "scope": "Exploratory simulations; STEP protocols supply nominal inputs, not fit data.",
+  "reference_concentration_nmol_per_l": 75.99126963660002,
+  "hypotheses": {
+    "PD0_Emax": {
+      "hill_coefficient": 1.0,
+      "ec50_nmol_per_l_exploratory": 56.99345222745002,
+      "p_infinity_kcal_per_day": 2275.0,
+      "delta_k_infinity_kcal_per_kg_day": 0.0
+    },
+    "PD0_Hill": {
+      "hill_coefficient": 2,
+      "ec50_nmol_per_l_exploratory": 56.99345222745002,
+      "p_infinity_kcal_per_day": 2031.25,
+      "delta_k_infinity_kcal_per_kg_day": 0.0
+    },
+    "PD1_Emax": {
+      "hill_coefficient": 1.0,
+      "ec50_nmol_per_l_exploratory": 56.99345222745002,
+      "p_infinity_kcal_per_day": 2275.0,
+      "delta_k_infinity_kcal_per_kg_day": 80.5
+    },
+    "PD1_Hill": {
+      "hill_coefficient": 2,
+      "ec50_nmol_per_l_exploratory": 56.99345222745002,
+      "p_infinity_kcal_per_day": 2031.25,
+      "delta_k_infinity_kcal_per_kg_day": 71.875
+    }
+  },
+  "PD2": "Deferred: current evidence does not isolate an appetite-specific effect delay.",
+  "S01": {
+    "end_week": 68.0,
+    "weight_change_kg": 0.0,
+    "concentration_nmol_per_l": 0.0,
+    "gain_kcal_per_kg_day": 95.0,
+    "fat_change_kg": 0.0,
+    "fat_free_change_kg": 0.0
+  },
+  "S02": {
+    "end_week": 68.0,
+    "weight_change_kg": -17.427205609314257,
+    "concentration_nmol_per_l": 59.27224385907467,
+    "gain_kcal_per_kg_day": 53.96110554307752,
+    "fat_change_kg": -13.508660303830151,
+    "fat_free_change_kg": -3.918545305484109
+  },
+  "S03": {
+    "nonlinear_original": {
+      "end_week": 104.0,
+      "weight_change_kg": -18.477952673635258,
+      "concentration_nmol_per_l": 59.27224385906181,
+      "gain_kcal_per_kg_day": 53.961105543081885,
+      "fat_change_kg": -14.33269037788249,
+      "fat_free_change_kg": -4.145262295752765
+    },
+    "nonlinear_adjusted_partition": {
+      "end_week": 104.0,
+      "weight_change_kg": -17.431598104154787,
+      "concentration_nmol_per_l": 59.27224385907465,
+      "gain_kcal_per_kg_day": 53.96110554307754,
+      "fat_change_kg": -10.02948288107158,
+      "fat_free_change_kg": -7.402115223083207
+    },
+    "linear": {
+      "end_week": 104.0,
+      "weight_change_kg": -18.70432815785503,
+      "concentration_nmol_per_l": 59.272243859071494,
+      "gain_kcal_per_kg_day": 53.961105543078595
+    }
+  },
+  "S04": {
+    "end_week": 68.0,
+    "weight_change_kg": -0.28941370765443253,
+    "concentration_nmol_per_l": 4.658956164098392e-14,
+    "gain_kcal_per_kg_day": 94.99999999999993,
+    "fat_change_kg": -0.2535064975437251,
+    "fat_free_change_kg": -0.03590721011070741,
+    "first_omitted_dose_day": 140,
+    "weight_regain_after_first_omission_kg": 7.169009216217333,
+    "gain_at_first_omission_kcal_per_kg_day": 54.30787931375789
+  },
+  "S05": {
+    "weight_rmse_vs_phenomenological_hall_kg": 1.2456924896763995,
+    "hall_end_weight_change_kg": -18.749265896886627,
+    "pkpd_end_weight_change_kg": -18.477952673635258
+  },
+  "S06": {
+    "PD0_Emax": {
+      "end_week": 104.0,
+      "weight_change_kg": -11.25302276231011,
+      "concentration_nmol_per_l": 59.27224385906183,
+      "gain_kcal_per_kg_day": 95.0,
+      "fat_change_kg": -8.877656049206415,
+      "fat_free_change_kg": -2.375366713103695
+    },
+    "PD0_Hill": {
+      "end_week": 104.0,
+      "weight_change_kg": -11.152105247984238,
+      "concentration_nmol_per_l": 59.27224385908565,
+      "gain_kcal_per_kg_day": 95.0,
+      "fat_change_kg": -8.83642764248399,
+      "fat_free_change_kg": -2.315677605500248
+    },
+    "PD1_Emax": {
+      "end_week": 104.0,
+      "weight_change_kg": -18.477952673635258,
+      "concentration_nmol_per_l": 59.27224385906181,
+      "gain_kcal_per_kg_day": 53.961105543081885,
+      "fat_change_kg": -14.33269037788249,
+      "fat_free_change_kg": -4.145262295752765
+    },
+    "PD1_Hill": {
+      "end_week": 104.0,
+      "weight_change_kg": -18.235648708850505,
+      "concentration_nmol_per_l": 59.27224385908365,
+      "gain_kcal_per_kg_day": 57.654300864525084,
+      "fat_change_kg": -14.21125061546893,
+      "fat_free_change_kg": -4.024398093381571
+    }
+  },
+  "lifestyle_allocation": {
+    "constant_deficit_kcal_per_day": 500.0,
+    "drug_suppression_at_reference_kcal_per_day": 800.0,
+    "week_68": {
+      "end_week": 68.0,
+      "weight_change_kg": -17.6295297663478,
+      "concentration_nmol_per_l": 59.27224385906616,
+      "gain_kcal_per_kg_day": 53.961105543080414,
+      "fat_change_kg": -13.645954480533238,
+      "fat_free_change_kg": -3.9835752858145597
+    }
+  },
+  "linear_stability": {
+    "no_drug_equilibrium_kg_and_pole_per_day": [
+      -0.0,
+      -0.010555555555555556
+    ],
+    "clamped_reference_equilibrium_kg_and_pole_per_day": [
+      -19.11764705882353,
+      -0.006296296296296296
+    ],
+    "final_week_linear_weight_multiplier": 0.9567894054082848,
+    "max_final_two_week_pk_profile_difference_nmol_per_l": 5.684341886080802e-14,
+    "final_week_weight_drift_kg": -0.013353173567736576
+  },
+  "solver_convergence": {
+    "rel_and_abs_tolerances_loose": [
+      1e-05,
+      1e-07
+    ],
+    "rel_and_abs_tolerances_tight": [
+      1e-11,
+      1e-13
+    ],
+    "max_abs_weight_difference_kg": 4.269732983175345e-06,
+    "max_abs_concentration_difference_nmol_per_l": 1.1739593404058724e-05
+  },
+  "weight_only_sensitivity_PD1_Hill": {
+    "data": "Synthetic weight only; no observations used.",
+    "parameter_order": [
+      "EC50",
+      "hill_coefficient",
+      "P_infinity",
+      "delta_k_infinity",
+      "C_Forbes"
+    ],
+    "nominal_parameters": [
+      56.99345222745002,
+      2.0,
+      2031.25,
+      71.875,
+      10.4
+    ],
+    "sample_weeks": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60,
+      68
+    ],
+    "finite_difference_log_step": 0.01,
+    "jacobian_kg_per_log_parameter": [
+      [
+        0.13601781145595737,
+        0.2930686500825175,
+        -0.06884507716691246,
+        -0.00013306377510957645,
+        -0.006057583782848042
+      ],
+      [
+        0.671347781585041,
+        0.9919865697838759,
+        -0.3519050138230284,
+        -0.003288931996081601,
+        -0.030950883992630907
+      ],
+      [
+        2.228294365183814,
+        1.892163484779985,
+        -1.3105794058539288,
+        -0.04413267382687991,
+        -0.11391740663100336
+      ],
+      [
+        4.5503078036546185,
+        1.7897023895038444,
+        -3.294960639463085,
+        -0.26814759044455627,
+        -0.2861603071629304
+      ],
+      [
+        6.58756457358578,
+        0.7023452116442286,
+        -5.895308326729776,
+        -0.8334634505530403,
+        -0.5071327912425261
+      ],
+      [
+        9.940685751292477,
+        -0.8929930277325582,
+        -9.700832158332418,
+        -2.30408156725872,
+        -0.7112685090447712
+      ],
+      [
+        12.7392569170091,
+        -2.134055461493034,
+        -12.392030221747774,
+        -3.929326734549221,
+        -0.6681319705464261
+      ],
+      [
+        14.998573795161008,
+        -3.0949016507562987,
+        -14.279573225118725,
+        -5.489278819548815,
+        -0.4961762564654748
+      ],
+      [
+        16.77526230814479,
+        -3.8257006434271545,
+        -15.584993798286462,
+        -6.87257123971321,
+        -0.27153510332666997
+      ],
+      [
+        18.14471307731864,
+        -4.373632509962988,
+        -16.477336082017757,
+        -8.038816481356292,
+        -0.03989138654461044
+      ],
+      [
+        19.184283441286,
+        -4.779931649414948,
+        -17.081609870086822,
+        -8.988555380086893,
+        0.17427224121888685
+      ]
+    ],
+    "column_cosine": [
+      [
+        1.0000000000000002,
+        -0.8569628980363421,
+        -0.9989180047504064,
+        -0.9729964489068554,
+        -0.5925247049504989
+      ],
+      [
+        -0.8569628980363421,
+        1.0000000000000002,
+        0.866347788904688,
+        0.9355291344453196,
+        0.24860560621767042
+      ],
+      [
+        -0.9989180047504064,
+        0.866347788904688,
+        0.9999999999999999,
+        0.9711586383786138,
+        0.6078496642412332
+      ],
+      [
+        -0.9729964489068554,
+        0.9355291344453196,
+        0.9711586383786138,
+        1.0,
+        0.40319325478876006
+      ],
+      [
+        -0.5925247049504989,
+        0.24860560621767042,
+        0.6078496642412332,
+        0.40319325478876006,
+        1.0
+      ]
+    ],
+    "singular_values_kg_per_log_parameter": [
+      55.9573899028482,
+      5.432066186444827,
+      2.1233898136283322,
+      0.28554885311019673,
+      0.034796785896120945
+    ],
+    "condition_number": 1608.1194990220686,
+    "weakest_parameter_direction": [
+      -0.13821485350734108,
+      0.039751855535053365,
+      -0.2615786461885006,
+      0.1978890357427719,
+      0.9336664209676021
+    ]
+  }
+}

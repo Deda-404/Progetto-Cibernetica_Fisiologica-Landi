@@ -17,6 +17,8 @@ from cibernetica.metabolism import (
     LEAN_ENERGY_KCAL_PER_KG,
     LEAN_SYNTHESIS_KCAL_PER_KG,
     THERMIC_EFFECT_FRACTION,
+    LinearParameters,
+    alpha_from_density,
 )
 
 GLYCOGEN_ENERGY_KCAL_PER_KG = 17600 / KJ_PER_KCAL
@@ -79,6 +81,25 @@ class HallMetabolism:
     def initial_state(self) -> NDArray[np.float64]:
         """Return the state at baseline energy balance."""
         return np.array([self.baseline_fat_kg, 0.0, self.baseline_glycogen_kg, 0.0, 0.0])
+
+    @classmethod
+    def from_linear_coefficients(
+        cls, parameters: LinearParameters, weight_kg: float, pal: float,
+    ) -> "HallMetabolism":
+        """Reconstruct the Hall benchmark baseline from eq. 8 and 12–13."""
+        pal_factor = (1 - THERMIC_EFFECT_FRACTION) * pal - 1
+        if not isfinite(pal_factor) or pal_factor <= 0:
+            raise ValueError("PAL must imply positive expenditure after the thermic effect.")
+        remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
+        alpha = alpha_from_density(parameters.rho_kcal_per_kg)
+        activity = parameters.epsilon_kcal_per_kg_day * remaining_intake - (
+            FAT_EE_KCAL_PER_KG_DAY + alpha * LEAN_EE_KCAL_PER_KG_DAY
+        ) / (1 + alpha)
+        baseline_energy = activity * weight_kg * pal / pal_factor
+        return cls(
+            weight_kg, FORBES_KG / alpha,
+            Diet(baseline_energy, 0.5 * baseline_energy), activity,
+        )
 
     def weight_kg(self, state: NDArray[np.float64]) -> NDArray[np.float64] | np.float64:
         """Return whole-body mass from one state or a stack with states along axis 0."""

@@ -11,32 +11,25 @@ import numpy as np
 from scipy.integrate import simpson
 
 from cibernetica.pk import (
-    Dose,
     PKParameters,
     SEMAGLUTIDE_MOLAR_MASS_G_PER_MOL,
     analytic_pk,
     simulate_pk,
 )
+from cibernetica.scenarios import (
+    DAYS_PER_WEEK,
+    MAINTENANCE_DOSE_MG,
+    STEP_4_RUN_IN_WEEKS as RUN_IN_WEEKS,
+    STEP_TREATMENT_WEEKS as TOTAL_WEEKS,
+    nominal_step_doses as study_doses,
+)
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-DAYS_PER_WEEK = 7
-RUN_IN_WEEKS = 20
-TOTAL_WEEKS = 68
-MAINTENANCE_DOSE_MG = 2.4
 OBSERVED_FILE = (
     Path(__file__).resolve().parents[1] / "data/processed/semaglutide_pk_observed_summary.csv"
 )
-
-
-def study_doses(weeks: int) -> list[Dose]:
-    """Generate the nominal weekly injections from the STEP 4 protocol."""
-    escalation_mg = (0.25, 0.5, 1.0, 1.7, MAINTENANCE_DOSE_MG)
-    return [
-        Dose(week * DAYS_PER_WEEK, escalation_mg[min(week // 4, 4)])
-        for week in range(weeks)
-    ]
 
 
 def run(output_dir: Path) -> dict[str, dict[str, float]]:

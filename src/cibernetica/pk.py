@@ -1,6 +1,6 @@
 """Subcutaneous semaglutide PK with first-order absorption and elimination."""
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from math import isfinite, log
 
@@ -91,11 +91,13 @@ def _sample_days(times_days: ArrayLike) -> NDArray[np.float64]:
     return times
 
 
-def simulate_pk(
-    parameters: PKParameters, times_days: ArrayLike, doses: Sequence[Dose],
-) -> PKTrajectory:
-    """Integrate drug-free initial states, with post-dose values at event times."""
-    times = _sample_days(times_days)
+def _integrate_dose_events(
+    parameters: PKParameters, times: NDArray[np.float64], doses: Sequence[Dose],
+    initial_state: NDArray[np.float64],
+    rates: Callable[[NDArray[np.float64]], NDArray[np.float64]],
+    *, rtol: float = 1e-10, atol: float = 1e-13,
+) -> NDArray[np.float64]:
+    """Integrate between injections, applying each jump to the depot at index zero."""
     horizon = float(times[-1])
     events = {0.0: 0.0, horizon: 0.0}
     for dose in doses:
@@ -103,27 +105,36 @@ def simulate_pk(
             events[dose.day] = events.get(dose.day, 0.0) + dose.amount_mg
 
     boundaries = sorted(events)
-    state = np.zeros(2)
-    amounts = np.empty((2, times.size))
+    state = initial_state.copy()
+    samples = np.empty((state.size, times.size))
 
     def derivative(_time: float, values: NDArray[np.float64]) -> NDArray[np.float64]:
-        return parameters.rates(values)
+        return rates(values)
 
     for start, end in zip(boundaries[:-1], boundaries[1:], strict=True):
         state[0] += events[start]
         solution = solve_ivp(
             derivative, (start, end), state, method="DOP853", dense_output=True,
-            rtol=1e-10, atol=1e-13,
+            rtol=rtol, atol=atol,
             max_step=1 / max(parameters.absorption_per_day, parameters.elimination_per_day),
         )
         if not solution.success or solution.sol is None:
             raise RuntimeError(f"PK integration failed: {solution.message}")
         first, last = np.searchsorted(times, [start, end])
         if first < last:
-            amounts[:, first:last] = solution.sol(times[first:last])
+            samples[:, first:last] = solution.sol(times[first:last])
         state = solution.y[:, -1].copy()
     state[0] += events[horizon]
-    amounts[:, -1] = state
+    samples[:, -1] = state
+    return samples
+
+
+def simulate_pk(
+    parameters: PKParameters, times_days: ArrayLike, doses: Sequence[Dose],
+) -> PKTrajectory:
+    """Integrate drug-free initial states, with post-dose values at event times."""
+    times = _sample_days(times_days)
+    amounts = _integrate_dose_events(parameters, times, doses, np.zeros(2), parameters.rates)
     return PKTrajectory(times, amounts[0], amounts[1], amounts[1] / parameters.apparent_volume_l)
 
 

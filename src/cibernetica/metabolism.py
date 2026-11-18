@@ -20,6 +20,19 @@ THERMIC_EFFECT_FRACTION = 0.10
 ADAPTIVE_THERMOGENESIS_FRACTION = 0.14
 
 
+def alpha_from_density(rho_kcal_per_kg: float) -> float:
+    """Invert Lancet Webappendix eq. 12 for the local lean-to-fat slope."""
+    remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
+    mean_tissue_energy = rho_kcal_per_kg * remaining_intake
+    fat_total = FAT_ENERGY_KCAL_PER_KG + FAT_SYNTHESIS_KCAL_PER_KG
+    lean_total = LEAN_ENERGY_KCAL_PER_KG + LEAN_SYNTHESIS_KCAL_PER_KG
+    if not lean_total < mean_tissue_energy < fat_total:
+        raise ValueError("Effective energy density must imply a positive finite partition slope.")
+    return (fat_total - mean_tissue_energy) / (
+        mean_tissue_energy - LEAN_ENERGY_KCAL_PER_KG - LEAN_SYNTHESIS_KCAL_PER_KG
+    )
+
+
 @dataclass(frozen=True)
 class LinearParameters:
     """Effective energy density (kcal/kg) and weight response (kcal/kg/day)."""

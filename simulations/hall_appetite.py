@@ -10,47 +10,17 @@ from scipy.integrate import solve_ivp
 
 from cibernetica.appetite import AppetiteFeedback, InterventionRamp
 from cibernetica.hall_nonlinear import Diet, HallMetabolism
-from cibernetica.metabolism import (
-    ADAPTIVE_THERMOGENESIS_FRACTION,
-    FAT_EE_KCAL_PER_KG_DAY,
-    FAT_ENERGY_KCAL_PER_KG,
-    FAT_SYNTHESIS_KCAL_PER_KG,
-    FORBES_KG,
-    LEAN_EE_KCAL_PER_KG_DAY,
-    LEAN_ENERGY_KCAL_PER_KG,
-    LEAN_SYNTHESIS_KCAL_PER_KG,
-    THERMIC_EFFECT_FRACTION,
-    LinearParameters,
-)
+from cibernetica.metabolism import LinearParameters
+from cibernetica.metabolism import alpha_from_density as alpha_from_density
+from cibernetica.scenarios import HALL_2024_PAL, STEP_1_BASELINE_WEIGHT_KG
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 
-def alpha_from_density(rho_kcal_per_kg: float) -> float:
-    """Invert Lancet Webappendix eq. 12 for the local lean-to-fat slope."""
-    remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
-    mean_tissue_energy = rho_kcal_per_kg * remaining_intake
-    return (
-        FAT_ENERGY_KCAL_PER_KG + FAT_SYNTHESIS_KCAL_PER_KG - mean_tissue_energy
-    ) / (
-        mean_tissue_energy - LEAN_ENERGY_KCAL_PER_KG - LEAN_SYNTHESIS_KCAL_PER_KG
-    )
-
-
 def reconstruct_baseline(parameters: LinearParameters) -> HallMetabolism:
     """Infer the nonlinear baseline from the published local coefficients."""
-    remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
-    alpha = alpha_from_density(parameters.rho_kcal_per_kg)
-    activity = parameters.epsilon_kcal_per_kg_day * remaining_intake - (
-        FAT_EE_KCAL_PER_KG_DAY + alpha * LEAN_EE_KCAL_PER_KG_DAY
-    ) / (1 + alpha)
-    weight = 105.4  # STEP 1, Table 1, semaglutide group.
-    pal = 1.65  # Hall (2024), Methods.
-    baseline_energy = activity * weight * pal / ((1 - THERMIC_EFFECT_FRACTION) * pal - 1)
-    return HallMetabolism(
-        weight, FORBES_KG / alpha, Diet(baseline_energy, 0.5 * baseline_energy), activity,
-    )
+    return HallMetabolism.from_linear_coefficients(parameters, STEP_1_BASELINE_WEIGHT_KG, HALL_2024_PAL)
 
 
 def run(output_dir: Path) -> dict[str, float]:
