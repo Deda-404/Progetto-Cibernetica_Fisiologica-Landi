@@ -27,15 +27,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 
-def reconstruct_baseline(parameters: LinearParameters) -> HallMetabolism:
-    """Infer the nonlinear baseline from the published local coefficients."""
+def alpha_from_density(rho_kcal_per_kg: float) -> float:
+    """Invert Lancet Webappendix eq. 12 for the local lean-to-fat slope."""
     remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
-    mean_tissue_energy = parameters.rho_kcal_per_kg * remaining_intake
-    alpha = (
+    mean_tissue_energy = rho_kcal_per_kg * remaining_intake
+    return (
         FAT_ENERGY_KCAL_PER_KG + FAT_SYNTHESIS_KCAL_PER_KG - mean_tissue_energy
     ) / (
         mean_tissue_energy - LEAN_ENERGY_KCAL_PER_KG - LEAN_SYNTHESIS_KCAL_PER_KG
     )
+
+
+def reconstruct_baseline(parameters: LinearParameters) -> HallMetabolism:
+    """Infer the nonlinear baseline from the published local coefficients."""
+    remaining_intake = 1 - THERMIC_EFFECT_FRACTION - ADAPTIVE_THERMOGENESIS_FRACTION
+    alpha = alpha_from_density(parameters.rho_kcal_per_kg)
     activity = parameters.epsilon_kcal_per_kg_day * remaining_intake - (
         FAT_EE_KCAL_PER_KG_DAY + alpha * LEAN_EE_KCAL_PER_KG_DAY
     ) / (1 + alpha)

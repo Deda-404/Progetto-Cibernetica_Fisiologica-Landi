@@ -1,0 +1,14 @@
+quantity,week,change_pct,x_px,y_center_px
+weight,0,0.0,24,34
+weight,4,-2.5,50,55.5
+weight,8,-4.4,75,72
+weight,12,-6.3,101,89
+weight,16,-8.2,128,105.5
+weight,20,-10.2,153,122.5
+weight,28,-12.5,205,142.5
+weight,36,-14.1,256,157
+weight,44,-15.6,308,170
+weight,52,-16.7,359,179
+weight,60,-17.1,410,182.5
+weight,68,-17.4,462,185
+fat_mass,68,-22.8,462,232.5

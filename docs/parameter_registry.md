@@ -24,8 +24,26 @@ Fonti e DOI nel [registro bibliografico](scientific_references.md). I valori son
 | $\rho,\ \varepsilon$ | 10 800 kcal/kg, 19 kcal/(kg·giorno) | Hall 2024, Tab. 1, stessa colonna. $\rho$ convertita da 10,8 kcal/g. |
 | $W_0,PAL$ | 105,4 kg, 1,65 | Peso medio del braccio semaglutide di STEP 1, Tab. 1, e PAL medio assunto da Hall 2024, Methods. |
 | $F_0,\delta,EI_0$ | 45,39 kg, 7,81 kcal/(kg·giorno), 2802 kcal/giorno | Ricostruiti invertendo le eq. 12–13 e usando eq. 8 del Lancet con $\rho,\varepsilon$ tabulati da Hall 2024. Stime di ricostruzione basate su valori arrotondati. |
-| $CI/EI,\Delta Na$ | 0,50, 0 mg/giorno | Ipotesi di ricostruzione per Fig. 1G. I dati disponibili non specificano questi ingressi. |
+| $CI/EI,\Delta Na$ | 0,50, 0 mg/giorno | Ipotesi di ricostruzione per Fig. 1G–H. La sensibilità usa $CI=CI_0$ come alternativa a $CI/EI$ costante. |
+| $k,P_0,P_{\max},T$ modificati | 31 kcal/(kg·giorno), 535 e 1040 kcal/giorno, 112 giorni | Hall 2024, Results e Tab. 1, partizione modificata. |
+| $\rho_{\mathrm{mod}},\varepsilon_{\mathrm{mod}}$ | 8800 kcal/kg, 24 kcal/(kg·giorno) | Hall 2024, Tab. 1, partizione modificata. |
+| $C_{\mathrm{Forbes,mod}}/C_{\mathrm{Forbes}}$ | 2,756 nel caso ricostruito, 3 nel controllo nominale | Il primo valore deriva dall’inversione dell’eq. 12 del Lancet sulle due densità riportate da Hall 2024 a $F_0$ fisso. Hall descrive una variazione di circa tre volte. Il coefficiente esatto della simulazione dell’autore rimane ignoto. |
+| $\Delta\rho,\Delta\varepsilon$ | ±50 kcal/kg, ±0,5 kcal/(kg·giorno) | Griglia di sensibilità ricavata da metà dell’ultima cifra mostrata in Tab. 1. Ipotesi di arrotondamento convenzionale, senza stima statistica. |
+| $W_{0,\mathrm{DXA}}$ | 98,3 kg | STEP 1, Supplementary Appendix, Tab. S1, sottogruppo DXA del braccio semaglutide. Usato solo nella verifica fra pannelli come peso di riferimento alternativo. |
 
-Nella Tab. 1 del PDF locale di Hall 2024 l’intestazione delle due colonne riporta 2,5 mg, mentre Methods/Results e Fig. 1G–H descrivono 2,4 mg. La simulazione usa i coefficienti della colonna con partizione di base. Il profilo $P(t)$ è espresso in kcal/giorno; la futura sequenza di somministrazioni sarà presa dai protocolli clinici.
+Nella Tab. 1 del PDF locale di Hall 2024 l’intestazione delle due colonne riporta 2,5 mg, mentre Methods/Results e Fig. 1G–H descrivono 2,4 mg. I coefficienti delle due colonne appartengono al modello fenomenologico con $P(t)$ espresso in kcal/giorno. Gli eventi in mg del sottosistema PK derivano dal protocollo STEP 4.
 
-I parametri PK e PD verranno registrati con popolazione di riferimento, convenzione di biodisponibilità e incertezza. I guadagni e le magnitudini di Hall 2024 sono fit fenomenologici e richiedono un’ipotesi di collegamento all’esposizione.
+## Farmacocinetica
+
+La [revisione FDA, riferimento 5098541, §4.1.1, Tab. 4.1.4](https://www.fda.gov/media/166020/download?attachment=) stima congiuntamente su STEP 1 e STEP TEENS i parametri di un modello a compartimento sistemico unico. Il profilo tipico fissa le covariate al riferimento del modello di popolazione (100 kg, donna, non ispanica, normoglicemica). Gli intervalli riportano l’incertezza dei parametri stimati nella fonte.
+
+| Simbolo | Valore | Provenienza |
+| --- | --- | --- |
+| $k_a$ | 0,0331 h⁻¹ (IC 95% 0,023–0,043) = 0,7944 giorno⁻¹ | FDA Tab. 4.1.4, tasso di assorbimento sottocutaneo. |
+| $CL_{\mathrm{app}}$ | 0,0457 L/h (0,045–0,047) = 1,0968 L/giorno | FDA Tab. 4.1.4, clearance apparente. |
+| $V_{\mathrm{app}}$ | 10,6 L (10–11,2) | FDA Tab. 4.1.4, volume centrale apparente. |
+| $k_e$ | 0,10347 giorno⁻¹ | Derivato come rapporto fra clearance e volume apparenti. |
+| $M$ | 4113,6 g/mol | FDA §4.1.1, nota alla Fig. 4.1.6. Conversione $C_{\mathrm{nmol/L}}=10^6 C_{\mathrm{mg/L}}/M$. |
+| $D_j,\Delta t$ | 0,25 → 0,5 → 1,0 → 1,7 → 2,4 mg, ogni 7 giorni | [STEP 4, Methods ed eFig. 1](https://doi.org/10.1001/jama.2021.3224). Quattro dosi per livello prima di 2,4 mg. La randomizzazione segue 20 settimane di run-in. |
+
+Come confronto esterno, la [monografia canadese, §10.3 Tab. 7](https://pdf.hres.ca/dpd_pm/00075043.PDF) riporta 155 h di emivita, 119 nmol/L di picco allo stato stazionario e AUC di 14 698 nmol·h/L in 168 h. Sono dati riassuntivi di una coorte separata, trascritti in [data/processed](../data/processed/README.md). I guadagni e le magnitudini di Hall 2024 restano fit fenomenologici distinti dai parametri PK.

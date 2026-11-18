@@ -1,0 +1,29 @@
+{
+  "single_dose_theory": {
+    "peak_time_days": 2.950073082886754,
+    "elimination_half_life_days": 6.69890601197613,
+    "auc_2_4_mg_dose_mg_day_per_l": 2.1881838074398248
+  },
+  "repeated_dose_theory": {
+    "steady_state_mean_nmol_per_l": 75.99126963660001
+  },
+  "simulated_step_4_schedule": {
+    "last_injection_day_withdrawal": 133,
+    "first_omitted_injection_day": 140,
+    "concentration_at_first_omission_nmol_per_l": 58.259431959344674,
+    "concentration_seven_weeks_from_last_dose_nmol_per_l": 0.7582663023266832,
+    "final_continuation_week_mean_nmol_per_l": 75.99126351018727,
+    "final_continuation_week_peak_nmol_per_l": 86.8739227175233,
+    "final_continuation_week_trough_nmol_per_l": 59.272243859193665
+  },
+  "numerical_verification": {
+    "max_abs_error_central_scaled_mg": 1.3304823909265906e-10,
+    "max_abs_error_depot_mg": 1.1571821278977268e-10
+  },
+  "external_observed_reference": {
+    "half_life_hours": 155.0,
+    "steady_state_peak_nmol_per_l": 119.0,
+    "steady_state_auc_0_168h_nmol_hour_per_l": 14698.0,
+    "steady_state_mean_nmol_per_l_from_auc": 87.48809523809524
+  }
+}

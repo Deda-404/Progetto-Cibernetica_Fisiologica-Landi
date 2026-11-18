@@ -39,15 +39,17 @@ class LinearParameters:
 
     @classmethod
     def from_lancet(
-        cls, fat_mass_kg: float, activity_kj_per_kg_day: float
+        cls, fat_mass_kg: float, activity_kj_per_kg_day: float, *, forbes_kg: float = FORBES_KG,
     ) -> "LinearParameters":
         """Evaluate Hall et al. (2011), Webappendix equations 12 and 13."""
         if not isfinite(fat_mass_kg) or fat_mass_kg <= 0:
             raise ValueError("Baseline fat mass must be finite and positive.")
         if not isfinite(activity_kj_per_kg_day) or activity_kj_per_kg_day < 0:
             raise ValueError("Activity coefficient must be finite and nonnegative.")
+        if not isfinite(forbes_kg) or forbes_kg <= 0:
+            raise ValueError("Forbes coefficient must be finite and positive.")
 
-        alpha = FORBES_KG / fat_mass_kg
+        alpha = forbes_kg / fat_mass_kg
         beta = ADAPTIVE_THERMOGENESIS_FRACTION + THERMIC_EFFECT_FRACTION
         rho = (
             FAT_SYNTHESIS_KCAL_PER_KG + FAT_ENERGY_KCAL_PER_KG
