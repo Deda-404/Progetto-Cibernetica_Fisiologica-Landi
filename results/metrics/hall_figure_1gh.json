@@ -1,0 +1,144 @@
+{
+  "units": {
+    "weight": "percentage points",
+    "fat_mass": "percentage points",
+    "intake": "kcal/day",
+    "expenditure": "kcal/day"
+  },
+  "original": {
+    "reduced": {
+      "time_constant_days": 158.8235294117647,
+      "equilibrium_weight_change_kg": -19.11764705882353
+    },
+    "week_68_change": {
+      "weight": -16.983632847036766,
+      "fat_mass": -30.378704476287243,
+      "intake": -422.863297981939,
+      "expenditure": -369.0840765761991
+    },
+    "errors_against_published_original_simulation": {
+      "weight": {
+        "n": 10,
+        "rmse": 0.5008778497980695,
+        "mae": 0.4849416813878575,
+        "mean_signed_error": 0.4849416813878575,
+        "max_abs_error": 0.6914040095903466
+      },
+      "fat_mass": {
+        "n": 15,
+        "rmse": 0.27890957881969336,
+        "mae": 0.2687245940963976,
+        "mean_signed_error": 0.2687245940963976,
+        "max_abs_error": 0.39014283065488087
+      },
+      "intake": {
+        "n": 16,
+        "rmse": 17.194254954053527,
+        "mae": 14.84225537296221,
+        "mean_signed_error": 14.84225537296221,
+        "max_abs_error": 30.098404833587324
+      },
+      "expenditure": {
+        "n": 15,
+        "rmse": 11.560347730162704,
+        "mae": 11.15812192429895,
+        "mean_signed_error": 11.15812192429895,
+        "max_abs_error": 16.255862841301905
+      }
+    }
+  },
+  "adjusted_reconstruction": {
+    "reduced_from_table": {
+      "time_constant_days": 160.0,
+      "equilibrium_weight_change_kg": -18.90909090909091
+    },
+    "derived_rho_kcal_per_kg": 8800.0,
+    "derived_epsilon_kcal_per_kg_day": 23.98579993688861,
+    "week_68_change": {
+      "weight": -16.876893981476094,
+      "fat_mass": -22.339009453581827,
+      "intake": -488.5643660492501,
+      "expenditure": -448.86359386947606
+    }
+  },
+  "partition_only_counterfactual": {
+    "week_68_change": {
+      "weight": -16.430089257000446,
+      "fat_mass": -21.803790795744582,
+      "intake": -451.45161023295486,
+      "expenditure": -430.4966664667295
+    }
+  },
+  "observed_markers_digitized": {
+    "week_68_weight_change_pct": -17.4,
+    "week_68_fat_mass_change_pct": -22.8
+  },
+  "diagnostics": {
+    "original_rho_epsilon_rounding_grid_weight_mean_signed_error_range": [
+      0.3889142798979676,
+      0.5788627461156699
+    ],
+    "original_rho_epsilon_rounding_grid_weight_rmse_range": [
+      0.4125016964448044,
+      0.5905727258407607
+    ],
+    "fixed_carbohydrate_errors": {
+      "weight": {
+        "n": 10,
+        "rmse": 0.6520456964388844,
+        "mae": 0.6084490272817358,
+        "mean_signed_error": 0.6084490272817358,
+        "max_abs_error": 1.0455414547341224
+      },
+      "fat_mass": {
+        "n": 15,
+        "rmse": 0.3078735956878913,
+        "mae": 0.2917536730130768,
+        "mean_signed_error": -0.2917536730130768,
+        "max_abs_error": 0.4027718989284246
+      },
+      "intake": {
+        "n": 16,
+        "rmse": 6.501406463164867,
+        "mae": 6.304440627403153,
+        "mean_signed_error": 6.304440627403153,
+        "max_abs_error": 8.141496449425858
+      },
+      "expenditure": {
+        "n": 15,
+        "rmse": 8.49725882942864,
+        "mae": 8.045460377777943,
+        "mean_signed_error": 8.045460377777943,
+        "max_abs_error": 14.28894014232364
+      }
+    },
+    "cross_panel_intake_error_using_step_1_weight": {
+      "n": 14,
+      "rmse": 38.54806514316962,
+      "mae": 36.27318856966615,
+      "mean_signed_error": 36.27318856966615,
+      "max_abs_error": 57.392968107142906
+    },
+    "cross_panel_intake_error_using_step_1_dexa_weight": {
+      "n": 14,
+      "rmse": 29.994656704527877,
+      "mae": 27.7013524203918,
+      "mean_signed_error": -12.645363636751037,
+      "max_abs_error": 38.56382150000013
+    },
+    "cross_panel_implied_baseline_weight_range_kg": [
+      83.95551720901696,
+      102.655085125233
+    ],
+    "nominal_partition_multiplier": 3.0,
+    "partition_multiplier_implied_by_rounded_rho": 2.7564258661173824,
+    "nominal_multiplier_derived_rho_kcal_per_kg": 8597.972796360113,
+    "nominal_multiplier_derived_epsilon_kcal_per_kg_day": 24.489433546467374,
+    "nominal_multiplier_week_68_change": {
+      "weight": -16.817326303715376,
+      "fat_mass": -21.51318900073672,
+      "intake": -490.51068035240405,
+      "expenditure": -454.3874017674857
+    }
+  }
+}

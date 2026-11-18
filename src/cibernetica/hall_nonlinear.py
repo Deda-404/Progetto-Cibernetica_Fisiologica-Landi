@@ -56,16 +56,18 @@ class HallMetabolism:
     baseline_diet: Diet
     activity_kcal_per_kg_day: float
     baseline_glycogen_kg: float = 0.5
+    forbes_kg: float = FORBES_KG
 
     def __post_init__(self) -> None:
         values = (
             self.baseline_weight_kg, self.baseline_fat_kg,
-            self.baseline_glycogen_kg, self.activity_kcal_per_kg_day,
+            self.baseline_glycogen_kg, self.activity_kcal_per_kg_day, self.forbes_kg,
         )
         if not (
             all(map(isfinite, values))
             and self.baseline_fat_kg > 0
             and self.baseline_glycogen_kg > 0
+            and self.forbes_kg > 0
             and self.baseline_fat_kg + (1 + GLYCOGEN_WATER_KG_PER_KG)
             * self.baseline_glycogen_kg < self.baseline_weight_kg
             and self.activity_kcal_per_kg_day >= 0
@@ -107,7 +109,7 @@ class HallMetabolism:
             ADAPTIVE_THERMOGENESIS_FRACTION * delta_ei - thermogenesis
         ) / THERMOGENESIS_TIME_DAYS
 
-        partition_kg = FORBES_KG * LEAN_ENERGY_KCAL_PER_KG / FAT_ENERGY_KCAL_PER_KG
+        partition_kg = self.forbes_kg * LEAN_ENERGY_KCAL_PER_KG / FAT_ENERGY_KCAL_PER_KG
         lean_fraction = partition_kg / (partition_kg + fat)
         fat_fraction = 1 - lean_fraction
         synthesis = (
