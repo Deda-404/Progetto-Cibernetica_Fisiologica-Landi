@@ -12,6 +12,8 @@
 | Wharton et al. (2022), tollerabilità gastrointestinale nei trial STEP. [DOI](https://doi.org/10.1111/dom.14551) | Fig. 2A e 2E, Tab. S2, Results. | Prevalenza di nausea nel tempo, durata riportata e severità. L’incidenza cumulativa, la prevalenza al tempo (t) e la severità sono quantità diverse. Il pooling STEP 1–3 include STEP 2 con T2D. |
 | Strathe et al. (2023), *A model-based approach to predict individual weight loss with semaglutide in people with overweight or obesity*. [DOI](https://doi.org/10.1111/dom.15211) | Methods, Population pharmacokinetics e Data S1. | Fonte per struttura con assorbimento ed eliminazione di primo ordine. Esiste già un modello esposizione–risposta sul peso. L’originalità dell’integrazione proposta richiede un confronto mirato anche con questo lavoro. |
 | FDA, etichetta Wegovy, revisione 2024. [Documento](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s011lbl.pdf) | §12.3, Pharmacokinetics. | Controllo indipendente dell’ordine di grandezza per emivita, clearance e concentrazioni. |
+| FDA, *Office of Clinical Pharmacology Review*, riferimento 5098541. [Documento](https://www.fda.gov/media/166020/download?attachment=) | §4.1.1, Tab. 4.1.4–5 e Fig. 4.1.6. | Struttura e parametri PK tipici stimati da STEP 1 e STEP TEENS. La Tab. 4.1.5 riporta esposizioni di popolazione calcolate dal modello. |
+| Health Canada, monografia Wegovy. [Documento](https://pdf.hres.ca/dpd_pm/00075043.PDF) | §10.3, Tab. 7, p. 21. | Indicatori PK osservati a 2,4 mg in uno studio di farmacologia clinica con BMI 27,0–34,9 kg/m². Confronto descrittivo. |
 
 ## Documenti forniti
 

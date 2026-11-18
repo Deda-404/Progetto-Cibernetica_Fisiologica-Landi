@@ -4,9 +4,9 @@ Progetto di Cibernetica Fisiologica (260II), Laurea Magistrale in Ingegneria Rob
 
 La domanda di ricerca è quanto del recupero ponderale dopo sospensione della semaglutide si possa spiegare con la perdita dell’esposizione farmacologica e il ripristino del feedback dell’appetito. La popolazione obiettivo comprende adulti con obesità senza diabete. L’analisi riguarda traiettorie medie di gruppo.
 
-## Riproduzione del primo esperimento
+## Riproduzione dei risultati
 
-Con Python 3.12, dalla radice del repository:
+Dalla radice del repository con Python 3.12.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -15,15 +15,19 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m simulations.hall_linear
 .\.venv\Scripts\python.exe -m simulations.hall_lancet
 .\.venv\Scripts\python.exe -m simulations.hall_appetite
+.\.venv\Scripts\python.exe -m simulations.hall_figure_1gh
+.\.venv\Scripts\python.exe -m simulations.semaglutide_pk
 ```
 
-Gli script producono tre benchmark metabolici in `results/figures/` e `results/metrics/`.
+Gli script producono grafici in `results/figures/` e metriche in `results/metrics/`. GitHub Actions esegue la suite su Python 3.12 e 3.13.
 
 1. [Primo ordine](results/figures/hall_linear.png). Baseline, restrizione e ripristino dell’apporto con ingressi illustrativi. Confronto con la soluzione analitica.
 2. [Bilancio non lineare](results/figures/hall_lancet.png). Ricostruzione dell’esempio Lancet 2011, Fig. 3, con massa grassa, tessuto magro, glicogeno, fluidi e termogenesi adattativa.
 3. [Feedback dell’appetito](results/figures/hall_appetite.png). Caso ridotto di Hall 2024, Tab. 1, e ricostruzione non lineare confrontata con la curva di peso pubblicata in Fig. 1G.
+4. [Hall 2024, Fig. 1G–H](results/figures/hall_figure_1gh.png). Peso, massa grassa, apporto e dispendio con le due partizioni energetiche. [Metriche e diagnostica](results/metrics/hall_figure_1gh.json) e [residui puntuali](results/metrics/hall_figure_1gh_residuals.csv).
+5. [Farmacocinetica isolata](results/figures/semaglutide_pk.png). Esposizione prevista dallo schema nominale STEP 4 e verifica con soluzione analitica. [Metriche PK](results/metrics/semaglutide_pk.json).
 
-Il punto di avanzamento e gli scarti numerici sono nel [registro di ricerca](docs/research_log.md).
+Il [registro di ricerca](docs/research_log.md) riporta avanzamento, scarti e limiti di riproducibilità. Il [registro dei dati](data/processed/README.md) documenta la provenienza delle serie simulate pubblicate e delle osservazioni.
 
 - [Roadmap](ROADMAP.md)
 - [Proposta e disegno dello studio](docs/project_proposal.md)
