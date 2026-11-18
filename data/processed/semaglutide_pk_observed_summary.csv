@@ -1,0 +1,7 @@
+metric,value,unit
+steady_state_peak,119,nmol/L
+steady_state_peak_time,24,h
+terminal_half_life,155,h
+steady_state_auc_0_168h,14698,nmol*h/L
+apparent_clearance,0.040,L/h
+apparent_volume_at_steady_state,9.8,L
