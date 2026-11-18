@@ -1,0 +1,24 @@
+# Registro delle fonti scientifiche
+
+| Fonte | Localizzatore | Uso nel progetto |
+| --- | --- | --- |
+| Hall et al. (2011), *Quantification of the effect of energy imbalance on bodyweight*, Lancet 378, 826–837. [DOI](https://doi.org/10.1016/S0140-6736(11)60812-X) · [Manoscritto](https://stacks.cdc.gov/view/cdc/33652/cdc_33652_DS1.pdf) | Webappendix, pp. 1–4, eq. 1–15. Testo principale, Fig. 2–3. | Metabolismo non lineare, riduzione del primo ordine e simulazioni pubblicate di riferimento. |
+| Hall e Chow (2011), *Estimating changes in free-living energy intake and its confidence interval*, AJCN 94, 66–74. [DOI](https://doi.org/10.3945/ajcn.111.014399) | pp. 66–67, eq. 1–2 e valori medi dopo eq. 4. | Modello lineare e stima indiretta dell’apporto dal peso e dalla sua pendenza. Le variazioni idriche e la derivazione numerica limitano questa inferenza. |
+| Hall (2024), *Physiology of the weight-loss plateau in response to diet restriction, GLP-1 receptor agonism, and bariatric surgery*. [DOI](https://doi.org/10.1002/oby.24027) | Methods, Fig. 1G–H e Tab. 1. | Feedback `ΔI = −P(t) − k ΔW`. La rampa rappresenta l’intervento in modo fenomenologico. Il fit alla massa grassa per semaglutide mostra sensibilità alla legge di partizione. |
+| Hall (2026), *Why Do Patients with Type 2 Diabetes Lose Less Weight on GLP-1s? A Mathematical Modeling Analysis*. [DOI del preprint](https://doi.org/10.64898/2026.09.08.750112) | Versione bioRxiv del 10 settembre 2026, Methods, eq. 1 e Fig. 1–2. | Contesto per il confronto STEP UP e STEP UP T2D. L’iperglicemia, la glicosuria e l’uso di SGLT2i motivano un ramo separato per T2D. Si usa la versione preprint disponibile. |
+| Wilding et al. (2021), STEP 1. [DOI](https://doi.org/10.1056/NEJMoa2032183) | Fig. 1, Tab. 2 e supplemento; curva del peso e profilo dell’intervento. | Candidato alla calibrazione. Trial di 68 settimane, semaglutide o placebo con intervento sullo stile di vita. |
+| Wilding et al. (2022), STEP 1 Extension. [DOI](https://doi.org/10.1111/dom.14725) · [Testo e supplemento](https://pmc.ncbi.nlm.nih.gov/articles/PMC9542252/) | Fig. 1A, Tab. 2 e S1. | Verifica del follow-up a 52 settimane dalla fine dello studio principale. L’intervento strutturato sullo stile di vita cessava insieme al trattamento. Il campione è un sottoinsieme di STEP 1. |
+| Rubino et al. (2021), STEP 4. [DOI](https://doi.org/10.1001/jama.2021.3224) | Fig. 2, Tab. 2, eFig. 1–4. | Verifica primaria fra prosecuzione e passaggio a placebo dopo run-in di 20 settimane. Entrambi i bracci proseguono l’intervento sullo stile di vita. La randomizzazione riguarda chi ha raggiunto la dose di mantenimento. |
+| Wharton et al. (2022), tollerabilità gastrointestinale nei trial STEP. [DOI](https://doi.org/10.1111/dom.14551) | Fig. 2A e 2E, Tab. S2, Results. | Prevalenza di nausea nel tempo, durata riportata e severità. L’incidenza cumulativa, la prevalenza al tempo (t) e la severità sono quantità diverse. Il pooling STEP 1–3 include STEP 2 con T2D. |
+| Strathe et al. (2023), *A model-based approach to predict individual weight loss with semaglutide in people with overweight or obesity*. [DOI](https://doi.org/10.1111/dom.15211) | Methods, Population pharmacokinetics e Data S1. | Fonte per struttura con assorbimento ed eliminazione di primo ordine. Esiste già un modello esposizione–risposta sul peso. L’originalità dell’integrazione proposta richiede un confronto mirato anche con questo lavoro. |
+| FDA, etichetta Wegovy, revisione 2024. [Documento](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s011lbl.pdf) | §12.3, Pharmacokinetics. | Controllo indipendente dell’ordine di grandezza per emivita, clearance e concentrazioni. |
+
+## Documenti forniti
+
+La scaletta e l’indice di due pagine hanno guidato [proposta](project_proposal.md), [roadmap](../ROADMAP.md) e [indice della relazione](report_outline.md). I quattro PDF di Hall sono accessibili. Il PDF del seminario di novembre 2026 è cifrato e richiede una password per la consultazione.
+
+## Estrazione e confronto
+
+Per STEP 1 mantenere trattamento e placebo con la stessa definizione dell’estimand e documentare aderenza, dati mancanti ed eventuale imputazione. Per STEP 4 confrontare le variazioni normalizzate al peso alla settimana 20 dall’inizio del run-in. Per l’estensione usare le variazioni rispetto alla settimana 0 e derivare il recupero rispetto alla settimana 68 della stessa coorte. L’arrotondamento e l’insieme di osservazioni disponibili possono rendere non identici i contrasti calcolati da medie pubblicate diverse.
+
+Preferire tabelle e supplementi agli estratti grafici. Quando serve digitalizzare, annotare figura, assi, scala, punti estratti, barre d’errore, numerosità, eventuali differenze fra curva stimata e media osservata e incertezza di lettura. Conservare i valori clinici separatamente dai benchmark teorici e dalle simulazioni illustrative.
