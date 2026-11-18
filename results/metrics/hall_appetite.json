@@ -1,0 +1,13 @@
+{
+  "time_constant_days": 158.8235294117647,
+  "published_time_constant_days": 160.0,
+  "equilibrium_weight_change_kg": -19.11764705882353,
+  "published_equilibrium_weight_change_kg": -19.1,
+  "weight_change_end_of_escalation_kg": -7.405327973998349,
+  "weight_change_day_730_kg": -18.87845056346044,
+  "reconstructed_baseline_fat_kg": 45.387267118594515,
+  "reconstructed_baseline_intake_kcal_per_day": 2801.5640027565696,
+  "figure_1g_weight_rmse_percentage_points": 0.5008671324937566,
+  "figure_1g_weight_mean_error_percentage_points": 0.48493329239573635,
+  "figure_1g_weight_max_abs_error_percentage_points": 0.6913677195756449
+}
