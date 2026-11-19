@@ -73,3 +73,15 @@ $EC_{50}$, $n$ e le ampiezze PD restano da identificare o vincolare con dati ade
 | $D_{\mathrm{sv}}$ | 500 kcal/giorno fino al termine del supporto strutturato, poi 0 | Obiettivo di counseling pubblicato e forma temporale scelta per simulazione. Il modello mantiene fisso il livello di attività di base 1,65, da Hall 2024, Methods. $EI_0$ viene derivato per ciascun peso basale con gli altri coefficienti del modello congelati. [STEP 4, Procedures](https://doi.org/10.1001/jama.2021.3224) · [Extension, §2.1](https://doi.org/10.1111/dom.14725) · [Hall 2024](https://doi.org/10.1002/oby.24027) |
 
 Le varianti di partizione mantengono le stesse ampiezze PD, anche se Hall 2024 riporta nella Tab. 1 un fit diverso quando cambia la partizione. Nel benchmark questo consente di misurare la sensibilità al solo coefficiente di Forbes.
+
+## Stima M09 su STEP 1
+
+| Quantità | Iniziale nominale | PD0/Emax originale scelto | Categoria |
+| --- | ---: | ---: | --- |
+| $D_{sv}$ (kcal/giorno) | 250 | 412,17 | Stimato dal peso dei due bracci. Limite 500 dall’obiettivo del protocollo, [STEP 1, Methods p. 991](https://doi.org/10.1056/NEJMoa2032183). |
+| $P_{ref}$ (kcal/giorno) | 800 | 1600,00 | Stimato al limite superiore di progetto. La scala iniziale deriva dall’allocazione M07 della scala fenomenologica, [Hall 2024, Tab. 1](https://doi.org/10.1002/oby.24027). |
+| $k_0$ (kcal/kg/giorno) | 95 | 95 | Valore di riferimento fissato da [Hall 2024, Methods](https://doi.org/10.1002/oby.24027). |
+| $\Delta k_{ref}$ (kcal/kg/giorno) | 0 in PD0, 46 in PD1 | 0 | Fissato in PD0. Stimato tramite $\eta=\Delta k_\infty/k_0$ in PD1, con limite 0,95. |
+| $EC_{50}$ (nmol/L), $n$ | 56,99; 1 | 56,99; 1 | Scelte di forma e scala M07 fissate in Emax. $n$ libero solo nel candidato Hill con partizione modificata. |
+
+La [tabella di stima](technical_report_m08_m09.md#stima-e-scelta-del-modello) riporta anche le alternative con entrambe le partizioni. Il [registro dei tentativi](../results/metrics/calibration.json) conserva valori non arrotondati, limiti attivi e tolleranze. Nessuna nuova stima clinica dei parametri PK o di composizione corporea.

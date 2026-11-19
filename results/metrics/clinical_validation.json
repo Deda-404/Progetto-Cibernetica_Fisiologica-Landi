@@ -1,0 +1,4402 @@
+{
+  "calibration_sha256_lf": "2988c21be7f81ef54006c005c0b1cb691d37e8e72db6b99e7c3982cc880b42aa",
+  "m07_frozen_sha256_lf": {
+    "weight_regain_frozen.csv": "1704f7064195e3f26d6fdd3b0a33e00693f4cd38dc8f23f7ff2eb1198cde5d46",
+    "weight_regain_frozen.json": "d49de9f674269f24d4426c7f1a6ac006c5e71a934ca571f5ee303462fb80114d"
+  },
+  "observation_sha256_lf": {
+    "step_4": "c175110f0fbfcbfb880a828d742aa050b5a601f8d8cfe4cf21a59094691931b7",
+    "step_1_extension": "0264bf2a04e3085898d77e74914cbe5ab19687ca5572d7dd1b3ccd74765abe2c"
+  },
+  "selected_key": "original/PD0_Emax",
+  "selected_configuration": {
+    "partition": "original",
+    "candidate": "PD0_Emax",
+    "parameters": {
+      "deficit": 412.16566373482186,
+      "suppression": 1599.9999999999998,
+      "gain_fraction": 0.0,
+      "hill": 1.0,
+      "ec50_nmol_per_l": 56.99345222745002
+    }
+  },
+  "benchmark": {
+    "M07": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 98.44003538992435,
+          "end_weight_kg": 89.56927391473464,
+          "prior_weight_loss_kg": 8.759964610075656,
+          "signed_weight_change_kg": -8.87076147518971,
+          "change_pct_of_baseline": -8.274964062676968,
+          "change_pct_of_phase_start": -9.011335113861266,
+          "pct_of_weight_loss_recovered": -101.26480950604088,
+          "mean_weight_change_kg_per_week": -0.18480753073311895,
+          "days_to_half_regain": null,
+          "fat_change_kg": -7.140595374663214,
+          "fat_free_change_kg": -1.730166100526496,
+          "week_7_weight_change_kg": -2.6736151768835725,
+          "start_concentration_nmol_per_l": 58.25943195920968,
+          "week_7_concentration_nmol_per_l": 59.26588166946679,
+          "start_gain_kcal_per_kg_day": 54.307879314145396,
+          "week_7_gain_kcal_per_kg_day": 53.96326501730799,
+          "start_suppression_kcal_per_day": 707.689055406167,
+          "week_7_suppression_kcal_per_day": 713.6823475250785,
+          "start_intake_kcal_per_day": 2117.4545947272154,
+          "peak_first_8_weeks_intake_kcal_per_day": 2269.9203545738933,
+          "start_thermogenesis_kcal_per_day": -119.06186358062047,
+          "week_7_thermogenesis_kcal_per_day": -106.19651835923081,
+          "lifestyle_switch_intake_jump_kcal_per_day": 0.0
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 2.3283912219443508,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.37970414401222463
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.31828266610605116
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.24628550321970932
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.1734679910104453
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.12158856338757706
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.08490657121462131
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.05912847394313059
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.9962907081419534,
+            "mae_pp": 1.9680263201884969,
+            "end_residual_pp": 1.2534271592673782,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -16.44657284073262,
+            "bias_pp": 1.9680263201884969,
+            "max_abs_error_pp": 2.236443981471247
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.4918453587020324,
+            "mae_pp": 0.3603649017558538,
+            "end_residual_pp": -1.0749640626769725,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -8.274964062676972,
+            "bias_pp": -0.3603649017558538,
+            "max_abs_error_pp": 1.0749640626769725
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 98.44003538992435,
+              "residual": 1.940035389924347,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -9.011335113861266,
+              "residual": -1.1113351138612657,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -8.87076147518971,
+              "residual": -1.77076147518971,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -9.011335113861266,
+              "residual": -0.21133511386126536,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -8.87076147518971,
+              "residual": -0.8707614751897097,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -16.44657284073262,
+              "residual": 0.9534271592673775,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -16.44657284073262,
+              "residual": 1.7534271592673782,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 98.44003538992435,
+          "end_weight_kg": 102.6500207661215,
+          "prior_weight_loss_kg": 8.759964610075656,
+          "signed_weight_change_kg": 4.209985376197153,
+          "change_pct_of_baseline": 3.9272251643630156,
+          "change_pct_of_phase_start": 4.276700388740473,
+          "pct_of_weight_loss_recovered": 48.0593879495227,
+          "mean_weight_change_kg_per_week": 0.08770802867077403,
+          "days_to_half_regain": null,
+          "fat_change_kg": 2.88042209346127,
+          "fat_free_change_kg": 1.329563282735883,
+          "week_7_weight_change_kg": 1.570030308169251,
+          "start_concentration_nmol_per_l": 58.25943195920968,
+          "week_7_concentration_nmol_per_l": 0.3675034695208506,
+          "start_gain_kcal_per_kg_day": 54.307879314145396,
+          "week_7_gain_kcal_per_kg_day": 94.4842479708198,
+          "start_suppression_kcal_per_day": 707.689055406167,
+          "week_7_suppression_kcal_per_day": 8.969600507481802,
+          "start_intake_kcal_per_day": 2117.4545947272154,
+          "peak_first_8_weeks_intake_kcal_per_day": 3027.0801636383585,
+          "start_thermogenesis_kcal_per_day": -119.06186358062047,
+          "week_7_thermogenesis_kcal_per_day": 14.080251329317196,
+          "lifestyle_switch_intake_jump_kcal_per_day": 0.0
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 2.728391221944351,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.1986805511195704
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.2134830892919437
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.13046434567521714
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.07359380580880115
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.04231537864643897
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.024383757281104534
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.01406403792805766
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 2.5915966954992795,
+            "mae_pp": 2.511026464041724,
+            "end_residual_pp": 1.1556163863073632,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -4.244383613692637,
+            "bias_pp": 2.511026464041724,
+            "max_abs_error_pp": 3.120760548992144
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.6770280400271255,
+            "mae_pp": 0.48472078452323597,
+            "end_residual_pp": -1.572774835636988,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 3.927225164363012,
+            "bias_pp": -0.21736475790262727,
+            "max_abs_error_pp": 1.572774835636988
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 98.44003538992435,
+              "residual": 3.0400353899243413,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 4.276700388740473,
+              "residual": -2.6232996112595277,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 4.209985376197153,
+              "residual": -1.8900146238028466,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 4.276700388740473,
+              "residual": -2.2232996112595274,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 4.209985376197153,
+              "residual": -1.3900146238028466,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -4.244383613692637,
+              "residual": 0.7556163863073628,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -4.244383613692637,
+              "residual": 0.955616386307363,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 87.97033565745812,
+          "end_weight_kg": 105.11682221490169,
+          "prior_weight_loss_kg": 17.629664342541872,
+          "signed_weight_change_kg": 17.146486557443566,
+          "change_pct_of_baseline": 16.237203179397316,
+          "change_pct_of_phase_start": 19.49121420226147,
+          "pct_of_weight_loss_recovered": 97.25929106924426,
+          "mean_weight_change_kg_per_week": 0.32974012610468395,
+          "days_to_half_regain": 66.61609912195016,
+          "fat_change_kg": 13.22346222853141,
+          "fat_free_change_kg": 3.923024328912156,
+          "week_7_weight_change_kg": 7.084833837560311,
+          "start_concentration_nmol_per_l": 59.27224385906618,
+          "week_7_concentration_nmol_per_l": 0.373865659110716,
+          "start_gain_kcal_per_kg_day": 53.9611055430804,
+          "week_7_gain_kcal_per_kg_day": 94.47537750295515,
+          "start_suppression_kcal_per_day": 713.7199035986017,
+          "week_7_suppression_kcal_per_day": 9.123869513823317,
+          "start_intake_kcal_per_day": 3044.476338161244,
+          "peak_first_8_weeks_intake_kcal_per_day": 3921.807885033443,
+          "start_thermogenesis_kcal_per_day": -59.41421661591118,
+          "week_7_thermogenesis_kcal_per_day": 138.36630433551758,
+          "lifestyle_switch_intake_jump_kcal_per_day": 500.0
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 0.6052420998656522,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 0.9584461360335924
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.594314708115704
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.23581566413431498
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.05605817171000574
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 4.681124051334901,
+            "mae_pp": 4.647065863986491,
+            "end_residual_pp": 5.14244527926297,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.4575547207370301,
+            "bias_pp": 4.647065863986491,
+            "max_abs_error_pp": 5.245514531902877
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 4.080936238165149,
+            "mae_pp": 4.0418237641208385,
+            "end_residual_pp": 4.537203179397317,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 16.23720317939732,
+            "bias_pp": 4.0418237641208385,
+            "max_abs_error_pp": 4.640272432037225
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 87.97033565745812,
+              "residual": 0.4703356574581221,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.11682221490169,
+              "residual": 6.116822214901688,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -16.694757900134352,
+              "residual": 0.6052420998656487,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -17.629664342541872,
+              "residual": 0.4703356574581292,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 16.237203179397316,
+              "residual": 4.637203179397316,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 19.49121420226147,
+              "residual": 4.69121420226147,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 17.146486557443566,
+              "residual": 5.146486557443566,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.45755472073703213,
+              "residual": 5.142445279262968,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        }
+      }
+    },
+    "original/PD0_Emax": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.63621660287363,
+          "end_weight_kg": 89.98534561832344,
+          "prior_weight_loss_kg": 10.563783397126372,
+          "signed_weight_change_kg": -6.650870984550195,
+          "change_pct_of_baseline": -6.204170694543092,
+          "change_pct_of_phase_start": -6.882379317354629,
+          "pct_of_weight_loss_recovered": -62.959176031187916,
+          "mean_weight_change_kg_per_week": -0.13855981217812907,
+          "days_to_half_regain": null,
+          "fat_change_kg": -5.519673336880096,
+          "fat_free_change_kg": -1.1311976476700991,
+          "week_7_weight_change_kg": -2.687239006443903,
+          "start_concentration_nmol_per_l": 58.25943195921361,
+          "week_7_concentration_nmol_per_l": 59.2658816694533,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1415.378110812381,
+          "week_7_suppression_kcal_per_day": 1427.364695049997,
+          "start_intake_kcal_per_day": 2025.4241974730114,
+          "peak_first_8_weeks_intake_kcal_per_day": 2295.915911750765,
+          "start_thermogenesis_kcal_per_day": -141.74682800638908,
+          "week_7_thermogenesis_kcal_per_day": -111.22744739483824
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 0.6457244429791356,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.39565264789243315
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.29787889085821373
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.19753783475202757
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.11218719255158272
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.06335337755316162
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.03565293347239096
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.020024229113401182
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.3128564463822492,
+            "mae_pp": 1.2071540282565139,
+            "end_residual_pp": 1.641553748436035,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -16.058446251563964,
+            "bias_pp": 1.2071540282565139,
+            "max_abs_error_pp": 1.8017475813432444
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.7626102412741571,
+            "mae_pp": 0.6347829414408983,
+            "end_residual_pp": 0.9958293054568994,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -6.2041706945431,
+            "bias_pp": 0.5614295852773782,
+            "max_abs_error_pp": 1.1560231383641089
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 96.63621660287363,
+              "residual": 0.13621660287363113,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -6.882379317354629,
+              "residual": 1.0176206826453713,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -6.650870984550195,
+              "residual": 0.4491290154498042,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -6.882379317354629,
+              "residual": 1.9176206826453717,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -6.650870984550195,
+              "residual": 1.3491290154498046,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -16.058446251563964,
+              "residual": 1.3415537484360343,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -16.058446251563964,
+              "residual": 2.141553748436035,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.6834342617597042,
+            "mae_pp": -0.760872291931983,
+            "bias_pp": -0.760872291931983,
+            "max_abs_error_pp": -0.4346964001280025,
+            "end_residual_pp": 0.3881265891686567
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.2707648825721247,
+            "mae_pp": 0.2744180396850445,
+            "bias_pp": 0.921794487033232,
+            "max_abs_error_pp": 0.08105907568713633,
+            "end_residual_pp": 2.070793368133872
+          }
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.63621660287363,
+          "end_weight_kg": 103.3235846099431,
+          "prior_weight_loss_kg": 10.563783397126372,
+          "signed_weight_change_kg": 6.687368007069466,
+          "change_pct_of_baseline": 6.238216424505099,
+          "change_pct_of_phase_start": 6.920146754659481,
+          "pct_of_weight_loss_recovered": 63.30466799317948,
+          "mean_weight_change_kg_per_week": 0.1393201668139472,
+          "days_to_half_regain": 146.8399018387994,
+          "fat_change_kg": 4.749598091345291,
+          "fat_free_change_kg": 1.937769915724175,
+          "week_7_weight_change_kg": 2.5234215809392424,
+          "start_concentration_nmol_per_l": 58.25943195921361,
+          "week_7_concentration_nmol_per_l": 0.36750346952085094,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1415.378110812381,
+          "week_7_suppression_kcal_per_day": 17.9392010149636,
+          "start_intake_kcal_per_day": 2025.4241974730114,
+          "peak_first_8_weeks_intake_kcal_per_day": 3198.1793612819474,
+          "start_thermogenesis_kcal_per_day": -141.74682800638908,
+          "week_7_thermogenesis_kcal_per_day": 34.80200257583573
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 1.045724442979136,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.32744088125532
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.33335831055659737
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.20587423780150238
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.11612202597926502
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.06672577933234813
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.03845787040877424
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.022197543635288364
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 2.5552557450479005,
+            "mae_pp": 2.5048877931938387,
+            "end_residual_pp": 1.7839408674842305,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -3.61605913251577,
+            "bias_pp": 2.5048877931938387,
+            "max_abs_error_pp": 3.0359151126388237
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.5440293872587392,
+            "mae_pp": 1.459163350214703,
+            "end_residual_pp": 0.7382164245050946,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 6.238216424505095,
+            "bias_pp": 1.459163350214703,
+            "max_abs_error_pp": 1.9901906696596878
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 96.63621660287363,
+              "residual": 1.2362166028736254,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 6.920146754659481,
+              "residual": 0.020146754659480237,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 6.687368007069466,
+              "residual": 0.5873680070694665,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 6.920146754659481,
+              "residual": 0.4201467546594806,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 6.687368007069466,
+              "residual": 1.0873680070694665,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -3.61605913251577,
+              "residual": 1.3839408674842302,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -3.61605913251577,
+              "residual": 1.5839408674842304,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.03634095045137897,
+            "mae_pp": -0.006138670847885219,
+            "bias_pp": -0.006138670847885219,
+            "max_abs_error_pp": -0.0848454363533202,
+            "end_residual_pp": 0.6283244811768673
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.8670013472316137,
+            "mae_pp": 0.974442565691467,
+            "bias_pp": 1.6765281081173302,
+            "max_abs_error_pp": 0.4174158340226999,
+            "end_residual_pp": 2.3109912601420826
+          }
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.38653997468042,
+          "end_weight_kg": 105.1226008420969,
+          "prior_weight_loss_kg": 17.213460025319577,
+          "signed_weight_change_kg": 16.736060867416484,
+          "change_pct_of_baseline": 15.848542488083792,
+          "change_pct_of_phase_start": 18.935078658142707,
+          "pct_of_weight_loss_recovered": 97.22659385619812,
+          "mean_weight_change_kg_per_week": 0.3218473243733939,
+          "days_to_half_regain": 67.76727686321227,
+          "fat_change_kg": 12.952568975505564,
+          "fat_free_change_kg": 3.78349189191092,
+          "week_7_weight_change_kg": 6.797573566339679,
+          "start_concentration_nmol_per_l": 59.272243859073455,
+          "week_7_concentration_nmol_per_l": 0.3738656591107153,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1427.4398071972887,
+          "week_7_suppression_kcal_per_day": 18.2477390276466,
+          "start_intake_kcal_per_day": 3014.7189586909335,
+          "peak_first_8_weeks_intake_kcal_per_day": 3888.564261893075,
+          "start_thermogenesis_kcal_per_day": -50.26213400000372,
+          "week_7_thermogenesis_kcal_per_day": 135.0826328837895
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 0.9993749760231232,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 0.9195851686065595
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.5870297722038906
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.232922735569797
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.05538448707145607
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 4.732636505277411,
+            "mae_pp": 4.704443577157017,
+            "end_residual_pp": 5.147917464106916,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.45208253589308356,
+            "bias_pp": 4.704443577157017,
+            "max_abs_error_pp": 5.261765670963619
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 3.740801018436927,
+            "mae_pp": 3.7050686011338936,
+            "end_residual_pp": 4.148542488083793,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 15.848542488083794,
+            "bias_pp": 3.7050686011338936,
+            "max_abs_error_pp": 4.262390694940496
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 88.38653997468042,
+              "residual": 0.8865399746804172,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.1226008420969,
+              "residual": 6.122600842096901,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -16.300625023976874,
+              "residual": 0.9993749760231267,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -17.213460025319577,
+              "residual": 0.8865399746804243,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 15.848542488083792,
+              "residual": 4.2485424880837925,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 18.935078658142707,
+              "residual": 4.135078658142707,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 16.736060867416484,
+              "residual": 4.736060867416484,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.4520825358930809,
+              "residual": 5.147917464106919,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.05151245394251003,
+            "mae_pp": 0.05737771317052598,
+            "bias_pp": 0.05737771317052598,
+            "max_abs_error_pp": 0.016251139060742048,
+            "end_residual_pp": 0.005472184843946515
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": -0.34013521972822236,
+            "mae_pp": -0.33675516298694497,
+            "bias_pp": -0.33675516298694497,
+            "max_abs_error_pp": -0.3778817370967289,
+            "end_residual_pp": -0.38866069131352443
+          }
+        }
+      }
+    },
+    "original/PD1_Emax": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.93840365534408,
+          "end_weight_kg": 89.72613924066819,
+          "prior_weight_loss_kg": 10.261596344655928,
+          "signed_weight_change_kg": -7.212264414675886,
+          "change_pct_of_baseline": -6.727858595779743,
+          "change_pct_of_phase_start": -7.440048672885571,
+          "pct_of_weight_loss_recovered": -70.28403936812342,
+          "mean_weight_change_kg_per_week": -0.15025550863908096,
+          "days_to_half_regain": null,
+          "fat_change_kg": -5.941061917743525,
+          "fat_free_change_kg": -1.2712024969323608,
+          "week_7_weight_change_kg": -2.7548165396753888,
+          "start_concentration_nmol_per_l": 58.259431959213714,
+          "week_7_concentration_nmol_per_l": 59.26588166945519,
+          "start_gain_kcal_per_kg_day": 85.74871056784971,
+          "week_7_gain_kcal_per_kg_day": 85.6703630512122,
+          "start_suppression_kcal_per_day": 1282.653708724895,
+          "week_7_suppression_kcal_per_day": 1293.5162737242397,
+          "start_intake_kcal_per_day": 2029.8954573050778,
+          "peak_first_8_weeks_intake_kcal_per_day": 2280.0101986219397,
+          "start_thermogenesis_kcal_per_day": -139.4522940103539,
+          "week_7_thermogenesis_kcal_per_day": -112.49333050349767
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 0.9276153501343938,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.40246665481593613
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.31025011809496794
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.21277952281174306
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.1266615553705177
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.07496608179436981
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.04420668561037888
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.026010092430006626
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.2480732709522204,
+            "mae_pp": 1.1999019893168619,
+            "end_residual_pp": 1.399756754354648,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -16.30024324564535,
+            "bias_pp": 1.1999019893168619,
+            "max_abs_error_pp": 1.607837493794701
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.4382489242155604,
+            "mae_pp": 0.3753534137274284,
+            "end_residual_pp": 0.4721414042202543,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -6.727858595779745,
+            "bias_pp": 0.2722866391824681,
+            "max_abs_error_pp": 0.6802221436603073
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 96.93840365534408,
+              "residual": 0.4384036553440751,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -7.440048672885571,
+              "residual": 0.4599513271144291,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -7.212264414675886,
+              "residual": -0.11226441467588621,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -7.440048672885571,
+              "residual": 1.3599513271144295,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -7.212264414675886,
+              "residual": 0.7877355853241141,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -16.30024324564535,
+              "residual": 1.0997567543546474,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -16.30024324564535,
+              "residual": 1.899756754354648,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.748217437189733,
+            "mae_pp": -0.768124330871635,
+            "bias_pp": -0.768124330871635,
+            "max_abs_error_pp": -0.6286064876765458,
+            "end_residual_pp": 0.14632959508726984
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": -0.053596434486472,
+            "mae_pp": 0.014988511971574636,
+            "bias_pp": 0.6326515409383219,
+            "max_abs_error_pp": -0.3947419190166652,
+            "end_residual_pp": 1.5471054668972268
+          }
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.93840365534408,
+          "end_weight_kg": 103.29582297360784,
+          "prior_weight_loss_kg": 10.261596344655928,
+          "signed_weight_change_kg": 6.357419318263766,
+          "change_pct_of_baseline": 5.930428468529632,
+          "change_pct_of_phase_start": 6.558205085434467,
+          "pct_of_weight_loss_recovered": 61.95351195600874,
+          "mean_weight_change_kg_per_week": 0.13244623579716178,
+          "days_to_half_regain": 154.19117316213726,
+          "fat_change_kg": 4.496045170489083,
+          "fat_free_change_kg": 1.8613741477746828,
+          "week_7_weight_change_kg": 2.396567792448664,
+          "start_concentration_nmol_per_l": 58.259431959213714,
+          "week_7_concentration_nmol_per_l": 0.36750346952083507,
+          "start_gain_kcal_per_kg_day": 85.74871056784971,
+          "week_7_gain_kcal_per_kg_day": 94.88274458994164,
+          "start_suppression_kcal_per_day": 1282.653708724895,
+          "week_7_suppression_kcal_per_day": 16.25698641064655,
+          "start_intake_kcal_per_day": 2029.8954573050778,
+          "peak_first_8_weeks_intake_kcal_per_day": 3176.6111109878775,
+          "start_thermogenesis_kcal_per_day": -139.4522940103539,
+          "week_7_thermogenesis_kcal_per_day": 32.14019124045627
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 1.3276153501343941,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.3102589528954618
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.3174437806003656
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.19579462138817894
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.11045842881972079
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.06348455078534343
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.03659301406048898
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.02112157676455867
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 2.607687661932808,
+            "mae_pp": 2.563393357444746,
+            "end_residual_pp": 1.7580438186640301,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -3.64195618133597,
+            "bias_pp": 2.563393357444746,
+            "max_abs_error_pp": 3.1047832552231345
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.325215726044893,
+            "mae_pp": 1.2357780073103515,
+            "end_residual_pp": 0.430428468529636,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 5.930428468529636,
+            "bias_pp": 1.2357780073103515,
+            "max_abs_error_pp": 1.7771679050887403
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 96.93840365534408,
+              "residual": 1.5384036553440694,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 6.558205085434467,
+              "residual": -0.3417949145655337,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 6.357419318263766,
+              "residual": 0.2574193182637661,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 6.558205085434467,
+              "residual": 0.058205085434466675,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 6.357419318263766,
+              "residual": 0.7574193182637661,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -3.64195618133597,
+              "residual": 1.3580438186640298,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -3.64195618133597,
+              "residual": 1.55804381866403,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.016090966433528475,
+            "mae_pp": 0.05236689340302192,
+            "bias_pp": 0.05236689340302192,
+            "max_abs_error_pp": -0.01597729376900947,
+            "end_residual_pp": 0.602427432356667
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.6481876860177674,
+            "mae_pp": 0.7510572227871155,
+            "bias_pp": 1.4531427652129787,
+            "max_abs_error_pp": 0.2043930694517524,
+            "end_residual_pp": 2.003203304166624
+          }
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.12740061865142,
+          "end_weight_kg": 105.11640304312758,
+          "prior_weight_loss_kg": 17.472599381348573,
+          "signed_weight_change_kg": 16.989002424476155,
+          "change_pct_of_baseline": 16.088070477723633,
+          "change_pct_of_phase_start": 19.277775476428356,
+          "pct_of_weight_loss_recovered": 97.23225522249058,
+          "mean_weight_change_kg_per_week": 0.3267115850860799,
+          "days_to_half_regain": 67.602699069242,
+          "fat_change_kg": 13.135842957011668,
+          "fat_free_change_kg": 3.8531594674644865,
+          "week_7_weight_change_kg": 6.916437843157652,
+          "start_concentration_nmol_per_l": 59.2722438590729,
+          "week_7_concentration_nmol_per_l": 0.37386565911073916,
+          "start_gain_kcal_per_kg_day": 85.66987209815245,
+          "week_7_gain_kcal_per_kg_day": 94.8807279030688,
+          "start_suppression_kcal_per_day": 1293.58434237213,
+          "week_7_suppression_kcal_per_day": 16.536591855459992,
+          "start_intake_kcal_per_day": 3010.1710753331226,
+          "peak_first_8_weeks_intake_kcal_per_day": 3906.3813716950153,
+          "start_thermogenesis_kcal_per_day": -52.19085083810864,
+          "week_7_thermogenesis_kcal_per_day": 137.14001507441364
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 0.7539778585714281,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 0.9356652926349636
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.5951562513703724
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.23603831194111827
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.05610704286501192
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 4.676951082122757,
+            "mae_pp": 4.642358764408536,
+            "end_residual_pp": 5.142048336295064,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.45795166370493634,
+            "bias_pp": 4.642358764408536,
+            "max_abs_error_pp": 5.244335650454873
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 3.92961608760539,
+            "mae_pp": 3.8883809058371077,
+            "end_residual_pp": 4.388070477723636,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 16.088070477723637,
+            "bias_pp": 3.8883809058371077,
+            "max_abs_error_pp": 4.4903577918834445
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 88.12740061865142,
+              "residual": 0.6274006186514214,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.11640304312758,
+              "residual": 6.116403043127576,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -16.546022141428573,
+              "residual": 0.7539778585714281,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -17.472599381348573,
+              "residual": 0.6274006186514285,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 16.088070477723633,
+              "residual": 4.4880704777236335,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 19.277775476428356,
+              "residual": 4.477775476428356,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 16.989002424476155,
+              "residual": 4.989002424476155,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.4579516637049414,
+              "residual": 5.142048336295058,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.00417296921214394,
+            "mae_pp": -0.0047070995779545655,
+            "bias_pp": -0.0047070995779545655,
+            "max_abs_error_pp": -0.0011788814480047094,
+            "end_residual_pp": -0.0003969429679058223
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": -0.15132015055975945,
+            "mae_pp": -0.15344285828373083,
+            "bias_pp": -0.15344285828373083,
+            "max_abs_error_pp": -0.14991464015378053,
+            "end_residual_pp": -0.14913270167368164
+          }
+        }
+      }
+    },
+    "modified/PD0_Emax": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 95.88379252456087,
+          "end_weight_kg": 90.65908332715145,
+          "prior_weight_loss_kg": 11.316207475439128,
+          "signed_weight_change_kg": -5.224709197409425,
+          "change_pct_of_baseline": -4.8737958931058065,
+          "change_pct_of_phase_start": -5.44900140038902,
+          "pct_of_weight_loss_recovered": -46.17014321051655,
+          "mean_weight_change_kg_per_week": -0.10884810827936302,
+          "days_to_half_regain": null,
+          "fat_change_kg": -3.1902674430190316,
+          "fat_free_change_kg": -2.034441754390393,
+          "week_7_weight_change_kg": -2.508895730938818,
+          "start_concentration_nmol_per_l": 58.2594319592113,
+          "week_7_concentration_nmol_per_l": 59.26588166945738,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1415.378110812353,
+          "week_7_suppression_kcal_per_day": 1427.3646950500454,
+          "start_intake_kcal_per_day": 2110.805687391356,
+          "peak_first_8_weeks_intake_kcal_per_day": 2360.31891571266,
+          "start_thermogenesis_kcal_per_day": -130.15866235719022,
+          "week_7_thermogenesis_kcal_per_day": -100.7485389527544
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": -0.05616368977531039,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.37953154059677274
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.2625013582373992
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.1543045604592479
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.07394618425547583
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.03524769768718117
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.01675531068279068
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.007954284136443945
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.597396469198701,
+            "mae_pp": 1.3160562626338168,
+            "end_residual_pp": 2.270040417118885,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -15.429959582881114,
+            "bias_pp": 1.266259162015988,
+            "max_abs_error_pp": 2.3336746902104366
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.642274463467929,
+            "mae_pp": 1.3561731839018958,
+            "end_residual_pp": 2.3262041068941954,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -4.873795893105804,
+            "bias_pp": 1.3224228517912984,
+            "max_abs_error_pp": 2.389838379985747
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 95.88379252456087,
+              "residual": -0.6162074754391256,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -5.44900140038902,
+              "residual": 2.4509985996109807,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -5.224709197409425,
+              "residual": 1.875290802590575,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -5.44900140038902,
+              "residual": 3.350998599610981,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -5.224709197409425,
+              "residual": 2.7752908025905754,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -15.429959582881114,
+              "residual": 1.9700404171188843,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -15.429959582881114,
+              "residual": 2.770040417118885,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.3988942389432524,
+            "mae_pp": -0.6519700575546801,
+            "bias_pp": -0.7017671581725089,
+            "max_abs_error_pp": 0.09723070873918971,
+            "end_residual_pp": 1.0166132578515068
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.1504291047658965,
+            "mae_pp": 0.995808282146042,
+            "bias_pp": 1.682787753547152,
+            "max_abs_error_pp": 1.3148743173087745,
+            "end_residual_pp": 3.401168169571168
+          }
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 95.88379252456087,
+          "end_weight_kg": 103.72760640133501,
+          "prior_weight_loss_kg": 11.316207475439128,
+          "signed_weight_change_kg": 7.843813876774135,
+          "change_pct_of_baseline": 7.31699055669229,
+          "change_pct_of_phase_start": 8.180541956311252,
+          "pct_of_weight_loss_recovered": 69.3148644879344,
+          "mean_weight_change_kg_per_week": 0.16341278909946114,
+          "days_to_half_regain": 101.81526556464084,
+          "fat_change_kg": 4.2659432080683715,
+          "fat_free_change_kg": 3.5778706687057635,
+          "week_7_weight_change_kg": 3.3988782583979003,
+          "start_concentration_nmol_per_l": 58.2594319592113,
+          "week_7_concentration_nmol_per_l": 0.3675034695208751,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1415.378110812353,
+          "week_7_suppression_kcal_per_day": 17.939201014964773,
+          "start_intake_kcal_per_day": 2110.805687391356,
+          "peak_first_8_weeks_intake_kcal_per_day": 3218.950540094045,
+          "start_thermogenesis_kcal_per_day": -130.15866235719022,
+          "week_7_thermogenesis_kcal_per_day": 38.33990959790074
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 0.34383631022468997,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.4420401749154643
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.4450947416551667
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.24878464179661774
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.11977676043761765
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.05894247780085787
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.029129949714541692
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.014422531551586126
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 2.9419920550619048,
+            "mae_pp": 2.849510541409178,
+            "end_residual_pp": 2.160826866916983,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -3.2391731330830176,
+            "bias_pp": 2.849510541409178,
+            "max_abs_error_pp": 3.5826531108801554
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 2.6103659282306224,
+            "mae_pp": 2.5056742311844884,
+            "end_residual_pp": 1.8169905566922928,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 7.316990556692293,
+            "bias_pp": 2.5056742311844884,
+            "max_abs_error_pp": 3.2388168006554654
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 95.88379252456087,
+              "residual": 0.48379252456086874,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 8.180541956311252,
+              "residual": 1.280541956311252,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 7.843813876774135,
+              "residual": 1.7438138767741354,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 8.180541956311252,
+              "residual": 1.6805419563112522,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 7.843813876774135,
+              "residual": 2.2438138767741354,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -3.2391731330830176,
+              "residual": 1.7608268669169824,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -3.2391731330830176,
+              "residual": 1.9608268669169826,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.35039535956262524,
+            "mae_pp": 0.338484077367454,
+            "bias_pp": 0.338484077367454,
+            "max_abs_error_pp": 0.4618925618880114,
+            "end_residual_pp": 1.0052104806096196
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.9333378882034968,
+            "mae_pp": 2.0209534466612524,
+            "bias_pp": 2.7230389890871156,
+            "max_abs_error_pp": 1.6660419650184775,
+            "end_residual_pp": 3.3897653923292808
+          }
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 89.05960942163182,
+          "end_weight_kg": 105.42648475154994,
+          "prior_weight_loss_kg": 16.540390578368175,
+          "signed_weight_change_kg": 16.366875329918116,
+          "change_pct_of_baseline": 15.498934971513368,
+          "change_pct_of_phase_start": 18.377438926812474,
+          "pct_of_weight_loss_recovered": 98.95096039221114,
+          "mean_weight_change_kg_per_week": 0.3147476024984253,
+          "days_to_half_regain": 54.192461993575364,
+          "fat_change_kg": 9.415141120406219,
+          "fat_free_change_kg": 6.951734209511898,
+          "week_7_weight_change_kg": 7.686642461446098,
+          "start_concentration_nmol_per_l": 59.272243859069356,
+          "week_7_concentration_nmol_per_l": 0.37386565911073977,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1427.4398071972405,
+          "week_7_suppression_kcal_per_day": 18.24773902764777,
+          "start_intake_kcal_per_day": 2950.7773612305987,
+          "peak_first_8_weeks_intake_kcal_per_day": 3768.229789113077,
+          "start_thermogenesis_kcal_per_day": -56.93625610677828,
+          "week_7_thermogenesis_kcal_per_day": 117.09779180791563
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 1.6367513462422565,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 1.0398596403471454
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.609706380212236
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.1949913738303883
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.030724538505803173
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 5.720042059400316,
+            "mae_pp": 5.71496239445603,
+            "end_residual_pp": 5.435686317755623,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.16431368224437692,
+            "bias_pp": 5.71496239445603,
+            "max_abs_error_pp": 5.964300729733454
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 4.085326344985782,
+            "mae_pp": 4.078211048213774,
+            "end_residual_pp": 3.7989349715133667,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 15.498934971513368,
+            "bias_pp": 4.078211048213774,
+            "max_abs_error_pp": 4.327549383491197
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 89.05960942163182,
+              "residual": 1.5596094216318193,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.42648475154994,
+              "residual": 6.4264847515499355,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -15.66324865375774,
+              "residual": 1.63675134624226,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -16.540390578368175,
+              "residual": 1.5596094216318264,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 15.498934971513368,
+              "residual": 3.898934971513368,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 18.377438926812474,
+              "residual": 3.577438926812473,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 16.366875329918116,
+              "residual": 4.366875329918116,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.1643136822443739,
+              "residual": 5.435686317755626,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 1.0389180080654148,
+            "mae_pp": 1.0678965304695396,
+            "bias_pp": 1.0678965304695396,
+            "max_abs_error_pp": 0.7187861978305765,
+            "end_residual_pp": 0.2932410384926536
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.004390106820633122,
+            "mae_pp": 0.036387284092935346,
+            "bias_pp": 0.036387284092935346,
+            "max_abs_error_pp": -0.3127230485460277,
+            "end_residual_pp": -0.7382682078839506
+          }
+        }
+      }
+    },
+    "modified/PD1_Emax": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.98444808683935,
+          "end_weight_kg": 89.7565379758102,
+          "prior_weight_loss_kg": 10.215551913160652,
+          "signed_weight_change_kg": -7.227910111029146,
+          "change_pct_of_baseline": -6.7424534617809195,
+          "change_pct_of_phase_start": -7.452648598419938,
+          "pct_of_weight_loss_recovered": -70.75398541822747,
+          "mean_weight_change_kg_per_week": -0.15058146064644054,
+          "days_to_half_regain": null,
+          "fat_change_kg": -4.305371949898905,
+          "fat_free_change_kg": -2.922538161130241,
+          "week_7_weight_change_kg": -2.821495364172904,
+          "start_concentration_nmol_per_l": 58.25943195921373,
+          "week_7_concentration_nmol_per_l": 59.2658816694562,
+          "start_gain_kcal_per_kg_day": 63.959288582283946,
+          "week_7_gain_kcal_per_kg_day": 63.69641034546322,
+          "start_suppression_kcal_per_day": 967.8330173183906,
+          "week_7_suppression_kcal_per_day": 976.0294221528601,
+          "start_intake_kcal_per_day": 2119.948252115413,
+          "peak_first_8_weeks_intake_kcal_per_day": 2308.238450313317,
+          "start_thermogenesis_kcal_per_day": -123.24522017097762,
+          "week_7_thermogenesis_kcal_per_day": -105.20241000501025
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 0.9705672451859613,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.4132237671981116
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.3161347597374937
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.2140974462661691
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.12511333073122732
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.07264923913799382
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.042019678807053706
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.0242477243123691
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.2455349535003168,
+            "mae_pp": 1.1941525960407215,
+            "end_residual_pp": 1.4281137834050348,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -16.271886216594964,
+            "bias_pp": 1.1941525960407215,
+            "max_abs_error_pp": 1.6220955779039876
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.41874491862837915,
+            "mae_pp": 0.36659759497094385,
+            "end_residual_pp": 0.45754653821907354,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -6.742453461780926,
+            "bias_pp": 0.22358535085476028,
+            "max_abs_error_pp": 0.6515283327180263
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 96.98444808683935,
+              "residual": 0.48444808683935037,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -7.452648598419938,
+              "residual": 0.4473514015800619,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -7.227910111029146,
+              "residual": -0.12791011102914673,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -7.452648598419938,
+              "residual": 1.3473514015800623,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -7.227910111029146,
+              "residual": 0.7720898889708536,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -16.271886216594964,
+              "residual": 1.128113783405034,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -16.271886216594964,
+              "residual": 1.9281137834050348,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.7507557546416366,
+            "mae_pp": -0.7738737241477753,
+            "bias_pp": -0.7738737241477753,
+            "max_abs_error_pp": -0.6143484035672593,
+            "end_residual_pp": 0.17468662413765657
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": -0.07310044007365324,
+            "mae_pp": 0.006232693215090068,
+            "bias_pp": 0.5839502526106141,
+            "max_abs_error_pp": -0.4234357299589462,
+            "end_residual_pp": 1.532510600896046
+          }
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.98444808683935,
+          "end_weight_kg": 103.6053803252472,
+          "prior_weight_loss_kg": 10.215551913160652,
+          "signed_weight_change_kg": 6.620932238407846,
+          "change_pct_of_baseline": 6.176242759708812,
+          "change_pct_of_phase_start": 6.826797872252157,
+          "pct_of_weight_loss_recovered": 64.81228126184868,
+          "mean_weight_change_kg_per_week": 0.13793608830016346,
+          "days_to_half_regain": 116.92889775788817,
+          "fat_change_kg": 3.565596265902201,
+          "fat_free_change_kg": 3.0553359725056453,
+          "week_7_weight_change_kg": 2.8531040691117227,
+          "start_concentration_nmol_per_l": 58.25943195921373,
+          "week_7_concentration_nmol_per_l": 0.3675034695208558,
+          "start_gain_kcal_per_kg_day": 63.959288582283946,
+          "week_7_gain_kcal_per_kg_day": 94.60657469723742,
+          "start_suppression_kcal_per_day": 967.8330173183906,
+          "week_7_suppression_kcal_per_day": 12.266793526026962,
+          "start_intake_kcal_per_day": 2119.948252115413,
+          "peak_first_8_weeks_intake_kcal_per_day": 3146.2707608527594,
+          "start_thermogenesis_kcal_per_day": -123.24522017097762,
+          "week_7_thermogenesis_kcal_per_day": 29.391700905187815
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 1.3705672451859616,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.3674009440617798
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.3780485883746718
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.21074485476457872
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.10157888445130747
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.05001993527892484
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.024723143526042546
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.012238760724521403
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 3.062091817503768,
+            "mae_pp": 3.004091513279389,
+            "end_residual_pp": 2.046810004894768,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -3.3531899951052324,
+            "bias_pp": 3.004091513279389,
+            "max_abs_error_pp": 3.738324213048397
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.7378843497530114,
+            "mae_pp": 1.6335242680934274,
+            "end_residual_pp": 0.6762427597088063,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 6.176242759708806,
+            "bias_pp": 1.6335242680934274,
+            "max_abs_error_pp": 2.3677569678624355
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 96.98444808683935,
+              "residual": 1.5844480868393447,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 6.826797872252157,
+              "residual": -0.07320212774784363,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 6.620932238407846,
+              "residual": 0.5209322384078465,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 6.826797872252157,
+              "residual": 0.32679787225215673,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 6.620932238407846,
+              "residual": 1.0209322384078465,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -3.3531899951052324,
+              "residual": 1.6468100048947676,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -3.3531899951052324,
+              "residual": 1.8468100048947678,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.4704951220044884,
+            "mae_pp": 0.49306504923766514,
+            "bias_pp": 0.49306504923766514,
+            "max_abs_error_pp": 0.6175636640562532,
+            "end_residual_pp": 0.8911936185874048
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.060856309725886,
+            "mae_pp": 1.1488034835701915,
+            "bias_pp": 1.8508890259960546,
+            "max_abs_error_pp": 0.7949821322254476,
+            "end_residual_pp": 2.2490175953457943
+          }
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.15699766849417,
+          "end_weight_kg": 105.41877163877598,
+          "prior_weight_loss_kg": 17.443002331505824,
+          "signed_weight_change_kg": 17.26177397028181,
+          "change_pct_of_baseline": 16.34637686579717,
+          "change_pct_of_phase_start": 19.5807189750189,
+          "pct_of_weight_loss_recovered": 98.96102541420477,
+          "mean_weight_change_kg_per_week": 0.33195719173618865,
+          "days_to_half_regain": 53.57911681259685,
+          "fat_change_kg": 9.895683502655572,
+          "fat_free_change_kg": 7.366090467626236,
+          "week_7_weight_change_kg": 8.179662646083926,
+          "start_concentration_nmol_per_l": 59.27224385906693,
+          "week_7_concentration_nmol_per_l": 0.37386565911071534,
+          "start_gain_kcal_per_kg_day": 63.69476305809401,
+          "week_7_gain_kcal_per_kg_day": 94.59980813829468,
+          "start_suppression_kcal_per_day": 976.080783704581,
+          "week_7_suppression_kcal_per_day": 12.477771266526824,
+          "start_intake_kcal_per_day": 2941.8271803053267,
+          "peak_first_8_weeks_intake_kcal_per_day": 3828.9557262533194,
+          "start_thermogenesis_kcal_per_day": -62.598649866817595,
+          "week_7_thermogenesis_kcal_per_day": 123.6874092123161
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 0.7820053678922108,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 1.1065560938966346
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.6386321253281734
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.20390863404110374
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.032094772805835864
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 5.556051254597451,
+            "mae_pp": 5.5480511948658915,
+            "end_residual_pp": 5.428382233689383,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.17161776631061665,
+            "bias_pp": 5.5480511948658915,
+            "max_abs_error_pp": 5.914865868796009
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 4.775356144590087,
+            "mae_pp": 4.766045826973681,
+            "end_residual_pp": 4.646376865797173,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 16.346376865797172,
+            "bias_pp": 4.766045826973681,
+            "max_abs_error_pp": 5.132860500903798
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 88.15699766849417,
+              "residual": 0.6569976684941707,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.41877163877598,
+              "residual": 6.418771638775979,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -16.517994632107786,
+              "residual": 0.7820053678922143,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -17.443002331505824,
+              "residual": 0.6569976684941778,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 16.34637686579717,
+              "residual": 4.746376865797169,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 19.5807189750189,
+              "residual": 4.7807189750189,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 17.26177397028181,
+              "residual": 5.2617739702818085,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.17161776631062037,
+              "residual": 5.428382233689379,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.8749272032625495,
+            "mae_pp": 0.9009853308794007,
+            "bias_pp": 0.9009853308794007,
+            "max_abs_error_pp": 0.6693513368931319,
+            "end_residual_pp": 0.28593695442641387
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.6944199064249377,
+            "mae_pp": 0.7242220628528422,
+            "bias_pp": 0.7242220628528422,
+            "max_abs_error_pp": 0.49258806886657336,
+            "end_residual_pp": 0.10917368639985536
+          }
+        }
+      }
+    },
+    "modified/PD1_Hill": {
+      "S07-A": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.97809729524106,
+          "end_weight_kg": 89.60117588760443,
+          "prior_weight_loss_kg": 10.221902704758946,
+          "signed_weight_change_kg": -7.37692140763663,
+          "change_pct_of_baseline": -6.8814565369744685,
+          "change_pct_of_phase_start": -7.606791237796983,
+          "pct_of_weight_loss_recovered": -72.16779126847102,
+          "mean_weight_change_kg_per_week": -0.15368586265909645,
+          "days_to_half_regain": null,
+          "fat_change_kg": -4.342854440857238,
+          "fat_free_change_kg": -3.034066966779392,
+          "week_7_weight_change_kg": -2.58197361052315,
+          "start_concentration_nmol_per_l": 58.25943195920305,
+          "week_7_concentration_nmol_per_l": 59.26588166946229,
+          "start_gain_kcal_per_kg_day": 49.5573249678321,
+          "week_7_gain_kcal_per_kg_day": 49.30968174253339,
+          "start_suppression_kcal_per_day": 805.8838171297093,
+          "week_7_suppression_kcal_per_day": 810.2755407143962,
+          "start_intake_kcal_per_day": 2145.8657441972287,
+          "peak_first_8_weeks_intake_kcal_per_day": 2280.6829914295504,
+          "start_thermogenesis_kcal_per_day": -112.47328890662249,
+          "week_7_thermogenesis_kcal_per_day": -99.59517502282166
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 0.9646429992920336,
+          "observed_anchor_pct_of_baseline": -10.5,
+          "observed_end_pct_of_baseline": -17.7,
+          "observed_group_loss_recovered_pct": -68.57142857142856,
+          "observed_group_days_to_half_regain_interpolated": null,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": -0.3500000000000001,
+              "predicted": -0.37272724006207625
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": -0.32499999999999973,
+              "predicted": -0.29774698967805513
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": -0.23750000000000004,
+              "predicted": -0.21422174557379914
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": -0.17500000000000004,
+              "predicted": -0.13623745644362728
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": -0.10000000000000009,
+              "predicted": -0.08614148361857521
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": -0.04999999999999982,
+              "predicted": -0.05425603552271929
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.0,
+              "predicted": -0.034088231093022614
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 1.3026693291743845,
+            "mae_pp": 1.2762205811330347,
+            "end_residual_pp": 1.283186462317559,
+            "observed_end_value": -17.7,
+            "predicted_end_value": -16.41681353768244,
+            "bias_pp": 1.2762205811330347,
+            "max_abs_error_pp": 1.5899405952434957
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.406557497741692,
+            "mae_pp": 0.3375515704833738,
+            "end_residual_pp": 0.3185434630255255,
+            "observed_end_value": -7.199999999999999,
+            "predicted_end_value": -6.881456536974474,
+            "bias_pp": 0.31157758184100104,
+            "max_abs_error_pp": 0.6252975959514622
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 96.5,
+              "predicted": 96.97809729524106,
+              "residual": 0.4780972952410565,
+              "n": 535,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -7.9,
+              "predicted": -7.606791237796983,
+              "residual": 0.29320876220301706,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.2
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -7.1,
+              "predicted": -7.37692140763663,
+              "residual": -0.27692140763663,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -7.8,
+                -6.5
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": -8.8,
+              "predicted": -7.606791237796983,
+              "residual": 1.1932087622030174,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -9.5,
+                -8.1
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": -8.0,
+              "predicted": -7.37692140763663,
+              "residual": 0.6230785923633704,
+              "n": 535,
+              "sd": null,
+              "ci95": [
+                -8.6,
+                -7.3
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.4,
+              "predicted": -16.41681353768244,
+              "residual": 0.9831864623175584,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -18.2,
+              "predicted": -16.41681353768244,
+              "residual": 1.783186462317559,
+              "n": 535,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": -0.6936213789675689,
+            "mae_pp": -0.6918057390554622,
+            "bias_pp": -0.6918057390554622,
+            "max_abs_error_pp": -0.6465033862277512,
+            "end_residual_pp": 0.02975930305018082
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": -0.08528786096034041,
+            "mae_pp": -0.022813331272479975,
+            "bias_pp": 0.6719424835968548,
+            "max_abs_error_pp": -0.44966646672551036,
+            "end_residual_pp": 1.393507525702498
+          }
+        }
+      },
+      "S07-B": {
+        "model_recovery": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.97809729524106,
+          "end_weight_kg": 103.67592088707077,
+          "prior_weight_loss_kg": 10.221902704758946,
+          "signed_weight_change_kg": 6.697823591829717,
+          "change_pct_of_baseline": 6.24796976849787,
+          "change_pct_of_phase_start": 6.906532277529428,
+          "pct_of_weight_loss_recovered": 65.52423541178351,
+          "mean_weight_change_kg_per_week": 0.13953799149645243,
+          "days_to_half_regain": 126.55714716603946,
+          "fat_change_kg": 3.633014782653653,
+          "fat_free_change_kg": 3.064808809176064,
+          "week_7_weight_change_kg": 2.2347605414525447,
+          "start_concentration_nmol_per_l": 58.25943195920305,
+          "week_7_concentration_nmol_per_l": 0.367503469520844,
+          "start_gain_kcal_per_kg_day": 49.5573249678321,
+          "week_7_gain_kcal_per_kg_day": 91.57436838137538,
+          "start_suppression_kcal_per_day": 805.8838171297093,
+          "week_7_suppression_kcal_per_day": 60.75040879400747,
+          "start_intake_kcal_per_day": 2145.8657441972287,
+          "peak_first_8_weeks_intake_kcal_per_day": 3116.053274459471,
+          "start_thermogenesis_kcal_per_day": -112.47328890662249,
+          "week_7_thermogenesis_kcal_per_day": 20.75761849935643
+        },
+        "comparison": {
+          "anchor_week": 20,
+          "end_week": 68,
+          "n_scored_visits": 7,
+          "anchor_residual_pp": 1.364642999292034,
+          "observed_anchor_pct_of_baseline": -10.9,
+          "observed_end_pct_of_baseline": -5.4,
+          "observed_group_loss_recovered_pct": 50.45871559633027,
+          "observed_group_days_to_half_regain_interpolated": 333.4545454545455,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 20,
+              "end_week": 24,
+              "observed": 0.1499999999999999,
+              "predicted": 0.22117932704512322
+            },
+            {
+              "start_week": 24,
+              "end_week": 28,
+              "observed": 0.17500000000000027,
+              "predicted": 0.39042118721417673
+            },
+            {
+              "start_week": 28,
+              "end_week": 36,
+              "observed": 0.125,
+              "predicted": 0.24981620945228744
+            },
+            {
+              "start_week": 36,
+              "end_week": 44,
+              "observed": 0.125,
+              "predicted": 0.12150801212576356
+            },
+            {
+              "start_week": 44,
+              "end_week": 52,
+              "observed": 0.07499999999999996,
+              "predicted": 0.059742533217564675
+            },
+            {
+              "start_week": 52,
+              "end_week": 60,
+              "observed": 0.0625,
+              "predicted": 0.02951743618748448
+            },
+            {
+              "start_week": 60,
+              "end_week": 68,
+              "observed": 0.13749999999999996,
+              "predicted": 0.014611772949482682
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 2.898227004464302,
+            "mae_pp": 2.8170756244830035,
+            "end_residual_pp": 2.1126127677898965,
+            "observed_end_value": -5.4,
+            "predicted_end_value": -3.287387232210104,
+            "bias_pp": 2.8170756244830035,
+            "max_abs_error_pp": 3.5095747319475326
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 1.6041711959977807,
+            "mae_pp": 1.4524326251909694,
+            "end_residual_pp": 0.7479697684978626,
+            "observed_end_value": 5.5,
+            "predicted_end_value": 6.247969768497862,
+            "bias_pp": 1.4524326251909694,
+            "max_abs_error_pp": 2.1449317326554986
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 20,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 95.4,
+              "predicted": 96.97809729524106,
+              "residual": 1.5780972952410508,
+              "n": 268,
+              "sd": 22.7,
+              "ci95": null,
+              "source": "Table 1 p. 1418",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.9,
+              "predicted": 6.906532277529428,
+              "residual": 0.006532277529427866,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.8,
+                7.9
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 6.1,
+              "predicted": 6.697823591829717,
+              "residual": 0.5978235918297177,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.1,
+                7.0
+              ],
+              "source": "Table 2 p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "percent",
+              "observed": 6.5,
+              "predicted": 6.906532277529428,
+              "residual": 0.4065322775294282,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                5.6,
+                7.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 20,
+              "unit": "kg",
+              "observed": 5.6,
+              "predicted": 6.697823591829717,
+              "residual": 1.0978235918297177,
+              "n": 268,
+              "sd": null,
+              "ci95": [
+                4.7,
+                6.5
+              ],
+              "source": "Supplement 1 eTable 5",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "treatment_policy",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.0,
+              "predicted": -3.287387232210104,
+              "residual": 1.7126127677898961,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            },
+            {
+              "series": "trial_product",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.2,
+              "predicted": -3.287387232210104,
+              "residual": 1.9126127677898963,
+              "n": 268,
+              "sd": null,
+              "ci95": null,
+              "source": "Results p. 1420",
+              "doi": "10.1001/jama.2021.3224"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.30663030896502264,
+            "mae_pp": 0.3060491604412796,
+            "bias_pp": 0.3060491604412796,
+            "max_abs_error_pp": 0.3888141829553886,
+            "end_residual_pp": 0.9569963814825333
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.9271431559706552,
+            "mae_pp": 0.9677118406677334,
+            "bias_pp": 1.6697973830935966,
+            "max_abs_error_pp": 0.5721568970185107,
+            "end_residual_pp": 2.3207446041348505
+          }
+        }
+      },
+      "S07-C": {
+        "model_recovery": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.00111197068142,
+          "end_weight_kg": 105.40196644637236,
+          "prior_weight_loss_kg": 17.598888029318573,
+          "signed_weight_change_kg": 17.400854475690934,
+          "change_pct_of_baseline": 16.478081889858842,
+          "change_pct_of_phase_start": 19.77344840993399,
+          "pct_of_weight_loss_recovered": 98.87473826018027,
+          "mean_weight_change_kg_per_week": 0.33463181684021026,
+          "days_to_half_regain": 59.88442509634214,
+          "fat_change_kg": 9.949049899395412,
+          "fat_free_change_kg": 7.4518045762955225,
+          "week_7_weight_change_kg": 7.4726894166767295,
+          "start_concentration_nmol_per_l": 59.27224385904815,
+          "week_7_concentration_nmol_per_l": 0.3738656591107043,
+          "start_gain_kcal_per_kg_day": 49.30812979141916,
+          "week_7_gain_kcal_per_kg_day": 91.53793185302347,
+          "start_suppression_kcal_per_day": 810.3030631321907,
+          "week_7_suppression_kcal_per_day": 61.39657692848465,
+          "start_intake_kcal_per_day": 2864.345255484965,
+          "peak_first_8_weeks_intake_kcal_per_day": 3711.8536454659534,
+          "start_thermogenesis_kcal_per_day": -64.9468114832116,
+          "week_7_thermogenesis_kcal_per_day": 113.06141284215481
+        },
+        "comparison": {
+          "anchor_week": 68,
+          "end_week": 120,
+          "n_scored_visits": 4,
+          "anchor_residual_pp": 0.6343863358725699,
+          "observed_anchor_pct_of_baseline": -17.3,
+          "observed_end_pct_of_baseline": -5.6,
+          "observed_group_loss_recovered_pct": 67.6300578034682,
+          "observed_group_days_to_half_regain_interpolated": 178.72340425531914,
+          "interval_rates_pp_of_baseline_per_week": [
+            {
+              "start_week": 68,
+              "end_week": 75,
+              "observed": 0.48571428571428577,
+              "predicted": 1.0109157760655747
+            },
+            {
+              "start_week": 75,
+              "end_week": 80,
+              "observed": 0.5199999999999999,
+              "predicted": 0.6950571310478404
+            },
+            {
+              "start_week": 80,
+              "end_week": 104,
+              "observed": 0.1958333333333334,
+              "predicted": 0.22354504112455562
+            },
+            {
+              "start_week": 104,
+              "end_week": 120,
+              "observed": 0.0625,
+              "predicted": 0.03508155094820442
+            }
+          ],
+          "from_week_zero": {
+            "rmse_pp": 5.220377027417599,
+            "mae_pp": 5.190127707048479,
+            "end_residual_pp": 5.4124682257313985,
+            "observed_end_value": -5.6,
+            "predicted_end_value": -0.18753177426860113,
+            "bias_pp": 5.190127707048479,
+            "max_abs_error_pp": 5.851163410560128
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 4.590173213938757,
+            "mae_pp": 4.555741371175909,
+            "end_residual_pp": 4.778081889858829,
+            "observed_end_value": 11.700000000000001,
+            "predicted_end_value": 16.478081889858828,
+            "bias_pp": 4.555741371175909,
+            "max_abs_error_pp": 5.216777074687558
+          },
+          "published_endpoints": [
+            {
+              "series": "observed_weight",
+              "week": 68,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 87.5,
+              "predicted": 88.00111197068142,
+              "residual": 0.5011119706814213,
+              "n": 228,
+              "sd": 21.4,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_weight",
+              "week": 120,
+              "reference_week": null,
+              "unit": "kg",
+              "observed": 99.0,
+              "predicted": 105.40196644637236,
+              "residual": 6.401966446372356,
+              "n": 197,
+              "sd": 22.5,
+              "ci95": null,
+              "source": "Table 2 p. 1558",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -17.3,
+              "predicted": -16.665613664127438,
+              "residual": 0.6343863358725628,
+              "n": 228,
+              "sd": 9.3,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 68,
+              "reference_week": 0,
+              "unit": "kg",
+              "observed": -18.1,
+              "predicted": -17.598888029318573,
+              "residual": 0.5011119706814284,
+              "n": 228,
+              "sd": 10.1,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percentage_points",
+              "observed": 11.6,
+              "predicted": 16.478081889858842,
+              "residual": 4.8780818898588425,
+              "n": 197,
+              "sd": 7.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "percent",
+              "observed": 14.8,
+              "predicted": 19.77344840993399,
+              "residual": 4.97344840993399,
+              "n": 197,
+              "sd": 10.7,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_phase_change",
+              "week": 120,
+              "reference_week": 68,
+              "unit": "kg",
+              "observed": 12.0,
+              "predicted": 17.400854475690934,
+              "residual": 5.4008544756909345,
+              "n": 197,
+              "sd": 8.4,
+              "ci95": null,
+              "source": "Appendix S1 Table S1",
+              "doi": "10.1111/dom.14725"
+            },
+            {
+              "series": "observed_change",
+              "week": 120,
+              "reference_week": 0,
+              "unit": "percent",
+              "observed": -5.6,
+              "predicted": -0.1875317742685971,
+              "residual": 5.412468225731403,
+              "n": 197,
+              "sd": 8.9,
+              "ci95": null,
+              "source": "Results §3.3 p. 1558",
+              "doi": "10.1111/dom.14725"
+            }
+          ]
+        },
+        "delta_vs_m07": {
+          "from_week_zero": {
+            "rmse_pp": 0.5392529760826976,
+            "mae_pp": 0.543061843061988,
+            "bias_pp": 0.543061843061988,
+            "max_abs_error_pp": 0.6056488786572505,
+            "end_residual_pp": 0.27002294646842895
+          },
+          "change_since_anchor_in_pp_of_baseline": {
+            "rmse_pp": 0.5092369757736082,
+            "mae_pp": 0.5139176070550704,
+            "bias_pp": 0.5139176070550704,
+            "max_abs_error_pp": 0.5765046426503329,
+            "end_residual_pp": 0.24087871046151133
+          }
+        }
+      }
+    }
+  },
+  "counterfactuals": {
+    "M07": {
+      "S07-B": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 98.44003538992435,
+          "end_weight_kg": 100.16999764870943,
+          "prior_weight_loss_kg": 8.759964610075656,
+          "signed_weight_change_kg": 1.7299622587850791,
+          "change_pct_of_baseline": 1.6137707637920513,
+          "change_pct_of_phase_start": 1.7573767135826794,
+          "pct_of_weight_loss_recovered": 19.748507394599375,
+          "mean_weight_change_kg_per_week": 0.03604088039135581,
+          "days_to_half_regain": null,
+          "fat_change_kg": 0.9365001833049789,
+          "fat_free_change_kg": 0.7934620754801003,
+          "week_7_weight_change_kg": 0.45149401628289354,
+          "start_concentration_nmol_per_l": 58.25943195920968,
+          "week_7_concentration_nmol_per_l": 0.36750346952085117,
+          "start_gain_kcal_per_kg_day": 54.307879314145396,
+          "week_7_gain_kcal_per_kg_day": 54.307879314145396,
+          "start_suppression_kcal_per_day": 707.689055406167,
+          "week_7_suppression_kcal_per_day": 8.969600507481811,
+          "start_intake_kcal_per_day": 2117.4545947272154,
+          "peak_first_8_weeks_intake_kcal_per_day": 2792.319232345468,
+          "start_thermogenesis_kcal_per_day": -119.06186358062047,
+          "week_7_thermogenesis_kcal_per_day": -17.649891459205183
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 98.44003538992435,
+          "end_weight_kg": 102.69465571637308,
+          "prior_weight_loss_kg": 8.759964610075656,
+          "signed_weight_change_kg": 4.25462032644873,
+          "change_pct_of_baseline": 3.968862244821577,
+          "change_pct_of_phase_start": 4.3220426624147725,
+          "pct_of_weight_loss_recovered": 48.56892140357614,
+          "mean_weight_change_kg_per_week": 0.08863792346768189,
+          "days_to_half_regain": null,
+          "fat_change_kg": 2.918890082723017,
+          "fat_free_change_kg": 1.3357302437257133,
+          "week_7_weight_change_kg": 2.350326644883964,
+          "start_concentration_nmol_per_l": 58.25943195920968,
+          "week_7_concentration_nmol_per_l": 0.36750346952086715,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 3181.6051872503963,
+          "peak_first_8_weeks_intake_kcal_per_day": 3181.6051872503963,
+          "start_thermogenesis_kcal_per_day": -119.06186358062047,
+          "week_7_thermogenesis_kcal_per_day": 15.100099001334526
+        },
+        "reverse_lifestyle_policy": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 98.44003538992435,
+          "end_weight_kg": 106.88377621050552,
+          "prior_weight_loss_kg": 8.759964610075656,
+          "signed_weight_change_kg": 8.44374082058117,
+          "change_pct_of_baseline": 7.8766238997958675,
+          "change_pct_of_phase_start": 8.577547526405516,
+          "pct_of_weight_loss_recovered": 96.39012480563258,
+          "mean_weight_change_kg_per_week": 0.17591126709544103,
+          "days_to_half_regain": 65.88136863023941,
+          "fat_change_kg": 6.233252884671678,
+          "fat_free_change_kg": 2.210487935909491,
+          "week_7_weight_change_kg": 3.5680040525649304,
+          "start_concentration_nmol_per_l": 58.25943195920968,
+          "week_7_concentration_nmol_per_l": 0.36750346952087576,
+          "start_gain_kcal_per_kg_day": 54.307879314145396,
+          "week_7_gain_kcal_per_kg_day": 94.48424797081977,
+          "start_suppression_kcal_per_day": 707.689055406167,
+          "week_7_suppression_kcal_per_day": 8.969600507482404,
+          "start_intake_kcal_per_day": 2617.4545947272154,
+          "peak_first_8_weeks_intake_kcal_per_day": 3370.1036774356908,
+          "start_thermogenesis_kcal_per_day": -119.06186358062047,
+          "week_7_thermogenesis_kcal_per_day": 61.11687472162829
+        }
+      },
+      "S07-C": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 87.97033565745812,
+          "end_weight_kg": 104.03337338131847,
+          "prior_weight_loss_kg": 17.629664342541872,
+          "signed_weight_change_kg": 16.063037723860347,
+          "change_pct_of_baseline": 15.211209965776845,
+          "change_pct_of_phase_start": 18.25960717759126,
+          "pct_of_weight_loss_recovered": 91.11369003832296,
+          "mean_weight_change_kg_per_week": 0.30890457161269896,
+          "days_to_half_regain": 99.38359967660138,
+          "fat_change_kg": 12.320075470986467,
+          "fat_free_change_kg": 3.7429622528738804,
+          "week_7_weight_change_kg": 5.256960761107109,
+          "start_concentration_nmol_per_l": 59.27224385906618,
+          "week_7_concentration_nmol_per_l": 0.37386565911071495,
+          "start_gain_kcal_per_kg_day": 53.9611055430804,
+          "week_7_gain_kcal_per_kg_day": 53.9611055430804,
+          "start_suppression_kcal_per_day": 713.7199035986017,
+          "week_7_suppression_kcal_per_day": 9.123869513823285,
+          "start_intake_kcal_per_day": 3044.476338161244,
+          "peak_first_8_weeks_intake_kcal_per_day": 3506.9119661900595,
+          "start_thermogenesis_kcal_per_day": -59.41421661591118,
+          "week_7_thermogenesis_kcal_per_day": 88.65895102486307
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 87.97033565745812,
+          "end_weight_kg": 105.16042995238985,
+          "prior_weight_loss_kg": 17.629664342541872,
+          "signed_weight_change_kg": 17.190094294931725,
+          "change_pct_of_baseline": 16.278498385352012,
+          "change_pct_of_phase_start": 19.54078515951911,
+          "pct_of_weight_loss_recovered": 97.50664539568444,
+          "mean_weight_change_kg_per_week": 0.3305787364409947,
+          "days_to_half_regain": 56.787483430536575,
+          "fat_change_kg": 13.2616045400285,
+          "fat_free_change_kg": 3.928489754903225,
+          "week_7_weight_change_kg": 8.095124870674994,
+          "start_concentration_nmol_per_l": 59.27224385906618,
+          "week_7_concentration_nmol_per_l": 0.37386565911071884,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 4481.698176024341,
+          "peak_first_8_weeks_intake_kcal_per_day": 4481.698176024341,
+          "start_thermogenesis_kcal_per_day": -59.41421661591118,
+          "week_7_thermogenesis_kcal_per_day": 139.10341933071211
+        },
+        "reverse_lifestyle_policy": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 87.97033565745812,
+          "end_weight_kg": 100.8540492679283,
+          "prior_weight_loss_kg": 17.629664342541872,
+          "signed_weight_change_kg": 12.883713610470181,
+          "change_pct_of_baseline": 12.200486373551309,
+          "change_pct_of_phase_start": 14.64552057711502,
+          "pct_of_weight_loss_recovered": 73.07974423188926,
+          "mean_weight_change_kg_per_week": 0.24776372327827273,
+          "days_to_half_regain": 109.54686919849847,
+          "fat_change_kg": 9.84866255710353,
+          "fat_free_change_kg": 3.035051053366651,
+          "week_7_weight_change_kg": 5.067548981418383,
+          "start_concentration_nmol_per_l": 59.27224385906618,
+          "week_7_concentration_nmol_per_l": 0.37386565911073494,
+          "start_gain_kcal_per_kg_day": 53.9611055430804,
+          "week_7_gain_kcal_per_kg_day": 94.47537750295513,
+          "start_suppression_kcal_per_day": 713.7199035986017,
+          "week_7_suppression_kcal_per_day": 9.123869513823776,
+          "start_intake_kcal_per_day": 2544.476338161244,
+          "peak_first_8_weeks_intake_kcal_per_day": 3560.236122604357,
+          "start_thermogenesis_kcal_per_day": -59.41421661591118,
+          "week_7_thermogenesis_kcal_per_day": 91.5571883700997
+        }
+      }
+    },
+    "original/PD0_Emax": {
+      "S07-B": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.63621660287363,
+          "end_weight_kg": 103.3235846099431,
+          "prior_weight_loss_kg": 10.563783397126372,
+          "signed_weight_change_kg": 6.687368007069466,
+          "change_pct_of_baseline": 6.238216424505099,
+          "change_pct_of_phase_start": 6.920146754659481,
+          "pct_of_weight_loss_recovered": 63.30466799317948,
+          "mean_weight_change_kg_per_week": 0.1393201668139472,
+          "days_to_half_regain": 146.8399018387994,
+          "fat_change_kg": 4.749598091345291,
+          "fat_free_change_kg": 1.937769915724175,
+          "week_7_weight_change_kg": 2.5234215809392424,
+          "start_concentration_nmol_per_l": 58.25943195921361,
+          "week_7_concentration_nmol_per_l": 0.36750346952085094,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1415.378110812381,
+          "week_7_suppression_kcal_per_day": 17.9392010149636,
+          "start_intake_kcal_per_day": 2025.4241974730114,
+          "peak_first_8_weeks_intake_kcal_per_day": 3198.1793612819474,
+          "start_thermogenesis_kcal_per_day": -141.74682800638908,
+          "week_7_thermogenesis_kcal_per_day": 34.80200257583573
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.63621660287363,
+          "end_weight_kg": 103.38352812394328,
+          "prior_weight_loss_kg": 10.563783397126372,
+          "signed_weight_change_kg": 6.747311521069648,
+          "change_pct_of_baseline": 6.294133881594821,
+          "change_pct_of_phase_start": 6.982176825897183,
+          "pct_of_weight_loss_recovered": 63.8721116044948,
+          "mean_weight_change_kg_per_week": 0.14056899002228432,
+          "days_to_half_regain": 120.13863480167207,
+          "fat_change_kg": 4.8013827871617,
+          "fat_free_change_kg": 1.945928733907948,
+          "week_7_weight_change_kg": 3.5748224150288195,
+          "start_concentration_nmol_per_l": 58.25943195921361,
+          "week_7_concentration_nmol_per_l": 0.3675034695208545,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 3440.8023082853924,
+          "peak_first_8_weeks_intake_kcal_per_day": 3440.8023082853924,
+          "start_thermogenesis_kcal_per_day": -141.74682800638908,
+          "week_7_thermogenesis_kcal_per_day": 36.35142792774399
+        }
+      },
+      "S07-C": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.38653997468042,
+          "end_weight_kg": 105.1226008420969,
+          "prior_weight_loss_kg": 17.213460025319577,
+          "signed_weight_change_kg": 16.736060867416484,
+          "change_pct_of_baseline": 15.848542488083792,
+          "change_pct_of_phase_start": 18.935078658142707,
+          "pct_of_weight_loss_recovered": 97.22659385619812,
+          "mean_weight_change_kg_per_week": 0.3218473243733939,
+          "days_to_half_regain": 67.76727686321227,
+          "fat_change_kg": 12.952568975505564,
+          "fat_free_change_kg": 3.78349189191092,
+          "week_7_weight_change_kg": 6.797573566339679,
+          "start_concentration_nmol_per_l": 59.272243859073455,
+          "week_7_concentration_nmol_per_l": 0.3738656591107153,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1427.4398071972887,
+          "week_7_suppression_kcal_per_day": 18.2477390276466,
+          "start_intake_kcal_per_day": 3014.7189586909335,
+          "peak_first_8_weeks_intake_kcal_per_day": 3888.564261893075,
+          "start_thermogenesis_kcal_per_day": -50.26213400000372,
+          "week_7_thermogenesis_kcal_per_day": 135.0826328837895
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.38653997468042,
+          "end_weight_kg": 105.16879661502662,
+          "prior_weight_loss_kg": 17.213460025319577,
+          "signed_weight_change_kg": 16.782256640346205,
+          "change_pct_of_baseline": 15.89228848517633,
+          "change_pct_of_phase_start": 18.987344277933857,
+          "pct_of_weight_loss_recovered": 97.4949639158013,
+          "mean_weight_change_kg_per_week": 0.3227357046220424,
+          "days_to_half_regain": 57.19045157850601,
+          "fat_change_kg": 12.992976143317328,
+          "fat_free_change_kg": 3.7892804970288765,
+          "week_7_weight_change_kg": 7.866995980474769,
+          "start_concentration_nmol_per_l": 59.272243859073455,
+          "week_7_concentration_nmol_per_l": 0.3738656591107195,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 4442.158765888223,
+          "peak_first_8_weeks_intake_kcal_per_day": 4442.158765888223,
+          "start_thermogenesis_kcal_per_day": -50.26213400000372,
+          "week_7_thermogenesis_kcal_per_day": 136.56617973091306
+        },
+        "maintain_lifestyle": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.38653997468042,
+          "end_weight_kg": 101.60918068295729,
+          "prior_weight_loss_kg": 17.213460025319577,
+          "signed_weight_change_kg": 13.22264070827687,
+          "change_pct_of_baseline": 12.521440064656128,
+          "change_pct_of_phase_start": 14.960016210686247,
+          "pct_of_weight_loss_recovered": 76.8157052029485,
+          "mean_weight_change_kg_per_week": 0.2542815520822475,
+          "days_to_half_regain": 100.88341000911363,
+          "fat_change_kg": 10.167232841277894,
+          "fat_free_change_kg": 3.0554078669989764,
+          "week_7_weight_change_kg": 5.158145029852321,
+          "start_concentration_nmol_per_l": 59.272243859073455,
+          "week_7_concentration_nmol_per_l": 0.3738656591107221,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 1427.4398071972887,
+          "week_7_suppression_kcal_per_day": 18.247739027646922,
+          "start_intake_kcal_per_day": 2602.553294956112,
+          "peak_first_8_weeks_intake_kcal_per_day": 3594.5776935428257,
+          "start_thermogenesis_kcal_per_day": -50.26213400000372,
+          "week_7_thermogenesis_kcal_per_day": 96.64890276674339
+        }
+      }
+    },
+    "original/PD1_Emax": {
+      "S07-B": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.93840365534408,
+          "end_weight_kg": 102.92215701628704,
+          "prior_weight_loss_kg": 10.261596344655928,
+          "signed_weight_change_kg": 5.98375336094297,
+          "change_pct_of_baseline": 5.581859478491576,
+          "change_pct_of_phase_start": 6.172737671870145,
+          "pct_of_weight_loss_recovered": 58.31211012367691,
+          "mean_weight_change_kg_per_week": 0.12466152835297854,
+          "days_to_half_regain": 187.83147450318796,
+          "fat_change_kg": 4.198981767277047,
+          "fat_free_change_kg": 1.7847715936659228,
+          "week_7_weight_change_kg": 2.135492996400302,
+          "start_concentration_nmol_per_l": 58.259431959213714,
+          "week_7_concentration_nmol_per_l": 0.3675034695208506,
+          "start_gain_kcal_per_kg_day": 85.74871056784971,
+          "week_7_gain_kcal_per_kg_day": 85.74871056784971,
+          "start_suppression_kcal_per_day": 1282.653708724895,
+          "week_7_suppression_kcal_per_day": 16.256986410647244,
+          "start_intake_kcal_per_day": 2029.8954573050778,
+          "peak_first_8_weeks_intake_kcal_per_day": 3121.6505169105367,
+          "start_thermogenesis_kcal_per_day": -139.4522940103539,
+          "week_7_thermogenesis_kcal_per_day": 24.886027027320022
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 107.2,
+          "phase_start_weight_kg": 96.93840365534408,
+          "end_weight_kg": 103.3540181119326,
+          "prior_weight_loss_kg": 10.261596344655928,
+          "signed_weight_change_kg": 6.4156144565885285,
+          "change_pct_of_baseline": 5.98471497816094,
+          "change_pct_of_phase_start": 6.6182381952550795,
+          "pct_of_weight_loss_recovered": 62.520627796177884,
+          "mean_weight_change_kg_per_week": 0.133658634512261,
+          "days_to_half_regain": 126.86800105883518,
+          "fat_change_kg": 4.546314856438116,
+          "fat_free_change_kg": 1.8692996001504127,
+          "week_7_weight_change_kg": 3.4161842159406177,
+          "start_concentration_nmol_per_l": 58.259431959213714,
+          "week_7_concentration_nmol_per_l": 0.36750346952085444,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 3407.4821638502804,
+          "peak_first_8_weeks_intake_kcal_per_day": 3407.4821638502804,
+          "start_thermogenesis_kcal_per_day": -139.4522940103539,
+          "week_7_thermogenesis_kcal_per_day": 33.59587978877003
+        }
+      },
+      "S07-C": {
+        "hold_gain_at_withdrawal": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.12740061865142,
+          "end_weight_kg": 104.97343332013214,
+          "prior_weight_loss_kg": 17.472599381348573,
+          "signed_weight_change_kg": 16.846032701480723,
+          "change_pct_of_baseline": 15.952682482462807,
+          "change_pct_of_phase_start": 19.11554474910429,
+          "pct_of_weight_loss_recovered": 96.41400420056166,
+          "mean_weight_change_kg_per_week": 0.3239621673361678,
+          "days_to_half_regain": 72.87349544740051,
+          "fat_change_kg": 13.014701264276518,
+          "fat_free_change_kg": 3.8313314372042058,
+          "week_7_weight_change_kg": 6.536960563373441,
+          "start_concentration_nmol_per_l": 59.2722438590729,
+          "week_7_concentration_nmol_per_l": 0.37386565911073516,
+          "start_gain_kcal_per_kg_day": 85.66987209815245,
+          "week_7_gain_kcal_per_kg_day": 85.66987209815245,
+          "start_suppression_kcal_per_day": 1293.58434237213,
+          "week_7_suppression_kcal_per_day": 16.536591855459815,
+          "start_intake_kcal_per_day": 3010.1710753331226,
+          "peak_first_8_weeks_intake_kcal_per_day": 3819.590784203716,
+          "start_thermogenesis_kcal_per_day": -52.19085083810864,
+          "week_7_thermogenesis_kcal_per_day": 126.95159255081283
+        },
+        "remove_pd_immediately": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.12740061865142,
+          "end_weight_kg": 105.16288917943955,
+          "prior_weight_loss_kg": 17.472599381348573,
+          "signed_weight_change_kg": 17.035488560788124,
+          "change_pct_of_baseline": 16.132091440140268,
+          "change_pct_of_phase_start": 19.33052426509753,
+          "pct_of_weight_loss_recovered": 97.49830685738122,
+          "mean_weight_change_kg_per_week": 0.32760554924592544,
+          "days_to_half_regain": 57.09961206086505,
+          "fat_change_kg": 13.176503084829967,
+          "fat_free_change_kg": 3.858985475958157,
+          "week_7_weight_change_kg": 7.993605752176691,
+          "start_concentration_nmol_per_l": 59.2722438590729,
+          "week_7_concentration_nmol_per_l": 0.3738656591107192,
+          "start_gain_kcal_per_kg_day": 95.0,
+          "week_7_gain_kcal_per_kg_day": 95.0,
+          "start_suppression_kcal_per_day": 0.0,
+          "week_7_suppression_kcal_per_day": 0.0,
+          "start_intake_kcal_per_day": 4466.777004710977,
+          "peak_first_8_weeks_intake_kcal_per_day": 4466.777004710977,
+          "start_thermogenesis_kcal_per_day": -52.19085083810864,
+          "week_7_thermogenesis_kcal_per_day": 138.48164717965568
+        },
+        "maintain_lifestyle": {
+          "baseline_weight_kg": 105.6,
+          "phase_start_weight_kg": 88.12740061865142,
+          "end_weight_kg": 101.56361255966279,
+          "prior_weight_loss_kg": 17.472599381348573,
+          "signed_weight_change_kg": 13.436211941011365,
+          "change_pct_of_baseline": 12.723685550200157,
+          "change_pct_of_phase_start": 15.246349996357097,
+          "pct_of_weight_loss_recovered": 76.89875815131481,
+          "mean_weight_change_kg_per_week": 0.2583886911732955,
+          "days_to_half_regain": 100.53848658092548,
+          "fat_change_kg": 10.319555185354105,
+          "fat_free_change_kg": 3.11665675565726,
+          "week_7_weight_change_kg": 5.253202460164843,
+          "start_concentration_nmol_per_l": 59.2722438590729,
+          "week_7_concentration_nmol_per_l": 0.37386565911067415,
+          "start_gain_kcal_per_kg_day": 85.66987209815245,
+          "week_7_gain_kcal_per_kg_day": 94.88072790306882,
+          "start_suppression_kcal_per_day": 1293.58434237213,
+          "week_7_suppression_kcal_per_day": 16.536591855457146,
+          "start_intake_kcal_per_day": 2593.3930371478805,
+          "peak_first_8_weeks_intake_kcal_per_day": 3608.366372774255,
+          "start_thermogenesis_kcal_per_day": -52.19085083810864,
+          "week_7_thermogenesis_kcal_per_day": 98.24418899004297
+        }
+      }
+    }
+  }
+}
