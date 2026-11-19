@@ -28,6 +28,8 @@ Il [registro dei dati STEP](../data/processed/README.md) documenta osservazioni 
 
 La calibrazione M09 seleziona il target longitudinale osservato on-treatment di STEP 1, Fig. 1B p. 994. Il braccio placebo concorre alla stima del deficit efficace condiviso. Le stime a 68 settimane in Tab. 2 e Appendix Tab. S2 costituiscono riferimenti separati dal target. [Protocollo M09](identification_protocol.md)
 
+M10 deriva l’invariante dalle eq. 3–4 del Webappendix di Hall 2011, con il coefficiente della relazione tissutale a p. 4 attorno all’eq. 10. L’equilibrio e la risposta lineare usano le eq. 10–15 e il guadagno di Hall 2024, Methods e Tab. 1. La cinetica tipica e gli estremi marginali usati nel disegno Sobol provengono dalla Tab. 4.1.4 della FDA. I calcoli su STEP 1 conservano la definizione della Fig. 1B e l’impostazione M09. [Hall 2011](https://doi.org/10.1016/S0140-6736(11)60812-X) · [Hall 2024](https://doi.org/10.1002/oby.24027) · [FDA](https://www.fda.gov/media/166020/download?attachment=)
+
 Preferire tabelle e supplementi agli estratti grafici. Quando serve digitalizzare, annotare figura, assi, scala, punti estratti, barre d’errore, numerosità, eventuali differenze fra curva stimata e media osservata e incertezza di lettura. Conservare i valori clinici separatamente dai benchmark teorici e dalle simulazioni illustrative.
 
 ## Evidenze e ipotesi per M05–M06
