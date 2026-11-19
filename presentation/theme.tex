@@ -1,0 +1,49 @@
+\input{report/pdf-settings.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage{amsmath,booktabs,graphicx}
+\definecolor{ink}{HTML}{183048}
+\definecolor{teal}{HTML}{126A68}
+\definecolor{clay}{HTML}{8B4127}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{footline}{fg=ink,bg=teal!8}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raise.2ex\hbox{\small$\bullet$}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=8mm,rightskip=8mm]{footline}
+  Alessio De Dato \quad\textbullet\quad Cibernetica Fisiologica \hfill \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\graphicspath{{results/figures/}{build/m11/}}
+\input{build/m11/values.tex}
+\newcommand{\source}[1]{\par\smallskip{\color{teal}\scriptsize #1\par}}
+\newcommand{\deckfigure}[2]{\centering\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{#1}\par}
+\newcommand{\takeaway}[1]{\par\smallskip{\color{teal}\bfseries #1}\par}
+\newcommand{\scenarioTable}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & M09 (kg) & Riferimento (kg) & RMSE ancorato (pp)\\
+\midrule
+STEP 4, prosecuzione & $\RegainFourA$ & $\ObservedFourA$ & 0,76\\
+STEP 4, sospensione & $+\RegainFourB$ & $+\ObservedFourB$ & 1,54\\
+STEP 1 Extension & $+\RegainExtension$ & $+\ObservedExtension$ & 3,74\\
+\bottomrule
+\end{tabular}}
+\newcommand{\opening}{%
+\begin{frame}[plain]
+  {\color{teal}\small\bfseries Università di Pisa \quad\textbullet\quad Cibernetica Fisiologica 260II}\par
+  \vspace{7mm}
+  {\LARGE\bfseries Regolazione ponderale e recupero\par dopo sospensione della semaglutide\par}
+  \vspace{3mm}
+  {\large Sistema ibrido PK/PD--Hall con retroazione omeostatica\par}
+  \vspace{5mm}
+  {\color{teal}\rule{.48\linewidth}{.5pt}}\par\medskip
+  Alessio De Dato\par
+  \small Laurea Magistrale in Ingegneria Robotica e dell'Automazione\par
+  Prof. Alberto Landi e Prof. Paolo Piaggi
+\end{frame}}

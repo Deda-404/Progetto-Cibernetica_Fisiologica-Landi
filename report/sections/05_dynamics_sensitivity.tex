@@ -1,0 +1,54 @@
+\section{Stabilità, invariante di Forbes e dinamica periodica}
+\label{sec:stability}
+Per $C$ fissata e un ingresso additivo di apporto $u_E$, la riduzione dà
+\begin{equation}
+w^*=\frac{u_E-D_{\sv}-P(C)}{\varepsilon+k(C)},\qquad
+\lambda=-\frac{\varepsilon+k(C)}{\rho},\qquad
+\frac{\delta w(s)}{\delta u_E(s)}=\frac{1}{\rho s+\varepsilon+k(C)} .
+\label{eq:linear}
+\end{equation}
+Per $\rho>0$, $\varepsilon+k>0$ implica stabilità asintotica nel ramo lineare. Nel modello non lineare gli equilibri richiedono $EI=EE$ e l'annullamento delle velocità di glicogeno, fluido e termogenesi. A $C>0$ fissata l'esposizione è un ingresso imposto. Dopo la sospensione completa, la PK autonoma ha poli $-k_a,-k_e$ e trascina la PD verso l'assenza di esposizione. La costante lenta metabolica locale del riferimento M09 nell'Extension è $\MetabolicTau$ giorni, distinta sia dall'emivita PK sia dal tempo a metà recupero su una grande escursione.
+
+Dall'eq.~\ref{eq:tissues} segue $\Delta\dot L=(C_F/F)\dot F$, anche se $J_T=0$. Per $F>0$ si conserva
+\begin{equation}
+H_F=\Delta L-C_F\log(F/F_0),
+\qquad \dot H_F=0 .
+\label{eq:forbes}
+\end{equation}
+L'evento agisce sul deposito, quindi conserva $H_F$. Il valore basale $H_F=0$ definisce una foglia e permette di sostituire $\Delta L$ nelle equazioni. Il Jacobiano nello spazio completo ha un autovalore nullo. Nei casi nominali i modi sulla foglia sono attrattivi, mentre una perturbazione trasversa cambia la foglia raggiungibile. Nel caso Hill con $n<1$ la derivata destra della PD diverge in $C=0$. Si usa la cascata di PK stabile con perturbazione tendente a zero del blocco metabolico ridotto, liscio in stato a $C$ fissata.
+
+Con dosi costanti ogni sette giorni si campiona appena prima di ogni evento. La mappa di Poincaré è
+\begin{equation}
+\Pi(x)=\Phi_{7}(x+D e_d),\qquad
+\Pi(x^*)=x^*,\qquad M_{\rm cyc}=D_x\Pi(x^*) .
+\label{eq:poincare}
+\end{equation}
+La linearizzazione settimanale fornisce i moltiplicatori di Floquet della mappa. Nel ramo di Hall M09 il raggio ridotto è $\WeeklyRadius$ e nel sistema completo compare il moltiplicatore unitario di $H_F$. Nel ramo lineare a PK periodica il peso dà $\exp[-\int_0^7(\varepsilon+k(C(t)))/\rho\,\dd t]$. Per l'orbita nominale, a settimana 68 la PK pre-dose è quasi sul punto fisso, mentre il residuo metabolico può essere ancora apprezzabile. Questi risultati stabiliscono contrazione locale per i regimi campionati sulla foglia, con una coordinata neutra conservata.
+
+\fig{periodic_stability.png}{Regime settimanale e spettri M10. Il modo unitario compare nelle coordinate ambientali e la riduzione lo elimina.}{fig:periodic}
+
+\section{Sensibilità, identificabilità e robustezza}
+\label{sec:sensitivity}
+Le sensibilità locali usano differenze finite a passi scalati $0{,}01$ e $0{,}005$, con formule unilaterali ai vincoli. L'incremento per scala di $1600$ kcal/giorno di $P_{\rm ref}$ cambia il recupero M09 di 7,54 kg in STEP~4 e 13,23 kg nell'Extension. Il peso finale cambia di $-0{,}29$ e $-0{,}36$ kg per la stessa scala. L'effetto sul recupero passa in gran parte dallo stato alla sospensione. Per l'Extension la sensibilità del recupero a $k_0$ è $-11{,}99$ kg per scala di $95$ kcal/(kg giorno). La scala di perturbazione serve a rendere confrontabili le colonne e non è necessariamente un incremento fisicamente simulato.
+
+Il Jacobiano $D_xf$ governa perturbazioni di stato. La matrice $D_\theta r$ descrive invece la variazione dei residui rispetto ai parametri. Con PD1/Emax originale, la SVD scalata dà 38,87, 11,06 e 3,02. Il coseno fra le colonne $P_{\rm ref}$ e $\eta$ è 0,977. Estendendo la diagnostica a $n$ ed $EC_{50}$ il condizionamento sale a 218,25. All'equilibrio del sottoproblema a concentrazione costante è osservabile il rapporto $(D_{\sv}+P)/(\varepsilon+k)$, che ammette infinite combinazioni. La costante di tempo aggiunge una relazione ma lascia somme di parametri. L'eccitazione temporale e il placebo aggiungono informazione, come nel costo congiunto. Profili discreti e rango locale restano condizionati al modello e alle scale.
+
+\begin{table}[htbp]\centering\small
+\caption{Riottimizzazioni M10 archiviate, partizione originale, tetto comune $2000$ kcal/giorno. La perturbazione di $k_0$ vale per entrambi i bracci.}
+\label{tab:gain}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k_0$ (kcal/kg/giorno) & $D_{\sv}$ (kcal/giorno) & $P_{\rm ref}$ (kcal/giorno) & SSE (pp$^2$)\\
+\midrule
+85,5 & 388,62 & 1489,82 & 2,60\\
+95,0 & 411,98 & 1600,43 & 2,79\\
+104,5 & 435,09 & 1711,83 & 3,48\\
+\bottomrule
+\end{tabular}
+\end{table}
+Il controllo ai bound (Tab.~\ref{tab:gain}) è diagnostico. Allargando soltanto il tetto a guadagno nominale, lo spostamento di $P_{\rm ref}$ è $0{,}43$ kcal/giorno. Una variazione del 10\% di $k_0$ condiviso muove anche il deficit del placebo e cambia $P_{\rm ref}$ di circa 111 kcal/giorno. La correzione inclusa in M10 conserva la classe parametrica del placebo e distingue il guadagno nella cache. Tutte le 35 riottimizzazioni registrate rispettano i controlli fisici per entrambi i bracci. I minimi di apporto sono 1448,79 (semaglutide) e 2296,25 (placebo) kcal/giorno. Il modello scelto resta M09 con tetto 1600.
+
+Due disegni Sobol da 64 punti, uno per M09 e uno per PD1/Emax originale, vengono propagati nei due protocolli di sospensione. Tutte le 256 traiettorie sono ammissibili. Per M09 i quantili empirici 5--95 del recupero finale sono 6,09--7,09 kg in STEP~4 e 15,54--17,98 kg nell'Extension. Le distribuzioni dei driver e le loro dipendenze sono scelte del progetto e i quantili descrivono il disegno. Il valore osservato nell'Extension è inferiore all'inviluppo centrale anche per il comparatore PD1 originale.
+
+\fig{identifiability.png}{Profili di costo, sensibilità ai bound e diagnostica SVD in M10. Le riottimizzazioni usano esclusivamente STEP~1.}{fig:profiles}
+\fig{uncertainty.png}{Inviluppi delle simulazioni Sobol. Le bande sono quantili dello scenario con dipendenze dichiarate.}{fig:sobol}
