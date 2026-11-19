@@ -14,7 +14,7 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 | M07 · confronto esplorativo completato | Simulare prosecuzione e sospensione con PK/PD–Hall. `simulations/weight_regain.py`, `validation/withdrawal_benchmark.py`. | Previsione congelata prima della digitalizzazione. Confronti separati con STEP 4 e STEP 1 Extension a parità di protocollo nominale. | STEP 4 sottostima il recupero finale. L’Extension mostra un recupero iniziale e finale sovrastimato. |
 | M08 · valutazione metodologica conclusa | Verificare la fattibilità di un sottosistema nausea. [Analisi](docs/nausea_assessment.md). | Wharton et al. (2022), Fig. 1–2, Fig. 4, supplemento e dati STEP per sottogruppo. | Gli aggregati non separano insorgenza e risoluzione nella popolazione obiettivo. Il modello conserva gli stati di M07. |
 | M09 · identificazione e confronto completati | Stimare con `least_squares` e confrontare sui dati riservati. [Protocollo](docs/identification_protocol.md) · [Rapporto](docs/technical_report_m08_m09.md). | STEP 1 on-treatment per calibrazione, STEP 4 per verifica primaria, Extension per verifica correlata. Benchmark M07 preservato. | Verifica retrospettiva su esiti già esaminati in M07. I residui aggregati lasciano aperta l’identificazione fisiologica. |
-| M10 · da avviare | Analizzare poli, Jacobiano, sensibilità e incertezza. M06 e M09. `analysis/stability.py`, `sensitivity.py`, `identifiability.py`. | Verifica nel limite lineare e lungo le traiettorie periodiche, profili di likelihood e perturbazioni dei parametri. | Gli intervalli sul fit dei dati medi descrivono incertezza del modello di gruppo. |
+| M10 · analisi sistemistica completata | Equilibri, orbita periodica, riduzione di Forbes, sensibilità e robustezza. [Rapporto](docs/technical_report_m10.md). | Verifiche nel limite lineare, profili di costo su STEP 1, test dei bound e scenari Sobol. Configurazioni M07 e M09 conservate. | Stabilità locale sulle foglie di Forbes. Inviluppi di scenario per medie simulate. |
 | M11 · da avviare | Redigere la relazione e valutare un simulatore interattivo. M09–M10. `docs/`, `results/`, `app.py` se utile. | Riproduzione dell’intera pipeline in ambiente pulito e tracciabilità delle figure. | L’interfaccia è facoltativa. |
 
 ## Scenari
@@ -26,8 +26,8 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 | S03 | Trattamento con profilo temporale pubblicato | Rampa fenomenologica verificata in M03 ed esposizione isolata in M04 |
 | S04 | Prosecuzione dopo il run-in | Esposizione simulata in M04 e risposta funzionale in M06. Verifica su dati in M07 |
 | S05 | Sospensione e washout | Washout simulato in M04 e recupero funzionale in M06. Verifica su dati in M07 |
-| S06 | Variazione di massa grassa iniziale e BMI | Previsto in M02 e M10 |
-| S07 | Variabilità della risposta farmacologica | Previsto in M10 |
+| S06 | Variazione di massa grassa iniziale e BMI | Quattro combinazioni illustrative confrontate in M10 |
+| S07 | Variabilità della risposta farmacologica | Studiata con sensibilità locale e disegni multivariati M10 |
 | S08 | Tollerabilità gastrointestinale | Condizionato a M08 |
 
 ### Scenari della simulazione M05–M06

@@ -85,3 +85,7 @@ Le varianti di partizione mantengono le stesse ampiezze PD, anche se Hall 2024 r
 | $EC_{50}$ (nmol/L), $n$ | 56,99; 1 | 56,99; 1 | Scelte di forma e scala M07 fissate in Emax. $n$ libero solo nel candidato Hill con partizione modificata. |
 
 La [tabella di stima](technical_report_m08_m09.md#stima-e-scelta-del-modello) riporta anche le alternative con entrambe le partizioni. Il [registro dei tentativi](../results/metrics/calibration.json) conserva valori non arrotondati, limiti attivi e tolleranze. Nessuna nuova stima clinica dei parametri PK o di composizione corporea.
+
+## Intervalli e scale M10
+
+M10 carica le configurazioni senza arrotondamento dagli archivi verificati. Le scale di differenziazione del deficit e della soppressione sono 500 e 1600 kcal/giorno, quella di $\eta$ è 1, quella di $EC_{50}$ è $C_{ref}$, quella di $n$ è 1. Per Forbes, PK, $k_0$ e attività si usa il valore nominale come scala. I livelli 1400, 1600, 1800 e 2000 kcal/giorno di tetto per $P_{ref}$ sono scenari M10, sottoposti allo screening energetico del [protocollo](system_analysis_protocol.md). Gli estremi PK per Sobol sono gli intervalli marginali pubblicati dalla FDA. Il disegno li percorre con dipendenze esplicite scelte per l’esperimento. Per le altre quantità sono usati intervalli di scenario e condizioni iniziali illustrative. [FDA, §4.1.1 Tab. 4.1.4](https://www.fda.gov/media/166020/download?attachment=)

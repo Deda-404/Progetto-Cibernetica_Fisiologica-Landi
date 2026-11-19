@@ -21,6 +21,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m simulations.weight_regain
 .\.venv\Scripts\python.exe -m simulations.calibration
 .\.venv\Scripts\python.exe -m validation.clinical_validation
+.\.venv\Scripts\python.exe -m simulations.system_analysis
 ```
 
 Gli script producono grafici in `results/figures/` e metriche in `results/metrics/`. GitHub Actions esegue la suite su Python 3.12 e 3.13.
@@ -34,10 +35,13 @@ Gli script producono grafici in `results/figures/` e metriche in `results/metric
 7. [Recupero ponderale dopo sospensione](results/figures/weight_regain.png). Confronto della [previsione congelata](results/predictions/README.md) con STEP 4 e STEP 1 Extension. [Metriche](results/metrics/weight_regain.json) · [Residui per visita](results/metrics/weight_regain_residuals.csv).
 8. [Calibrazione STEP 1](results/figures/calibration.png). Fit congiunto dei due bracci osservati on-treatment. [Protocollo](docs/identification_protocol.md) · [Parametri a confronto](results/figures/parameter_comparison.png) · [Configurazione congelata e tentativi di stima](results/metrics/calibration.json).
 9. [Verifica dopo il cambio di fase](results/figures/clinical_validation.png). Previsioni M07 e M09 su STEP 4 e STEP 1 Extension. [Metriche](results/metrics/clinical_validation.json) · [Residui](results/metrics/clinical_validation_residuals.csv).
+10. [Analisi sistemistica M10](docs/technical_report_m10.md). [Equilibri e washout](results/figures/stability.png) · [Orbita settimanale](results/figures/periodic_stability.png) · [Sensibilità](results/figures/sensitivity.png) · [Profili STEP 1](results/figures/identifiability.png) · [Scenari multivariati](results/figures/uncertainty.png) · [Stile di vita e BMI](results/figures/lifestyle_sensitivity.png) · [Metriche](results/metrics/system_analysis.json).
 
 Il [registro di ricerca](docs/research_log.md) riporta avanzamento, scarti e limiti di riproducibilità. Il [registro dei dati](data/processed/README.md) documenta la provenienza delle serie simulate pubblicate e delle osservazioni.
 
 La simulazione integrata usa i calendari nominali STEP come ingressi. Il comando M07 legge le previsioni archiviate e rigenera il suo confronto. M09 esegue la stima con il solo CSV di STEP 1. Il comando di verifica legge la configurazione salvata e i due CSV di follow-up e usa nomi di output distinti da M07. Per rigenerare entrambi in una cartella separata, passare `--output-dir <cartella>` ai due comandi M09 e `--calibration <cartella>/metrics/calibration.json` al comando di verifica. La calibrazione non stampa risultati intermedi e può richiedere diversi minuti.
+
+M10 verifica gli hash M07 e M09 prima dell’analisi. Il comando completo esegue le tre componenti più costose e può richiedere diversi minuti. Per eseguire una componente, usare `--component` con `local`, `identifiability` o `uncertainty`, insieme a `--components-dir <cartella>`. Per ricomporre i risultati, usare `--components-dir <cartella> --reuse-components`. I risultati presentati usano `--ensemble-power 6` e `--profile-max-nfev 35`, i valori di default. `--output-dir <cartella>` rigenera gli artefatti M10 altrove. [Protocollo M10](docs/system_analysis_protocol.md)
 
 - [Roadmap](ROADMAP.md)
 - [Proposta e disegno dello studio](docs/project_proposal.md)
