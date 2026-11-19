@@ -58,7 +58,19 @@ Nel limite strutturale a concentrazione fissata, il solo equilibrio osservato de
 
 Nella diagnostica estesa la direzione meno osservabile della partizione originale è circa $(0{,}0005,-0{,}0451,-0{,}0054,0{,}2657,-0{,}9630)$ nelle coordinate $(D_{sv},P_{ref},\eta,n,EC_{50}/EC_{50,0})$. Il termine $EC_{50}$ domina questa combinazione. Le componenti dipendono dalle scale delle colonne e il segno del vettore è libero.
 
-Lo screening a PK nominale dà un picco periodico di 86,87 nmol/L e un tetto conservativo di circa 2178 kcal/giorno per $P_{ref}$, se il peso è al basale o inferiore e $D_{sv}\le500$. I candidati convergenti sono controllati sull’intera traiettoria semaglutide. Con partizione originale e $k_0=95$, allargare il tetto da 1600 a 1800 o 2000 sposta l’ottimo a 1600,43 kcal/giorno, con SSE sempre circa 2,79 pp². Il vincolo attivo è poco influente in questa configurazione. Il tetto 1400 porta la SSE a 10,74 pp². Con partizione modificata al guadagno nominale il minimo interno è a 1602,86 e la SSE è 6,99 pp². Con guadagno originale al 90% o 110% e spazio sufficiente, l’ottimo si sposta rispettivamente a 1460,06 e 1740,66. L’ampiezza stimata è quindi condizionata più dal guadagno fissato che dalla piccola rilassazione del tetto nominale. Non costituisce un valore misurato di riduzione dell’apporto. Il riferimento M09 è preservato.
+Nelle riottimizzazioni di STEP 1 il deficit efficace e il guadagno basale sono condivisi dai due bracci. La perturbazione di $k_0$ al 90% o al 110% si applica quindi anche al placebo, dove l’esposizione e gli effetti farmacologici sono nulli. A ogni riottimizzazione convergente si integrano entrambi i bracci su una griglia giornaliera per verificare il dominio degli stati e registrare i margini di apporto, dispendio e guadagno per braccio.
+
+Lo screening a PK nominale dà un picco periodico di 86,87 nmol/L e un tetto conservativo di circa 2178 kcal/giorno per $P_{ref}$, se il peso è al basale o inferiore e $D_{sv}\le500$. Con partizione originale e $k_0=95$, allargare il tetto da 1600 a 1800 o 2000 sposta l’ottimo a 1600,43 kcal/giorno, con SSE sempre circa 2,79 pp². Il vincolo attivo è poco influente in questa configurazione. Il tetto 1400 porta la SSE a 10,74 pp². Con partizione modificata al guadagno nominale il minimo interno è a 1602,86 e la SSE è 6,99 pp².
+
+| $k_0$ condiviso (kcal/kg/giorno) | Deficit ottimo (kcal/giorno) | Soppressione ottima (kcal/giorno) | SSE (pp²) |
+| ---: | ---: | ---: | ---: |
+| 85,5 | 388,62 | 1489,82 | 2,60 |
+| 95,0 | 411,98 | 1600,43 | 2,79 |
+| 104,5 | 435,09 | 1711,83 | 3,48 |
+
+La tabella usa la partizione originale con tetto comune di 2000 kcal/giorno. Variando $k_0$ del 10% in entrambi i bracci, cambia anche il deficit stimato dal placebo. La soppressione ottima varia di circa 111 kcal/giorno in ciascuna direzione, mentre la sola estensione del tetto a guadagno nominale la sposta di 0,43 kcal/giorno. Il confronto descrive la sensibilità della stima congiunta. Il riferimento nominale M09 rimane quello congelato con tetto 1600.
+
+Tutte le 35 riottimizzazioni sono ammissibili in entrambi i bracci. I minimi di apporto sul disegno sono 1448,79 kcal/giorno con semaglutide e 2296,25 kcal/giorno con placebo. L’esposizione del placebo è identicamente nulla. I margini per ciascun candidato sono registrati nelle [metriche](../results/metrics/system_analysis.json).
 
 ## 10. Robustezza e propagazione
 

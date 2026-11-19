@@ -36131,6 +36131,20 @@
           "sse_pp2": 9.42833609426052,
           "optimality": 2.533414177305183e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1597.9043162112166,
+              "min_expenditure_kcal_day": 2378.9267390216114,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.8739227193771
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2496.247942030276,
+              "min_expenditure_kcal_day": 2729.86878335231,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1597.9043162112166,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36153,6 +36167,20 @@
           "sse_pp2": 3.510547984119154,
           "optimality": 4.3139942526130905e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1621.6202166042203,
+              "min_expenditure_kcal_day": 2382.451591839034,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272042518
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2421.247942030276,
+              "min_expenditure_kcal_day": 2713.272143837402,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1621.6202166042203,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36175,6 +36203,20 @@
           "sse_pp2": 2.875675916118001,
           "optimality": 2.1104372332307957e-09,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1637.4309442771673,
+              "min_expenditure_kcal_day": 2384.801644129148,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.8739227209702
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2371.247942030276,
+              "min_expenditure_kcal_day": 2702.207358067818,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1637.4309442771673,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36197,6 +36239,20 @@
           "sse_pp2": 6.8905163472797675,
           "optimality": 1.2332923078108855e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1661.1471459658405,
+              "min_expenditure_kcal_day": 2388.3269320362383,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272146398
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2296.247942030276,
+              "min_expenditure_kcal_day": 2685.6095179915856,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1661.1471459658405,
           "min_gain_kcal_kg_day": 95.0
         }
@@ -36223,6 +36279,20 @@
           "active_bounds": {
             "deficit": 1
           },
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1849.7223633995627,
+              "min_expenditure_kcal_day": 2452.407955433382,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272162646
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2296.247942106511,
+              "min_expenditure_kcal_day": 2685.609518008457,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1849.7223633995627,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36245,6 +36315,20 @@
           "sse_pp2": 10.736367578234473,
           "optimality": 1.8835411086345021e-07,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1725.989516304093,
+              "min_expenditure_kcal_day": 2410.61365883907,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272155277
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2300.0072118337043,
+              "min_expenditure_kcal_day": 2686.4414880064064,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1725.989516304093,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36267,6 +36351,20 @@
           "sse_pp2": 2.785969254468317,
           "optimality": 1.469662297797102e-10,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1633.5141495662906,
+              "min_expenditure_kcal_day": 2384.246601598269,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272085113
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2384.0822769055017,
+              "min_expenditure_kcal_day": 2705.047567668991,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1633.5141495662906,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36289,6 +36387,20 @@
           "sse_pp2": 10.67049486385288,
           "optimality": 2.173565522137176e-09,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1541.1128696331202,
+              "min_expenditure_kcal_day": 2357.891481932732,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392271946021
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2468.2202761890726,
+              "min_expenditure_kcal_day": 2723.6666608607493,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1541.1128696331202,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36311,6 +36423,20 @@
           "sse_pp2": 34.39689058436695,
           "optimality": 5.0350160221045e-09,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1448.7885871274002,
+              "min_expenditure_kcal_day": 2331.5491699258364,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392271800628
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2552.4225586877437,
+              "min_expenditure_kcal_day": 2742.299130269286,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1448.7885871274002,
           "min_gain_kcal_kg_day": 95.0
         }
@@ -36335,6 +36461,20 @@
           "sse_pp2": 2.785932628919312,
           "optimality": 3.4465798386971815e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1633.315331787821,
+              "min_expenditure_kcal_day": 2384.18990316411,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 86.87392272084816
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2384.2631641820026,
+              "min_expenditure_kcal_day": 2705.0875974908813,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1633.315331787821,
           "min_gain_kcal_kg_day": 95.0
         },
@@ -36357,6 +36497,20 @@
           "sse_pp2": 2.439895732979385,
           "optimality": 1.0885794566131407e-09,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1659.129938128329,
+              "min_expenditure_kcal_day": 2392.101993026548,
+              "min_gain_kcal_kg_day": 83.52690172255276,
+              "max_concentration_nmol_L": 86.87392272138756
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2379.273738087723,
+              "min_expenditure_kcal_day": 2703.983450874683,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1659.129938128329,
           "min_gain_kcal_kg_day": 83.52690172255276
         },
@@ -36379,6 +36533,20 @@
           "sse_pp2": 3.5430037940646417,
           "optimality": 6.399027838614455e-07,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1707.9819204110054,
+              "min_expenditure_kcal_day": 2404.560332954034,
+              "min_gain_kcal_kg_day": 66.31725430634827,
+              "max_concentration_nmol_L": 86.87392272164472
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2370.311205494685,
+              "min_expenditure_kcal_day": 2702.0000596714326,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1707.9819204110054,
           "min_gain_kcal_kg_day": 66.31725430634827
         },
@@ -36401,6 +36569,20 @@
           "sse_pp2": 7.409899022293192,
           "optimality": 1.85025892903157e-08,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1770.2681891728075,
+              "min_expenditure_kcal_day": 2404.2772032913776,
+              "min_gain_kcal_kg_day": 49.107606890149725,
+              "max_concentration_nmol_L": 86.87392272168067
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2359.1190547891947,
+              "min_expenditure_kcal_day": 2699.5232461840183,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1770.2681891728075,
           "min_gain_kcal_kg_day": 49.107606890149725
         },
@@ -36423,6 +36605,20 @@
           "sse_pp2": 10.755754901159692,
           "optimality": 2.3756043499903426e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1804.4605513758625,
+              "min_expenditure_kcal_day": 2392.6850520591665,
+              "min_gain_kcal_kg_day": 40.50278318204999,
+              "max_concentration_nmol_L": 86.87392272169193
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2352.4929182149035,
+              "min_expenditure_kcal_day": 2698.05688150669,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1804.4605513758625,
           "min_gain_kcal_kg_day": 40.50278318204999
         }
@@ -36447,6 +36643,20 @@
           "sse_pp2": 1.1706491256077465,
           "optimality": 9.662019331795408e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1764.5203964601033,
+              "min_expenditure_kcal_day": 2412.0328945397723,
+              "min_gain_kcal_kg_day": 70.34884404746964,
+              "max_concentration_nmol_L": 86.87392272289809
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2383.6291163350356,
+              "min_expenditure_kcal_day": 2704.947284552839,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1764.5203964601033,
           "min_gain_kcal_kg_day": 70.34884404746964
         },
@@ -36469,6 +36679,20 @@
           "sse_pp2": 1.9511513907418854,
           "optimality": 5.749199579003202e-05,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1696.3239997859678,
+              "min_expenditure_kcal_day": 2399.0186556559797,
+              "min_gain_kcal_kg_day": 79.09685411027766,
+              "max_concentration_nmol_L": 86.87392272199597
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2380.955129873572,
+              "min_expenditure_kcal_day": 2704.355538671023,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1696.3239997859678,
           "min_gain_kcal_kg_day": 79.09685411027766
         },
@@ -36491,6 +36715,20 @@
           "sse_pp2": 2.439344687014382,
           "optimality": 2.1946634910486195e-07,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1658.0893528366614,
+              "min_expenditure_kcal_day": 2391.800758279799,
+              "min_gain_kcal_kg_day": 83.94871203885941,
+              "max_concentration_nmol_L": 86.87392272137402
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2379.469934771355,
+              "min_expenditure_kcal_day": 2704.026868725828,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1658.0893528366614,
           "min_gain_kcal_kg_day": 83.94871203885941
         },
@@ -36513,6 +36751,20 @@
           "sse_pp2": 3.0934375457263164,
           "optimality": 8.134136083759475e-06,
           "active_bounds": {},
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1609.5228386181698,
+              "min_expenditure_kcal_day": 2382.476713105606,
+              "min_gain_kcal_kg_day": 90.08473571794669,
+              "max_concentration_nmol_L": 86.87392272065986
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2377.6211233596805,
+              "min_expenditure_kcal_day": 2703.617731070357,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
+          },
           "min_intake_kcal_day": 1609.5228386181698,
           "min_gain_kcal_kg_day": 90.08473571794669
         },
@@ -36536,6 +36788,20 @@
           "optimality": 4.0981952357931317e-07,
           "active_bounds": {
             "gain_fraction": -1
+          },
+          "physical_by_arm": {
+            "semaglutide": {
+              "min_intake_kcal_day": 1560.6173249884848,
+              "min_expenditure_kcal_day": 2373.6072089414174,
+              "min_gain_kcal_kg_day": 94.99999999996923,
+              "max_concentration_nmol_L": 86.87392272032788
+            },
+            "placebo": {
+              "min_intake_kcal_day": 2374.833055994673,
+              "min_expenditure_kcal_day": 2703.000737562406,
+              "min_gain_kcal_kg_day": 95.0,
+              "max_concentration_nmol_L": 0.0
+            }
           },
           "min_intake_kcal_day": 1560.6173249884848,
           "min_gain_kcal_kg_day": 94.99999999996923
@@ -36565,6 +36831,20 @@
         "active_bounds": {
           "suppression": 1
         },
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1725.9895163123333,
+            "min_expenditure_kcal_day": 2410.613658843165,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.87392272155277
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2300.0072118549965,
+            "min_expenditure_kcal_day": 2686.441488011119,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1725.9895163123333,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36590,6 +36870,20 @@
         "active_bounds": {
           "suppression": 1
         },
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1633.5141495669177,
+            "min_expenditure_kcal_day": 2384.2466015985806,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.8739227208507
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2384.082276907117,
+            "min_expenditure_kcal_day": 2705.047567669349,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1633.5141495669177,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36613,6 +36907,20 @@
         "sse_pp2": 2.785932628919351,
         "optimality": 8.40985020239494e-08,
         "active_bounds": {},
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1633.3153325969583,
+            "min_expenditure_kcal_day": 2384.1899039540644,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.87392272084864
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2384.26317267149,
+            "min_expenditure_kcal_day": 2705.087599369581,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1633.3153325969583,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36636,6 +36944,20 @@
         "sse_pp2": 2.7859326289193134,
         "optimality": 3.567868485722667e-08,
         "active_bounds": {},
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1633.315332644359,
+            "min_expenditure_kcal_day": 2384.1899039708646,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.87392272084875
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2384.263172682554,
+            "min_expenditure_kcal_day": 2705.0875993720306,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1633.315332644359,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36660,6 +36982,20 @@
         "optimality": 4.641108003149757e-08,
         "active_bounds": {
           "suppression": 1
+        },
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1803.9259537063404,
+            "min_expenditure_kcal_day": 2378.1698784094956,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.8739227216078
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2314.376529065249,
+            "min_expenditure_kcal_day": 2683.6156256516524,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
         },
         "min_intake_kcal_day": 1803.9259537063404,
         "min_gain_kcal_kg_day": 95.0
@@ -36686,6 +37022,20 @@
         "active_bounds": {
           "suppression": 1
         },
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1715.5677115252256,
+            "min_expenditure_kcal_day": 2349.9625202785323,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.87392272146566
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2397.9834825051425,
+            "min_expenditure_kcal_day": 2703.169124964663,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1715.5677115252256,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36709,6 +37059,20 @@
         "sse_pp2": 6.9864616356103255,
         "optimality": 1.1274016444359503e-07,
         "active_bounds": {},
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1714.3035273631285,
+            "min_expenditure_kcal_day": 2349.558782431482,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.8739227214586
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2399.180457075997,
+            "min_expenditure_kcal_day": 2703.4490324089884,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1714.3035273631285,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36732,6 +37096,20 @@
         "sse_pp2": 6.986461635610377,
         "optimality": 7.645644565364673e-08,
         "active_bounds": {},
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1714.3035273922517,
+            "min_expenditure_kcal_day": 2349.5587824434474,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 86.87392272145846
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2399.180457082082,
+            "min_expenditure_kcal_day": 2703.449032410412,
+            "min_gain_kcal_kg_day": 95.0,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
         "min_intake_kcal_day": 1714.3035273922517,
         "min_gain_kcal_kg_day": 95.0
       },
@@ -36741,7 +37119,7 @@
         "suppression_ceiling": 1400.0,
         "fixed": {},
         "parameters": {
-          "deficit": 442.04381752183906,
+          "deficit": 426.4656267193933,
           "suppression": 1399.9999999999998,
           "gain_fraction": 0.0,
           "hill": 1.0,
@@ -36749,15 +37127,29 @@
           "gain_scale": 0.9
         },
         "success": true,
-        "status": 2,
-        "message": "`ftol` termination condition is satisfied.",
+        "status": 1,
+        "message": "`gtol` termination condition is satisfied.",
         "nfev": 5,
-        "sse_pp2": 3.0270387838928983,
-        "optimality": 1.0917037220439764e-07,
+        "sse_pp2": 4.426931904212056,
+        "optimality": 1.4371040560054807e-09,
         "active_bounds": {
           "suppression": 1
         },
-        "min_intake_kcal_day": 1695.297652597248,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1701.8706144083574,
+            "min_expenditure_kcal_day": 2403.874168818114,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 86.87392272161392
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2369.782315310883,
+            "min_expenditure_kcal_day": 2698.9115371551147,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1701.8706144083574,
         "min_gain_kcal_kg_day": 85.5
       },
       {
@@ -36766,8 +37158,8 @@
         "suppression_ceiling": 1600.0,
         "fixed": {},
         "parameters": {
-          "deficit": 415.0298636312056,
-          "suppression": 1460.061327211893,
+          "deficit": 388.61711081573793,
+          "suppression": 1489.8184645614308,
           "gain_fraction": 0.0,
           "hill": 1.0,
           "ec50_nmol_per_l": 56.99345222745002,
@@ -36777,10 +37169,24 @@
         "status": 1,
         "message": "`gtol` termination condition is satisfied.",
         "nfev": 5,
-        "sse_pp2": 2.2602987377247405,
-        "optimality": 6.786596446378769e-10,
+        "sse_pp2": 2.601175511683743,
+        "optimality": 2.990174269884055e-10,
         "active_bounds": {},
-        "min_intake_kcal_day": 1667.539744396901,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1659.282936654644,
+            "min_expenditure_kcal_day": 2391.659072249199,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 86.87392272160784
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2407.6308312145384,
+            "min_expenditure_kcal_day": 2707.552195462422,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1659.282936654644,
         "min_gain_kcal_kg_day": 85.5
       },
       {
@@ -36789,8 +37195,8 @@
         "suppression_ceiling": 1800.0,
         "fixed": {},
         "parameters": {
-          "deficit": 415.0298636227574,
-          "suppression": 1460.0613272198166,
+          "deficit": 388.61711082334216,
+          "suppression": 1489.8184645559795,
           "gain_fraction": 0.0,
           "hill": 1.0,
           "ec50_nmol_per_l": 56.99345222745002,
@@ -36800,10 +37206,24 @@
         "status": 1,
         "message": "`gtol` termination condition is satisfied.",
         "nfev": 5,
-        "sse_pp2": 2.2602987377246686,
-        "optimality": 1.0940550843282973e-09,
+        "sse_pp2": 2.601175511683674,
+        "optimality": 2.469941740422222e-10,
         "active_bounds": {},
-        "min_intake_kcal_day": 1667.5397443952907,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1659.2829366549822,
+            "min_expenditure_kcal_day": 2391.659072248845,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 86.87392272160794
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2407.630831206934,
+            "min_expenditure_kcal_day": 2707.552195460686,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1659.2829366549822,
         "min_gain_kcal_kg_day": 85.5
       },
       {
@@ -36812,21 +37232,35 @@
         "suppression_ceiling": 2000.0,
         "fixed": {},
         "parameters": {
-          "deficit": 415.02986362275817,
-          "suppression": 1460.061327219815,
+          "deficit": 388.61710678778155,
+          "suppression": 1489.8184609736525,
           "gain_fraction": 0.0,
           "hill": 1.0,
           "ec50_nmol_per_l": 56.99345222745002,
           "gain_scale": 0.9
         },
         "success": true,
-        "status": 1,
-        "message": "`gtol` termination condition is satisfied.",
+        "status": 3,
+        "message": "`xtol` termination condition is satisfied.",
         "nfev": 5,
-        "sse_pp2": 2.2602987377248267,
-        "optimality": 1.013543237161215e-09,
+        "sse_pp2": 2.6011755116837674,
+        "optimality": 1.7870802991658895e-06,
         "active_bounds": {},
-        "min_intake_kcal_day": 1667.5397443952995,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1659.282940691999,
+            "min_expenditure_kcal_day": 2391.659073880206,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 86.87392272160805
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2407.6308352424944,
+            "min_expenditure_kcal_day": 2707.552196381966,
+            "min_gain_kcal_kg_day": 85.5,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1659.282940691999,
         "min_gain_kcal_kg_day": 85.5
       },
       {
@@ -36835,7 +37269,7 @@
         "suppression_ceiling": 1400.0,
         "fixed": {},
         "parameters": {
-          "deficit": 499.9999999996854,
+          "deficit": 499.9999989045978,
           "suppression": 1399.9999999999998,
           "gain_fraction": 0.0,
           "hill": 1.0,
@@ -36845,14 +37279,28 @@
         "success": true,
         "status": 1,
         "message": "`gtol` termination condition is satisfied.",
-        "nfev": 7,
-        "sse_pp2": 26.738241175612306,
-        "optimality": 1.287142513790138e-11,
+        "nfev": 6,
+        "sse_pp2": 24.28481256911088,
+        "optimality": 6.388182720054172e-08,
         "active_bounds": {
           "deficit": 1,
           "suppression": 1
         },
-        "min_intake_kcal_day": 1773.8388922774498,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1773.8388926691264,
+            "min_expenditure_kcal_day": 2428.8413557134063,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 86.8739227201211
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2296.2479431256784,
+            "min_expenditure_kcal_day": 2688.757579189858,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1773.8388926691264,
         "min_gain_kcal_kg_day": 104.50000000000001
       },
       {
@@ -36861,7 +37309,7 @@
         "suppression_ceiling": 1600.0,
         "fixed": {},
         "parameters": {
-          "deficit": 464.7339583867581,
+          "deficit": 482.0073661692566,
           "suppression": 1599.9999999999998,
           "gain_fraction": 0.0,
           "hill": 1.0,
@@ -36871,13 +37319,27 @@
         "success": true,
         "status": 1,
         "message": "`gtol` termination condition is satisfied.",
-        "nfev": 6,
-        "sse_pp2": 7.228121542580432,
-        "optimality": 4.875014238632299e-08,
+        "nfev": 7,
+        "sse_pp2": 5.663857607307744,
+        "optimality": 9.537791446897329e-08,
         "active_bounds": {
           "suppression": 1
         },
-        "min_intake_kcal_day": 1666.2462866598328,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1660.0823745049288,
+            "min_expenditure_kcal_day": 2391.551289986429,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 86.8739227188941
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2314.2405758610194,
+            "min_expenditure_kcal_day": 2692.625721322176,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1660.0823745049288,
         "min_gain_kcal_kg_day": 104.50000000000001
       },
       {
@@ -36886,31 +37348,8 @@
         "suppression_ceiling": 1800.0,
         "fixed": {},
         "parameters": {
-          "deficit": 409.46309626029165,
-          "suppression": 1740.6567465926933,
-          "gain_fraction": 0.0,
-          "hill": 1.0,
-          "ec50_nmol_per_l": 56.99345222745002,
-          "gain_scale": 1.1
-        },
-        "success": true,
-        "status": 2,
-        "message": "`ftol` termination condition is satisfied.",
-        "nfev": 7,
-        "sse_pp2": 3.581708365218506,
-        "optimality": 6.699944577343324e-07,
-        "active_bounds": {},
-        "min_intake_kcal_day": 1601.5049611159102,
-        "min_gain_kcal_kg_day": 104.50000000000001
-      },
-      {
-        "partition": "original",
-        "gain_scale": 1.1,
-        "suppression_ceiling": 2000.0,
-        "fixed": {},
-        "parameters": {
-          "deficit": 409.46309576067927,
-          "suppression": 1740.656746016296,
+          "deficit": 435.0932760243137,
+          "suppression": 1711.828536419118,
           "gain_fraction": 0.0,
           "hill": 1.0,
           "ec50_nmol_per_l": 56.99345222745002,
@@ -36919,11 +37358,62 @@
         "success": true,
         "status": 1,
         "message": "`gtol` termination condition is satisfied.",
-        "nfev": 6,
-        "sse_pp2": 3.5817083652188906,
-        "optimality": 1.5045945033287588e-08,
+        "nfev": 7,
+        "sse_pp2": 3.4823151725084194,
+        "optimality": 7.663462749562413e-09,
         "active_bounds": {},
-        "min_intake_kcal_day": 1601.5049616400242,
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1609.6723582609889,
+            "min_expenditure_kcal_day": 2377.3820655498334,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 86.8739227178914
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2361.1546660059626,
+            "min_expenditure_kcal_day": 2702.71154250958,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1609.6723582609889,
+        "min_gain_kcal_kg_day": 104.50000000000001
+      },
+      {
+        "partition": "original",
+        "gain_scale": 1.1,
+        "suppression_ceiling": 2000.0,
+        "fixed": {},
+        "parameters": {
+          "deficit": 435.0932778050441,
+          "suppression": 1711.8285395007028,
+          "gain_fraction": 0.0,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002,
+          "gain_scale": 1.1
+        },
+        "success": true,
+        "status": 2,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 5,
+        "sse_pp2": 3.4823151725083137,
+        "optimality": 2.881884946444672e-06,
+        "active_bounds": {},
+        "physical_by_arm": {
+          "semaglutide": {
+            "min_intake_kcal_day": 1609.6723557763735,
+            "min_expenditure_kcal_day": 2377.3820646016925,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 86.87392271789065
+          },
+          "placebo": {
+            "min_intake_kcal_day": 2361.154664225232,
+            "min_expenditure_kcal_day": 2702.7115421267567,
+            "min_gain_kcal_kg_day": 104.50000000000001,
+            "max_concentration_nmol_L": 0.0
+          }
+        },
+        "min_intake_kcal_day": 1609.6723557763735,
         "min_gain_kcal_kg_day": 104.50000000000001
       }
     ],

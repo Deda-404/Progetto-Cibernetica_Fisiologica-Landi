@@ -1,7 +1,7 @@
 """STEP 1 observed on-treatment target and equal-weight residual function."""
 
 import csv
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
 from typing import Literal
@@ -74,7 +74,7 @@ class StepObjective:
     targets: tuple[Target, Target]
     partition: Partition
     _templates: tuple[IntegratedModel, IntegratedModel] = field(init=False, repr=False)
-    _last_placebo: tuple[float, FloatArray] | None = field(default=None, init=False, repr=False)
+    _last_placebo: tuple[tuple[float, float], FloatArray] | None = field(default=None, init=False, repr=False)
 
     def __post_init__(self) -> None:
         if tuple(target.arm for target in self.targets) != ("semaglutide", "placebo"):
@@ -83,19 +83,27 @@ class StepObjective:
         self._templates = (treatment_model(semaglutide.baseline_kg, partition=self.partition),
                            treatment_model(placebo.baseline_kg, partition=self.partition))
 
+    def arm_models(self, parameters: Parameters) -> tuple[IntegratedModel, IntegratedModel]:
+        """Apply the shared physiology to both arms and remove the placebo drug effects."""
+        active_model, control_model = self._templates
+        placebo_parameters = replace(parameters, suppression=0.0, gain_fraction=0.0)
+        return parameters.apply(active_model), placebo_parameters.apply(control_model)
+
     def predict(self, parameters: Parameters) -> tuple[FloatArray, FloatArray]:
         """Predict the two visit trajectories without interpolation or implicit reweighting."""
         active, control = self.targets
-        active_model, control_model = self._templates
+        active_model, control_model = self.arm_models(parameters)
         treatment = simulate_integrated(
-            parameters.apply(active_model), np.asarray(active.weeks) * DAYS_PER_WEEK,
+            active_model, np.asarray(active.weeks) * DAYS_PER_WEEK,
             nominal_step_doses(active.weeks[-1]),
         )
-        if self._last_placebo is None or self._last_placebo[0] != parameters.deficit:
+        # With a fixed metabolic template and zero exposure, only these inputs affect placebo.
+        placebo_key = (control_model.lifestyle_deficit_kcal_per_day, control_model.pd.baseline_gain_kcal_per_kg_day)
+        if self._last_placebo is None or self._last_placebo[0] != placebo_key:
             placebo = simulate_integrated(
-                Parameters(parameters.deficit, 0).apply(control_model), np.asarray(control.weeks) * DAYS_PER_WEEK, [],
+                control_model, np.asarray(control.weeks) * DAYS_PER_WEEK, [],
             )
-            self._last_placebo = parameters.deficit, 100 * (placebo.weight_kg / control.baseline_kg - 1)
+            self._last_placebo = placebo_key, 100 * (placebo.weight_kg / control.baseline_kg - 1)
         return 100 * (treatment.weight_kg / active.baseline_kg - 1), self._last_placebo[1]
 
     def residuals(self, parameters: Parameters) -> FloatArray:

@@ -10,9 +10,10 @@ import numpy as np
 from scipy.linalg import expm
 from scipy.optimize import least_squares, minimize_scalar
 
+from analysis.linearization import check_hall_trajectory
 from analysis.references import load_references
 from cibernetica.model import IntegratedModel, simulate_integrated
-from cibernetica.scenarios import DAYS_PER_WEEK, MAINTENANCE_DOSE_MG, STEP_TREATMENT_WEEKS, nominal_step_doses
+from cibernetica.scenarios import DAYS_PER_WEEK, MAINTENANCE_DOSE_MG, nominal_step_doses
 from identification.config import EC50, GAIN_FRACTION, PD0_SPECS, PD1_SPECS, REFERENCE, ParameterSpec, Parameters
 from identification.objective import FloatArray, StepObjective, load_step_one, write_json
 from validation.clinical_validation import CALIBRATION
@@ -93,22 +94,30 @@ def peak_periodic_concentration(model: IntegratedModel) -> float:
     return float(max(-peak.fun, post[1]) * model.concentration_per_central_mg)
 
 
-def check_candidate(row: dict, model: IntegratedModel) -> None:
-    """Record full-grid physical margins for a profiled or bound sensitivity fit."""
+def check_candidate(row: dict, objective: StepObjective) -> None:
+    """Record full-grid physical margins for both arms of an exploratory fit."""
     if not row["success"]:
         return
-    candidate = ProfileParameters(**row["parameters"]).apply(model)
-    try:
-        trace = simulate_integrated(candidate, np.arange(STEP_TREATMENT_WEEKS * DAYS_PER_WEEK + 1),
-                                    nominal_step_doses(STEP_TREATMENT_WEEKS))
-        from analysis.linearization import check_hall_trajectory
-
-        check_hall_trajectory(candidate, trace.states)
-    except (ValueError, RuntimeError) as exc:
-        row.update({"success": False, "physical_error": str(exc)})
-        return
-    row["min_intake_kcal_day"] = float(np.min(trace.intake_kcal_per_day))
-    row["min_gain_kcal_kg_day"] = float(np.min(trace.gain_kcal_per_kg_day))
+    parameters = ProfileParameters(**row["parameters"])
+    margins = {}
+    for target, candidate in zip(objective.targets, objective.arm_models(parameters), strict=True):
+        weeks = target.weeks[-1]
+        doses = nominal_step_doses(weeks) if target.arm == "semaglutide" else []
+        try:
+            trace = simulate_integrated(candidate, np.arange(weeks * DAYS_PER_WEEK + 1), doses)
+            check_hall_trajectory(candidate, trace.states)
+        except (ValueError, RuntimeError) as exc:
+            row.update({"success": False, "physical_error": f"{target.arm}: {exc}"})
+            return
+        margins[target.arm] = {
+            "min_intake_kcal_day": float(np.min(trace.intake_kcal_per_day)),
+            "min_expenditure_kcal_day": float(np.min(trace.expenditure_kcal_per_day)),
+            "min_gain_kcal_kg_day": float(np.min(trace.gain_kcal_per_kg_day)),
+            "max_concentration_nmol_L": float(np.max(trace.concentration_nmol_per_l)),
+        }
+    row["physical_by_arm"] = margins
+    row["min_intake_kcal_day"] = margins["semaglutide"]["min_intake_kcal_day"]
+    row["min_gain_kcal_kg_day"] = margins["semaglutide"]["min_gain_kcal_kg_day"]
 
 
 def analyze_identifiability(*, max_nfev: int = 35) -> dict:
@@ -141,18 +150,17 @@ def analyze_identifiability(*, max_nfev: int = 35) -> dict:
         for value in grid:
             row = profiled_fit(scores["original"].residuals, specs, start, fixed={coordinate: value},
                                max_nfev=max_nfev)
-            check_candidate(row, model)
+            check_candidate(row, scores["original"])
             rows.append(row)
         result["profiles"][coordinate] = rows
         print(f"M10 profile {coordinate} complete", flush=True)
 
     for partition, gain_scale in (("original", 1.0), ("modified", 1.0), ("original", 0.9), ("original", 1.1)):
-        model = refs["M09" if partition == "original" else "PD1_modified"].model(targets[0].baseline_kg)
         for ceiling in SUPPRESSION_CEILINGS:
             specs = (PD0_SPECS[0], replace(PD0_SPECS[1], upper=ceiling))
             row = profiled_fit(scores[partition].residuals, specs, replace(base, gain_scale=gain_scale),
                                max_nfev=max_nfev)
-            check_candidate(row, model)
+            check_candidate(row, scores[partition])
             result["bound_scenarios"].append({"partition": partition, "gain_scale": gain_scale,
                                               "suppression_ceiling": ceiling, **row})
         print(f"M10 bounds {partition} gain {gain_scale} complete", flush=True)
