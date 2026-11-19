@@ -4,6 +4,14 @@ Progetto di Cibernetica Fisiologica (260II), Laurea Magistrale in Ingegneria Rob
 
 La domanda di ricerca è quanto del recupero ponderale dopo sospensione della semaglutide si possa spiegare con la perdita dell’esposizione farmacologica e il ripristino del feedback dell’appetito. La popolazione obiettivo comprende adulti con obesità senza diabete. L’analisi riguarda traiettorie medie di gruppo.
 
+## Consegna scientifica
+
+- [Relazione](report/relazione.pdf) · [Sintesi A4](report/one-page.pdf) · [Schema vettoriale](docs/block_diagrams/schema_m11.pdf)
+- [Presentazione di esame](presentation/esame.pdf) · [Versione breve](presentation/esame-breve.pdf) · [Scaletta orale](presentation/discussione.md) · [Domande e risposte](presentation/domande.md)
+- [Guida Windows e Linux](docs/getting_started.md) · [Manifest dei deliverable](docs/delivery_manifest.md) · [Audit M11](docs/final_audit.md)
+
+Il simulatore didattico gira in locale installando `requirements-app.txt` e avviando `python -m streamlit run app.py --server.address 127.0.0.1`. I preset riproducono le previsioni archiviate e le impostazioni esplorative usano gli stessi moduli Python.
+
 ## Riproduzione dei risultati
 
 Dalla radice del repository con Python 3.12.

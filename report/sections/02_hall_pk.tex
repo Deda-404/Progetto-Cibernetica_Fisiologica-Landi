@@ -1,0 +1,45 @@
+\section{Modelli metabolici di Hall}
+\label{sec:hall}
+Per $w=W-W_0$, la riduzione a primo ordine scrive $\rho\dot w=\Delta EI-\varepsilon w$. $\rho$ è in kcal/kg e $\varepsilon$ in kcal/(kg giorno). A ingresso costante, $w^*=\Delta EI/\varepsilon$ e $\tau=\rho/\varepsilon$. Questa forma risulta dalla linearizzazione locale e dal rilassamento delle variabili rapide. L'esperimento M02 adotta le medie $9100$ kcal/kg e $22$ kcal/(kg giorno). In presenza della legge di Hall 2024, $\Delta EI=-P(t)-kw$, la retroazione aumenta la pendenza di richiamo a $\varepsilon+k$ e il plateau dipende da $P_{\max}/(\varepsilon+k)$. \citep[Webappendix, eq. 10--15]{hall2011}\citep[p. 67, dopo eq. 4]{hallchow2011}\citep[Methods e Tab. 1]{hall2024}
+
+Il modello non lineare usa $z=(F,\Delta L,G,\Delta ECF,AT)$, con $W_0,F_0,G_0$ riferimenti prima dell'intervento. Con $CI=EI/2$ e $\Delta Na=0$ nelle simulazioni integrate, gli ingressi metabolici sono
+\begin{align}
+W&=W_0+F-F_0+\Delta L+(1+\lambda_G)(G-G_0)+d_{\rm ECF}\Delta ECF, \label{eq:weight}\\
+J_G&=CI-CI_0(G/G_0)^2, &\dot G &=J_G/\rho_G,\label{eq:gly}\\
+\Delta\dot{ECF}&=\frac{\Delta Na-\xi_{Na}\Delta ECF-\xi_{CI}(1-CI/CI_0)}{[Na]}, \label{eq:ecf}\\
+\dot{AT}&=\frac{\beta_{AT}(EI-EI_0)-AT}{\tau_{AT}}. \label{eq:at}
+\end{align}
+La partizione $p=b/(b+F)$ con $b=C_F\rho_L/\rho_F$ e $C_F=10{,}4$ kg divide il flusso tissutale $J_T$ fra massa magra e grassa. Ponendo $s=p\eta_L/\rho_L+(1-p)\eta_F/\rho_F$, il dispendio e la dinamica dei tessuti sono
+\begin{align}
+EE_b&=EI_0+\gamma_F(F-F_0)+\gamma_L\Delta L+\delta w+\beta_{TEF}(EI-EI_0)+AT,\label{eq:baseee}\\
+EE&=\frac{EE_b+s(EI-J_G)}{1+s}, & J_T&=EI-EE-J_G,\label{eq:ee}\\
+\dot F&=(1-p)J_T/\rho_F,& \Delta\dot L&=p J_T/\rho_L.\label{eq:tissues}
+\end{align}
+La chiusura algebrica del dispendio deriva dai costi di variazione delle masse. Il bilancio conserva $\rho_F\dot F+\rho_L\Delta\dot L+\rho_G\dot G=EI-EE$. La massa priva di grasso $W-F$ include glicogeno con acqua ed ECF. \citep[Webappendix, eq. 1--9 e testo dopo eq. 10]{hall2011}
+
+La ricostruzione M03 confronta quattro uscite pubblicate. Con la partizione originale lo scarto medio sul peso rispetto alla curva simulata di Hall è $+0{,}485$ pp e l'RMSE è $0{,}501$ pp. La partizione modificata usa $C_F$ moltiplicato per $2{,}756$, inferito dalle densità arrotondate con $F_0$ fissato, e i coefficienti della seconda colonna di Hall. La griglia di arrotondamento lascia lo scarto medio originale fra $+0{,}389$ e $+0{,}579$ pp. Fissare i carboidrati al basale riduce lo scarto d'apporto ma porta la media sul peso a $+0{,}608$ pp. La ricostruzione dipende dall'inizializzazione e dagli ingressi dietetici, disponibili solo in parte. La Tab.~1 del PDF consultato presenta un'intestazione discordante (2,5 mg), mentre il testo e i pannelli indicano 2,4 mg. Il calendario PK proviene da STEP~4. \citep[Tab. 1, Methods e Fig. 1G--H]{hall2024}
+
+\fig{hall_figure_1gh.png}{Ricostruzione M03 dei quattro pannelli. Lo scarto della partizione originale è riferito alla simulazione pubblicata, mentre i marcatori osservati forniscono contesto.}{fig:hall}
+
+\section{Farmacocinetica e farmacodinamica}
+\label{sec:pk}
+La PK impiega un deposito sottocutaneo $A_d$ e una quantità sistemica $A_c^*$ normalizzata per biodisponibilità, entrambe in mg equivalenti alla dose. Al tempo $t_j$ una dose $D_j$ somma massa solo al deposito. Si usano clearance e volume apparenti già corretti per biodisponibilità.
+\begin{equation}
+\begin{aligned}
+\dot A_d&=-k_aA_d,&\qquad \dot A_c^*&=k_a A_d-k_eA_c^*,&
+k_e&=CL_{\rm app}/V_{\rm app},\\
+A_d(t_j^+)&=A_d(t_j^-)+D_j,& A_c^*(t_j^+)&=A_c^*(t_j^-),&
+C&=\frac{10^6 A_c^*}{M V_{\rm app}} .
+\end{aligned}
+\label{eq:pk}
+\end{equation}
+La concentrazione $C$ è in nmol/L per $M$ in g/mol. La revisione FDA, su dati STEP~1 e STEP~TEENS, fornisce valori tipici $k_a=0{,}7944$ giorno$^{-1}$, $CL_{\rm app}=1{,}0968$ L/giorno, $V_{\rm app}=10{,}6$ L e $M=4113{,}6$ g/mol. Ne segue $k_e\simeq0{,}10347$ giorno$^{-1}$ e, poiché $k_e<k_a$, emivita terminale $\ln 2/k_e=\PKHalf$ giorni. La concentrazione di riferimento $C_{\rm ref}=75{,}99$ nmol/L è la media periodica a 2,4 mg per sette giorni derivata dal bilancio di massa. L'Appendice~\ref{app:derivations} riporta la soluzione esatta. \citep[sez. 4.1.1, Tab. 4.1.4 e nota a Fig. 4.1.6]{fda2022}
+
+La PD usa un'occupazione funzionale $e(C)$ tra zero e uno. Le ampiezze si esprimono al riferimento, mentre $\eta$ è la frazione massima di riduzione del guadagno.
+\begin{equation}
+e(C)=\frac{C^n}{EC_{50}^{n}+C^n},\qquad
+P(C)=P_{\rm ref}\frac{e(C)}{e(C_{\rm ref})},\qquad
+k(C)=k_0[1-\eta e(C)].
+\label{eq:pd}
+\end{equation}
+Emax corrisponde a $n=1$. PD0 fissa $\eta=0$. PD1 permette $0\le\eta\le0{,}95$, mantenendo $k\ge0{,}05k_0$. Nei due casi $P(0)=0$ e $k(0)=k_0$. Il valore $EC_{50}=56{,}99$ nmol/L è una scelta del progetto fissata a $0{,}75 C_{\rm ref}$ nei modelli principali. Il guadagno basale di $95$ kcal/(kg giorno) è ancorato a Hall. Le mappe dipendenti da $C$ costituiscono le ipotesi da confrontare. \citep[Methods e Tab. 1]{hall2024}

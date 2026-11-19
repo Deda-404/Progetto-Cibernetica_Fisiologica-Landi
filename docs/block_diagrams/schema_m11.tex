@@ -1,0 +1,51 @@
+\documentclass[10pt]{article}
+\input{report/pdf-settings.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[paperwidth=195mm,paperheight=88mm,margin=2mm]{geometry}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{183048}
+\definecolor{teal}{HTML}{126A68}
+\definecolor{clay}{HTML}{8B4127}
+\begin{document}
+\noindent\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,>=Stealth,
+  every node/.style={font=\sffamily\small,text=ink,align=center,inner sep=2pt},
+  block/.style={draw=ink,rounded corners=2pt,minimum height=15mm,fill=ink!4},
+  line/.style={->,thick,draw=ink}, fb/.style={->,thick,draw=teal}
+]
+\path[use as bounding box] (0,0) rectangle (189,81);
+\node[font=\sffamily\bfseries,text=ink,anchor=west] at (2,77)
+  {Sistema ibrido a retroazione del peso};
+\node[block,text width=22mm] (ds) at (14,60) {Dosi SC\\$(t_j,D_j)$};
+\node[block,text width=25mm] (d) at (49,60) {Deposito\\$A_d$ (P1)};
+\node[block,text width=27mm] (c) at (89,60) {Centrale\\$A_c^*$ (P1)};
+\node[block,text width=34mm] (pd) at (147,60) {Emax / Hill (P2)\\$e(C)\mapsto P(C),k(C)$};
+\draw[line] (ds) -- (d);
+\draw[line] (d) -- node[above] {$k_a A_d$} (c);
+\draw[line] (c) -- node[above] {$C$ [nmol/L]} (pd);
+\draw[line] (c.south) -- ++(0,-10) node[below] {$k_e A_c^*$};
+\node[block,text width=21mm] (ref) at (63,28) {Riferimento\\$EI_0$};
+\node[circle,draw=ink,fill=white,minimum size=7mm,inner sep=0pt] (sum) at (114,28) {$\Sigma$};
+\node[block,text width=23mm] (hall) at (151,28) {Hall (M1)\\$EI,CI,\Delta Na$};
+\node[anchor=west] (out) at (167,28) {$W$, BMI\\$F$, $W-F$, $EE$};
+\draw[line] (ref) -- node[above,pos=.87] {$+$} (sum);
+\draw[line] (hall) -- (out.west);
+\draw[line] (pd.south west) -- ++(0,-7) -| node[pos=.91,right] {$-$} (sum.north);
+\node[text=clay] at (124,49) {$P(C)$};
+\node[anchor=east] (sv) at (87,7) {Stile di vita $D_{\rm sv}$};
+\draw[line] (sv.east) -| node[pos=.91,left] {$-$} (sum.south west);
+\node[block,draw=teal,fill=teal!5,minimum height=8mm,text width=30mm] (gain)
+  at (145,7) {$k(C)\,(W-W_0)$};
+\draw[fb] (hall.south east) -- ++(3,0) |- (gain.east);
+\node[anchor=west,text=teal] at (166,15) {$W$};
+\draw[fb] (gain.west) -| node[pos=.91,right,text=teal] {$-$} (sum.south east);
+\draw[fb,dashed] (pd.east) -- ++(10,0) |- ++(0,-16) -|
+  node[pos=.08,above,text=teal] {Guadagno PD1} (136,11);
+\draw[white,line width=3pt] (133,28) -- (138,28);
+\draw[line] (sum) -- node[above,pos=.51] {$EI$ (A1)} (hall);
+\end{tikzpicture}
+\end{document}

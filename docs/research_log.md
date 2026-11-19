@@ -141,3 +141,7 @@ Tutte le 256 simulazioni Sobol nei due protocolli sono ammissibili. Per M09 l’
 In locale passano 120 test su Python 3.12.10 e `pip check`. Ai controlli sistemistici si aggiungono il test della perturbazione di $k_0$ su entrambi i bracci, il confronto con e senza cache e la verifica dei margini fisici del placebo e del braccio semaglutide.
 
 Ricomponendo le componenti in una cartella separata si ottengono gli stessi SHA-256 per il JSON e i sei grafici. Il confronto Git conferma l’identità dei dati, del codice fisiologico e degli artefatti precedenti.
+
+## 19 novembre 2026 · M11
+
+Base `e0a706b`, merge della PR #6. La consegna raccoglie risultati, equazioni e incertezze di M00–M10 in una relazione LaTeX, uno schema vettoriale, una sintesi A4 e due presentazioni. Il simulatore didattico richiama i riferimenti congelati e usa gli stessi moduli di simulazione. I confronti clinici sono circoscritti ai preset esatti. Il [manifest](delivery_manifest.md) raccoglie i file prodotti. L’[audit](final_audit.md) registra i criteri di accettazione, le verifiche e le differenze di riproducibilità.

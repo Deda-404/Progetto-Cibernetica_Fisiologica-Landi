@@ -1,0 +1,57 @@
+\section{Identificazione parametrica e selezione PD0/PD1}
+\label{sec:ident}
+La calibrazione usa 11 visite osservate post-basale per braccio di STEP~1. Il placebo parte da 105,2 kg e la semaglutide da 105,4 kg. Si pratica una minima somma di quadrati vincolata con quattro partenze per candidato, seed 26009. Alla visita $i$ nel braccio $a$ si usa $r_{ai}=100[W_a(t_i)/W_{0a}-1]-y_{ai}$, con
+\begin{equation}
+J(\theta)=\sum_{a=1}^{2}\sum_{i=1}^{11}r_{ai}^2,\qquad
+\mathrm{RMSE}=\sqrt{J/22}.
+\label{eq:cost}
+\end{equation}
+Il peso uguale per visita è una scelta descrittiva. I conteggi e gli errori grafici non ricostruiscono covarianza longitudinale o meccanismo dei mancanti. Il placebo ha $C=P=0$ e condivide $D_{\sv}$ e $k_0$ col braccio trattato. La PK e le costanti metaboliche sono fissate per partizione. \citep[Fig. 1B e Tab. 1]{wilding2021}
+
+\begin{table}[htbp]\centering\small
+\caption{Candidati su STEP~1. $D_{\sv}$ e $P_{\rm ref}$ in kcal/giorno, decremento al riferimento $\Delta k_{\rm ref}=\eta k_0e(C_{\rm ref})$ in kcal/(kg giorno).}
+\label{tab:fit}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Partizione & Candidato & $D_{\sv}$ & $P_{\rm ref}$ & $\Delta k_{\rm ref}$ & RMSE (pp)\\
+\midrule
+Originale & M07 fisso & 500,00 & 800,00 & 46,00 & $\MZeroSevenRMSE$\\
+Originale & PD0/Emax & $\MZeroNineDeficit$ & $\MZeroNineSuppression$ & 0,00 & $\MZeroNineRMSE$\\
+Originale & PD1/Emax & 416,78 & 1449,96 & 10,46 & $\ComparatorRMSE$\\
+Modificata & PD0/Emax & 398,26 & 1600,00 & 0,00 & 0,564\\
+Modificata & PD1/Emax & 415,01 & 1094,08 & 35,09 & 0,339\\
+Modificata & PD1/Hill & 404,23 & 873,81 & 49,27 & 0,163\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La partizione originale è il riferimento (Tab.~\ref{tab:fit}). Passare a PD1/Emax riduce l'RMSE di $0{,}023$ pp (6,4\%), a fronte delle soglie preregistrate di 0,20 pp e 10\%. Nella partizione modificata PD1/Emax supera questi due criteri rispetto a PD0/Emax. L'ulteriore passaggio a Hill migliora di 0,176 pp e porta $\eta$ al tetto di 0,95. La struttura selezionata è PD0/Emax originale. Il suo $P_{\rm ref}$ tocca il bound e la diagnostica M10 quantifica la dipendenza da questo vincolo. Il protocollo è fissato in \texttt{a4649dd}, il riferimento in \texttt{d771da3} precede il confronto M09.
+
+\fig{calibration.png}{STEP~1, curve osservate on-treatment e configurazioni simulate. Gli errori usano le visite di ciascun braccio.}{fig:cal}
+
+\section{Recupero ponderale e confronto post-sospensione}
+\label{sec:recovery}
+In STEP~4 i due scenari condividono il run-in nominale. Da settimana 20 ad A si somministra ancora il farmaco, a B si omettono le dosi. In entrambi si conserva lo stesso deficit efficace. Nell'Extension (C) si sospendono dosi e deficit a settimana 68, con follow-up fino a 120. Le due coorti hanno pesi basali di 107,2 e 105,6 kg. STEP~4 randomizza 803 partecipanti (535 prosecuzione, 268 placebo post run-in). L'Extension ha 327 partecipanti, di cui 228 inizialmente assegnati a semaglutide e 99 a placebo. Il recupero appaiato di riferimento per ex semaglutide usa 197 partecipanti. \citep[Tab. 1--2 e Fig. 2C]{rubino2021}\citep[Tab. 1--2, Fig. 1A e Tab. S1]{wilding2022}
+
+Si calcola $\Delta W=W_f-W_s$ al cambio di fase. $100\Delta W/W_s$ esprime la variazione relativa al cambio e $100\Delta W/W_0$ dà i pp del peso iniziale. La frazione recuperata è $100\Delta W/(W_0-W_s)$ per $W_s<W_0$. Il tempo di metà recupero è il primo attraversamento del valore $W_s+(W_0-W_s)/2$ e sulle curve osservate si interpola tra visite. RMSE e MAE sono calcolati sulle visite dopo il cambio. L'errore ancorato sottrae il residuo al cambio di fase da ciascun errore nativo.
+
+\begin{table}[htbp]\centering\small
+\caption{Cambiamento in kg dal cambio di fase. I riferimenti pubblicati sono stime treatment policy in STEP~4 e variazione appaiata nell'Extension. RMSE in pp di $W_0$ su osservazioni grafiche.}
+\label{tab:withdraw}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Scenario & M07 & M09 & Clinica & RMSE nativo M09 & RMSE ancorato M07 $\to$ M09\\
+\midrule
+A, STEP~4 & $-8{,}87$ & $\RegainFourA$ & $\ObservedFourA$ & 1,31 & $0{,}49\to0{,}76$\\
+B, STEP~4 & $+4{,}21$ & $+\RegainFourB$ & $+\ObservedFourB$ & 2,56 & $0{,}68\to1{,}54$\\
+C, Extension & $+17{,}15$ & $+\RegainExtension$ & $+\ObservedExtension$ & 4,73 & $4{,}08\to3{,}74$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Nel ramo B M09 passa da 96,64 a 103,32 kg, recupera il 63,3\% della perdita simulata e raggiunge metà in 21,0 settimane. La media pubblicata si avvicina a metà solo all'ultima visita e la precisione grafica è rilevante. La stima treatment policy è $+6{,}9\%$ rispetto al peso alla randomizzazione. Il corrispondente valore simulato è $+6{,}92\%$. La traiettoria iniziale cresce più velocemente di quella osservata anche quando l'endpoint in kg è vicino.
+
+Per C M09 passa da 88,39 a 105,12 kg. Dei $\RegainExtension$ kg recuperati, 12,95 kg sono massa grassa e 3,78 kg massa priva di grasso simulata. Il modello raggiunge metà perdita in 9,7 settimane e recupera il 97,2\% al termine. L'interpolazione della curva osservata dà circa 25,5 settimane e il 68\%. Lo scarto finale è $+4{,}74$ kg rispetto alla variazione appaiata e $+4{,}15$ pp sulla traiettoria ancorata. La decomposizione in tessuti è una previsione del modello. La Fig.~\ref{fig:clinical} conserva sia le discrepanze al cambio di fase sia quelle nella dinamica successiva.
+
+Le velocità medie di recupero sono 0,139 kg/settimana in B e 0,322 in C. I MAE nativi di A, B e C sono rispettivamente 1,21, 2,50 e 4,70 pp. Quelli ancorati sono 0,63, 1,46 e 3,71 pp. I residui con segno, le velocità per intervallo e i denominatori sono conservati nel CSV e nel JSON della verifica.
+
+\fig{clinical_validation.png}{Verifica retrospettiva M07 e M09 nei due rami STEP~4 e nell'Extension. In alto scala del basale. In basso variazione cumulata dal cambio di fase, ancora riferita a $W_0$.}{fig:clinical}

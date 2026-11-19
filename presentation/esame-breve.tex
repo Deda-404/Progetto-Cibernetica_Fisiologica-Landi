@@ -1,0 +1,48 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{presentation/theme.tex}
+\hypersetup{pdftitle={Recupero ponderale dopo sospensione della semaglutide, versione breve},pdfauthor={Alessio De Dato}}
+\begin{document}
+\opening
+\begin{frame}{La sospensione cambia l'ingresso di un sistema a retroazione}
+\deckfigure{schema_m11.pdf}{.82}
+\end{frame}
+\begin{frame}{I due bracci STEP 1 selezionano PD0/Emax}
+\[
+P=P_{\rm ref}\frac{e(C)}{e(C_{\rm ref})},\quad
+k=k_0[1-\eta e(C)],\quad EI=EI_0-D_{\rm sv}-P-k(W-W_0).
+\]
+\begin{itemize}
+\item Calibrazione su 22 visite post-basale. RMSE $\MZeroNineRMSE$ pp, con partizione originale.
+\item PD1 guadagna 0,023 pp (6,4\%). Si mantiene $\eta=0$.
+\item Collinearità $P_{\rm ref}$--$\eta$ pari a $0{,}977$ nel Jacobiano scalato.
+\end{itemize}
+\source{STEP 1, Fig. 1B e Tab. 1 · doi:10.1056/NEJMoa2032183}
+\end{frame}
+\begin{frame}{STEP 4 e l'Extension danno esiti diversi}
+\centering\scenarioTable\par\medskip
+\raggedright
+STEP 4 continua il supporto. L'Extension lo termina e la risposta simulata è più rapida della media osservata. Interpolazione a metà recupero: 9,7 settimane simulate e circa 25,5 osservate.
+\source{STEP 4, Tab. 2 · doi:10.1001/jama.2021.3224 · Extension, Tab. S1 · doi:10.1111/dom.14725}
+\end{frame}
+\begin{frame}{L'invariante determina il significato della stabilità}
+\[
+H_F=\Delta L-C_F\log(F/F_0),\qquad
+\Pi(x)=\Phi_7(x+D e_d),\qquad
+\rho(D\Pi_{\rm red})=\WeeklyRadius .
+\]
+\begin{itemize}
+\item Una foglia di Forbes ha $H_F$ costante. La direzione trasversa è neutra.
+\item Le dosi fissano la sezione pre-dose. L'attrazione è locale sulla foglia.
+\item $\PKHalf$ giorni di emivita PK e $\MetabolicTau$ giorni di costante metabolica lenta.
+\end{itemize}
+\source{Hall 2011, Webappendix eq. 3--4 e 10 · Analisi M10, M09}
+\end{frame}
+\begin{frame}{L'Extension delimita le conclusioni}
+\begin{itemize}
+\item La rimozione progressiva di $P$ produce un recupero anche a guadagno costante.
+\item Il modello sovrastima il recupero finale di 4,74 kg nell'Extension.
+\item Assumere persistenza del deficit porta il recupero simulato a 13,22 kg.
+\item La verifica retrospettiva e i dati di gruppo lasciano aperta l'attribuzione fisiologica.
+\end{itemize}
+\end{frame}
+\end{document}

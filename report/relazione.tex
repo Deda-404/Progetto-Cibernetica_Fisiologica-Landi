@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\input{report/pdf-settings.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{183048}
+\definecolor{teal}{HTML}{126A68}
+\hypersetup{pdftitle={Modellazione dinamica della regolazione ponderale e del recupero del peso dopo sospensione della semaglutide},pdfauthor={Alessio De Dato}}
+\graphicspath{{results/figures/}{build/m11/}}
+\input{build/m11/values.tex}
+\newcommand{\sv}{\mathrm{sv}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\fig}[3]{%
+  \begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth,height=.56\textheight,keepaspectratio]{#1}%
+  \caption{#2}\label{#3}\end{figure}}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\begin{titlepage}
+\color{ink}
+\noindent\Large Università di Pisa\par
+\vspace{.4em}\noindent\normalsize Laurea Magistrale in Ingegneria Robotica e dell'Automazione\par
+\noindent Cibernetica Fisiologica \textbullet{} 260II \textbullet{} 6 CFU\par
+\vfill
+\noindent\rule{\linewidth}{0.7pt}\par\medskip
+{\huge\bfseries Modellazione dinamica della\\
+regolazione ponderale e del\\
+recupero del peso dopo sospensione\\
+della semaglutide\par}
+\vspace{.7em}
+{\Large Integrazione farmacocinetica, farmacodinamica e retroazione omeostatica\par}
+\vfill
+\noindent\begin{tabular}{@{}ll@{}}
+Studente & Alessio De Dato\\
+Docenti di riferimento & Prof. Alberto Landi e Prof. Paolo Piaggi\\
+Consegna & 19 novembre 2026
+\end{tabular}
+\end{titlepage}
+\begin{abstract}
+È stato costruito un sistema ibrido che collega dosi sottocutanee discrete, farmacodinamica saturante e bilancio energetico di Hall a retroazione. Il riferimento M09, PD0/Emax con partizione originale e guadagno costante, raggiunge un RMSE di $\MZeroNineRMSE$ punti percentuali su STEP~1. Dopo sospensione simula $\RegainFourB$ kg di recupero in STEP~4 contro $\ObservedFourB$ kg stimati e $\RegainExtension$ kg nell'Extension contro $\ObservedExtension$ kg osservati. Il disallineamento temporale è maggiore nell'Extension. Il decadimento farmacocinetico ha emivita $\PKHalf$ giorni, mentre la dinamica metabolica locale dopo lavaggio ha una costante lenta di $\MetabolicTau$ giorni nell'Extension. La riduzione di Forbes separa una coordinata conservata dai modi attrattivi locali. Pesi medi e costi di calibrazione lasciano confondibili soppressione dell'apporto, modulazione del guadagno e stile di vita.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{report/sections/01_context.tex}
+\input{report/sections/02_hall_pk.tex}
+\input{report/sections/03_system_verification.tex}
+\input{report/sections/04_calibration_recovery.tex}
+\input{report/sections/05_dynamics_sensitivity.tex}
+\input{report/sections/06_discussion.tex}
+\clearpage
+\appendix
+\input{report/sections/appendices.tex}
+\bibliographystyle{plainnat}
+\bibliography{report/references}
+\end{document}

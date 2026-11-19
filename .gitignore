@@ -7,5 +7,10 @@ build/
 dist/
 .coverage
 *.pdf
+!/report/relazione.pdf
+!/report/one-page.pdf
+!/presentation/esame.pdf
+!/presentation/esame-breve.pdf
+!/docs/block_diagrams/schema_m11.pdf
 data/raw/*
 !data/raw/README.md
