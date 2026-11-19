@@ -62,3 +62,14 @@ Come confronto esterno, la [monografia canadese, §10.3 Tab. 7](https://pdf.hres
 | $C_{\mathrm{Forbes}}$ nel ramo modificato | $2.756\times10.4$ kg | Moltiplicatore derivato in M03. Parametro anatomico di scenario costante nel tempo. Nel confronto integrato la PD rimane identica alla partizione originale. |
 
 $EC_{50}$, $n$ e le ampiezze PD restano da identificare o vincolare con dati adeguati. L’ancoraggio al riferimento permette il confronto fra strutture a parità di soppressione, anche quando cambia l’asintoto. Il riferimento medio della PK serve alla scala dei parametri e la simulazione valuta $E$ sulla concentrazione istantanea.
+
+## Inizializzazione e ingressi M07
+
+| Quantità | Valore | Origine e ruolo |
+| --- | --- | --- |
+| $W_0$ STEP 4 | 107,2 kg | Pubblicato. Media congiunta di partenza dei partecipanti poi randomizzati, Tab. 1 p. 1418. Usata per un run-in comune ai due bracci. [STEP 4](https://doi.org/10.1001/jama.2021.3224) |
+| $W_0$ Extension | 105,6 kg | Pubblicato. Media basale ex semaglutide ExAS, Tab. 1 p. 1555. [STEP 1 Extension](https://doi.org/10.1111/dom.14725) |
+| Confini di fase | 20–68 e 68–120 settimane | Pubblicati. Randomizzazione STEP 4 e avvio della fase senza trattamento nell’Extension. [STEP 4, Methods](https://doi.org/10.1001/jama.2021.3224) · [STEP 1 Extension, §2.1](https://doi.org/10.1111/dom.14725) |
+| $D_{\mathrm{sv}}$ | 500 kcal/giorno fino al termine del supporto strutturato, poi 0 | Obiettivo di counseling pubblicato e forma temporale scelta per simulazione. Il modello mantiene fisso il livello di attività di base 1,65, da Hall 2024, Methods. $EI_0$ viene derivato per ciascun peso basale con gli altri coefficienti del modello congelati. [STEP 4, Procedures](https://doi.org/10.1001/jama.2021.3224) · [Extension, §2.1](https://doi.org/10.1111/dom.14725) · [Hall 2024](https://doi.org/10.1002/oby.24027) |
+
+Le varianti di partizione mantengono le stesse ampiezze PD, anche se Hall 2024 riporta nella Tab. 1 un fit diverso quando cambia la partizione. Nel benchmark questo consente di misurare la sensibilità al solo coefficiente di Forbes.

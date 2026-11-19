@@ -1,0 +1,38 @@
+series,arm,week,reference_week,value,unit,n,source,doi,x_px,y_px,reading_uncertainty_pp,sd,ci95_low,ci95_high
+observed_in_trial,pooled_run_in,0,0,0.0,percent,803,Fig. 2C p. 1421,10.1001/jama.2021.3224,275,941,0.25,,,
+observed_in_trial,pooled_run_in,4,0,-2.4,percent,803,Fig. 2C p. 1421,10.1001/jama.2021.3224,305,981,0.25,,,
+observed_in_trial,pooled_run_in,8,0,-4.4,percent,803,Fig. 2C p. 1421,10.1001/jama.2021.3224,335,1013.5,0.25,,,
+observed_in_trial,pooled_run_in,12,0,-6.5,percent,802,Fig. 2C p. 1421,10.1001/jama.2021.3224,366,1048.5,0.25,,,
+observed_in_trial,pooled_run_in,16,0,-8.5,percent,801,Fig. 2C p. 1421,10.1001/jama.2021.3224,396,1082.5,0.25,,,
+observed_in_trial,continued_semaglutide,20,0,-10.5,percent,535,Fig. 2C p. 1421,10.1001/jama.2021.3224,426,1115,0.25,,,
+observed_in_trial,continued_semaglutide,24,0,-11.9,percent,527,Fig. 2C p. 1421,10.1001/jama.2021.3224,456,1138,0.25,,,
+observed_in_trial,continued_semaglutide,28,0,-13.2,percent,531,Fig. 2C p. 1421,10.1001/jama.2021.3224,486,1159,0.25,,,
+observed_in_trial,continued_semaglutide,36,0,-15.1,percent,525,Fig. 2C p. 1421,10.1001/jama.2021.3224,545,1191,0.25,,,
+observed_in_trial,continued_semaglutide,44,0,-16.5,percent,523,Fig. 2C p. 1421,10.1001/jama.2021.3224,606,1214,0.25,,,
+observed_in_trial,continued_semaglutide,52,0,-17.3,percent,521,Fig. 2C p. 1421,10.1001/jama.2021.3224,666,1227.5,0.25,,,
+observed_in_trial,continued_semaglutide,60,0,-17.7,percent,516,Fig. 2C p. 1421,10.1001/jama.2021.3224,726,1234.5,0.25,,,
+observed_in_trial,continued_semaglutide,68,0,-17.7,percent,520,Fig. 2C p. 1421,10.1001/jama.2021.3224,786,1235,0.25,,,
+observed_in_trial,switched_to_placebo,20,0,-10.9,percent,268,Fig. 2C p. 1421,10.1001/jama.2021.3224,427,1122,0.25,,,
+observed_in_trial,switched_to_placebo,24,0,-10.3,percent,267,Fig. 2C p. 1421,10.1001/jama.2021.3224,457,1112,0.25,,,
+observed_in_trial,switched_to_placebo,28,0,-9.6,percent,265,Fig. 2C p. 1421,10.1001/jama.2021.3224,487,1099.5,0.25,,,
+observed_in_trial,switched_to_placebo,36,0,-8.6,percent,258,Fig. 2C p. 1421,10.1001/jama.2021.3224,547,1083,0.25,,,
+observed_in_trial,switched_to_placebo,44,0,-7.6,percent,260,Fig. 2C p. 1421,10.1001/jama.2021.3224,607,1067.5,0.25,,,
+observed_in_trial,switched_to_placebo,52,0,-7.0,percent,254,Fig. 2C p. 1421,10.1001/jama.2021.3224,668,1057,0.25,,,
+observed_in_trial,switched_to_placebo,60,0,-6.5,percent,246,Fig. 2C p. 1421,10.1001/jama.2021.3224,727,1048,0.25,,,
+observed_in_trial,switched_to_placebo,68,0,-5.4,percent,250,Fig. 2C p. 1421,10.1001/jama.2021.3224,787,1031,0.25,,,
+observed_weight,pooled_run_in,0,,107.2,kg,803,Table 1 p. 1418,10.1001/jama.2021.3224,,,,22.7,,
+observed_weight,pooled_run_in,20,,96.1,kg,803,Supplement 1 eTable 3,10.1001/jama.2021.3224,,,,22.6,,
+observed_weight,continued_semaglutide,20,,96.5,kg,535,Table 1 p. 1418,10.1001/jama.2021.3224,,,,22.5,,
+observed_weight,switched_to_placebo,20,,95.4,kg,268,Table 1 p. 1418,10.1001/jama.2021.3224,,,,22.7,,
+treatment_policy,continued_semaglutide,68,20,-7.9,percent,535,Table 2 p. 1420,10.1001/jama.2021.3224,,,,,-8.6,-7.2
+treatment_policy,continued_semaglutide,68,20,-7.1,kg,535,Table 2 p. 1420,10.1001/jama.2021.3224,,,,,-7.8,-6.5
+trial_product,continued_semaglutide,68,20,-8.8,percent,535,Supplement 1 eTable 5,10.1001/jama.2021.3224,,,,,-9.5,-8.1
+trial_product,continued_semaglutide,68,20,-8,kg,535,Supplement 1 eTable 5,10.1001/jama.2021.3224,,,,,-8.6,-7.3
+treatment_policy,continued_semaglutide,68,0,-17.4,percent,535,Results p. 1420,10.1001/jama.2021.3224,,,,,,
+trial_product,continued_semaglutide,68,0,-18.2,percent,535,Results p. 1420,10.1001/jama.2021.3224,,,,,,
+treatment_policy,switched_to_placebo,68,20,6.9,percent,268,Table 2 p. 1420,10.1001/jama.2021.3224,,,,,5.8,7.9
+treatment_policy,switched_to_placebo,68,20,6.1,kg,268,Table 2 p. 1420,10.1001/jama.2021.3224,,,,,5.1,7
+trial_product,switched_to_placebo,68,20,6.5,percent,268,Supplement 1 eTable 5,10.1001/jama.2021.3224,,,,,5.6,7.5
+trial_product,switched_to_placebo,68,20,5.6,kg,268,Supplement 1 eTable 5,10.1001/jama.2021.3224,,,,,4.7,6.5
+treatment_policy,switched_to_placebo,68,0,-5,percent,268,Results p. 1420,10.1001/jama.2021.3224,,,,,,
+trial_product,switched_to_placebo,68,0,-5.2,percent,268,Results p. 1420,10.1001/jama.2021.3224,,,,,,

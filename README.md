@@ -18,6 +18,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m simulations.hall_figure_1gh
 .\.venv\Scripts\python.exe -m simulations.semaglutide_pk
 .\.venv\Scripts\python.exe -m simulations.integrated_pkpd
+.\.venv\Scripts\python.exe -m simulations.weight_regain
 ```
 
 Gli script producono grafici in `results/figures/` e metriche in `results/metrics/`. GitHub Actions esegue la suite su Python 3.12 e 3.13.
@@ -28,10 +29,11 @@ Gli script producono grafici in `results/figures/` e metriche in `results/metric
 4. [Hall 2024, Fig. 1G–H](results/figures/hall_figure_1gh.png). Peso, massa grassa, apporto e dispendio con le due partizioni energetiche. [Metriche e diagnostica](results/metrics/hall_figure_1gh.json) e [residui puntuali](results/metrics/hall_figure_1gh_residuals.csv).
 5. [Farmacocinetica isolata](results/figures/semaglutide_pk.png). Esposizione prevista dallo schema nominale STEP 4 e verifica con soluzione analitica. [Metriche PK](results/metrics/semaglutide_pk.json).
 6. [Sistema integrato PK/PD e Hall](results/figures/integrated_pkpd.png). Prosecuzione, sospensione funzionale, confronto con Hall e ipotesi Emax/Hill. [Metriche e sensibilità sul peso](results/metrics/integrated_pkpd.json) · [Schema a blocchi](docs/block_diagrams/integrated_model.svg).
+7. [Recupero ponderale dopo sospensione](results/figures/weight_regain.png). Confronto della [previsione congelata](results/predictions/README.md) con STEP 4 e STEP 1 Extension. [Metriche](results/metrics/weight_regain.json) · [Residui per visita](results/metrics/weight_regain_residuals.csv).
 
 Il [registro di ricerca](docs/research_log.md) riporta avanzamento, scarti e limiti di riproducibilità. Il [registro dei dati](data/processed/README.md) documenta la provenienza delle serie simulate pubblicate e delle osservazioni.
 
-La simulazione integrata usa i calendari nominali STEP come ingressi. Le ampiezze al riferimento e la forma Emax/Hill sono ipotesi esplorative. Il confronto con le traiettorie cliniche di sospensione è riservato a M07 e M09.
+La simulazione integrata usa i calendari nominali STEP come ingressi. Le ampiezze al riferimento e la forma Emax/Hill sono ipotesi esplorative. Il comando M07 legge le previsioni archiviate e rigenera il confronto clinico. La stima dei parametri su STEP 1 è riservata a M09.
 
 - [Roadmap](ROADMAP.md)
 - [Proposta e disegno dello studio](docs/project_proposal.md)

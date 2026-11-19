@@ -70,3 +70,52 @@ Sono state usate soltanto undici osservazioni **sintetiche** del peso generato d
 Per una concentrazione costante, il peso di equilibrio dipende da un rapporto tra soppressione e guadagno totale. Nel limite di esposizione bassa, $P\approx(P_\infty/EC_{50}^n)C^n$. Nel limite di saturazione il peso è poco informativo sulla forma della curva. Il rango numerico sul caso sintetico e i coseni descrivono una sensibilità locale. Non stimano la correlazione di parametri clinici né dimostrano identificabilità strutturale. Il confronto tra ipotesi resta aperto sui dati sperimentali.
 
 La prossima milestone è M07. La simulazione del washout verifica il funzionamento del sistema integrato e non usa le traiettorie cliniche di STEP 4 o STEP 1 Extension per stimare parametri.
+
+## 19 novembre 2026 · M07
+
+Base `5394fb5`, merge della PR #3 su `main`. La suite di partenza ha superato 82 test. Il commit `509d0be` salva gli ingressi, i parametri e le previsioni giornaliere prima di estrarre in modo sistematico le serie cliniche di verifica. La ripetizione del freeze in una directory separata ha riprodotto entrambi gli SHA-256 nella stessa installazione Python 3.12. Gli esiti riassuntivi pubblici erano già noti al progetto. Non si è effettuato alcun fit su STEP 4 o STEP 1 Extension. I dati STEP 1 sono stati acquisiti per M09. [Previsione congelata](../results/predictions/README.md) · [Registro dati](../data/processed/README.md).
+
+### Previsione principale PD1/Emax con partizione originale
+
+| Fase | Peso a inizio fase → finale (kg) | Δ peso (kg) | Δ peso (% di $W_s$) | Perdita precedente recuperata | Velocità media (kg/settimana) | Metà recupero |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S07-A, STEP 4 prosecuzione | 98,44 → 89,57 | −8,87 | −9,01% | −101,3% | −0,185 | — |
+| S07-B, STEP 4 sospensione | 98,44 → 102,65 | +4,21 | +4,28% | 48,1% | +0,088 | Oltre l’orizzonte osservato |
+| S07-C, Extension | 87,97 → 105,12 | +17,15 | +19,49% | 97,3% | +0,330 | 9,52 settimane |
+
+In STEP 4 la perdita simulata al termine del run-in è 8,76 kg contro 11,1 kg osservati nel FAS congiunto. Da settimana 20 a 68 il modello dà −9,01% nel braccio di prosecuzione e +4,28% nel braccio di sospensione. Le stime *treatment policy* di Tab. 2 sono −7,9% (IC 95% −8,6; −7,2) e +6,9% (5,8; 7,9). In kg il recupero è +4,21 nel modello e +6,1 stimati (5,1; 7,0). Il contrasto di variazioni in kg tra A e B è −13,08 nel modello e −13,2 nella stima. Per B le prime due velocità simulate sono +0,20 e +0,21 pp/settimana del peso iniziale contro +0,15 e +0,18 dalla figura. Nelle ultime otto settimane la simulazione è quasi piatta (+0,01 pp/settimana) mentre la curva cresce ancora (+0,14). La figura suggerisce circa metà della perdita recuperata alla visita finale. Il passaggio della soglia ricade nella risoluzione di lettura. [Rubino et al., Tab. 1–2, Fig. 2C](https://doi.org/10.1001/jama.2021.3224).
+
+Nell’Extension il modello prevede +17,15 kg contro +12,0 kg osservati come differenza appaiata tra 68 e 120 settimane (DS 8,4, n=197). Rispetto al peso alla sospensione sono +19,49% contro +14,8% (DS 10,7). Rispetto al peso iniziale sono +16,24 pp contro +11,6 pp (DS 7,7). Dalla figura le prime sette settimane valgono +3,4 pp contro +6,71 simulate, quasi il doppio. Il modello recupera metà della perdita in 9,5 settimane. La stima interpolata della curva osservata è circa 25,5 settimane su visite rade. Alla fine il modello recupera il 97,3% della perdita contro circa il 68% ricavato dalla figura. Le medie assolute osservate a 68 e 120 settimane sono 87,5 e 99,0 kg, con campioni di numerosità diversa. [Wilding et al., Fig. 1A e Tab. 2](https://doi.org/10.1111/dom.14725) · [Appendix S1, Tab. S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC9542252.1/DOM-24-1553-s002.docx).
+
+| Scenario | Visite post-passaggio | RMSE / MAE dall’inizio del trial (pp) | RMSE / MAE sottraendo l’errore al cambio (pp) |
+| --- | ---: | ---: | ---: |
+| S07-A | 7 | 2,00 / 1,97 | 0,49 / 0,36 |
+| S07-B | 7 | 2,59 / 2,51 | 0,68 / 0,48 |
+| S07-C | 4 | 4,68 / 4,65 | 4,08 / 4,04 |
+
+L’errore di ancoraggio spiega gran parte dello scarto nativo in STEP 4. Nell’Extension, anche dopo averlo sottratto, lo scarto finale è +4,54 pp. I residui puntuali permettono di verificare il cambio di segno o di pendenza senza interpretare l’RMSE come incertezza statistica. [Grafico](../results/figures/weight_regain.png) · [Metriche](../results/metrics/weight_regain.json) · [Residui](../results/metrics/weight_regain_residuals.csv).
+
+### Quanto spiegano PK e retroazione
+
+Dopo sette settimane dalla prima dose omessa, nei due bracci di sospensione la concentrazione simulata scende da circa 58–59 a 0,37 nmol/L e la soppressione farmacodinamica dell’apporto da 708–714 a circa 9 kcal/giorno. Il guadagno torna da circa 54 a 94,5 kcal/(kg·giorno), vicino a 95. La massa grassa e la massa priva di grasso aumentano rispettivamente di 2,88 e 1,33 kg in B e di 13,22 e 3,92 kg in C. Il rapido washout avvia il recupero, mentre la sua evoluzione su mesi dipende dal nuovo bilancio energetico e dalle condizioni iniziali.
+
+I controfattuali partono dagli stessi stati alla sospensione. Lasciando svanire la soppressione ma fissando il guadagno al valore iniziale, il recupero finale simulato è +1,73 kg in B e +16,06 kg in C. Il ripristino del guadagno aggiunge quindi +2,48 e +1,08 kg in queste simulazioni. Alla settimana 7 le differenze sono +1,12 e +1,83 kg. Eliminando subito gli effetti PD, anziché seguire la PK, si anticipa il recupero alla settimana 7 di +0,78 kg in B e +1,01 kg in C. A fine fase le differenze sono inferiori a 0,05 kg. L’effetto dinamico del washout è soprattutto iniziale in questa parametrizzazione.
+
+Lo scenario di stile di vita è quantitativamente influente. Conservando il termine di 500 kcal/giorno dopo settimana 68, C recupera 12,88 kg invece di 17,15 e sposta il punto di metà recupero da 9,5 a 15,6 settimane. Il trial documenta la cessazione del supporto, mentre la dinamica delle abitudini dopo la cessazione resta ignota. In B azzerare artificialmente il termine alla randomizzazione aumenta il recupero finale da 4,21 a 8,44 kg. Questi sono contrasti del modello e dipendono dalla rappresentazione dell’intervento. L’ipotesi a gradino in C contribuisce allo scarto iniziale. [STEP 4, Procedures](https://doi.org/10.1001/jama.2021.3224) · [Extension, §§2.1–2.3](https://doi.org/10.1111/dom.14725).
+
+| S07-D | Δ kg A | Δ kg B | Δ kg C |
+| --- | ---: | ---: | ---: |
+| PD0/Emax, originale | −3,91 | +2,77 | +10,86 |
+| PD0/Emax, modificata | −3,01 | +3,53 | +10,69 |
+| PD0/Hill, originale | −4,55 | +2,08 | +10,79 |
+| PD0/Hill, modificata | −3,68 | +2,82 | +10,63 |
+| PD1/Emax, originale | −8,87 | +4,21 | +17,15 |
+| PD1/Emax, modificata | −7,47 | +5,34 | +16,92 |
+| PD1/Hill, originale | −9,73 | +3,15 | +16,90 |
+| PD1/Hill, modificata | −8,47 | +4,16 | +16,72 |
+
+PD0 riduce il recupero simulato in C e prevede una minore perdita durante il trattamento. Il suo minor recupero dipende anche dal minore deficit ponderale alla sospensione. La sostituzione di Emax con Hill ($n=2$) conserva l’effetto a $C_{\mathrm{ref}}$ ma cambia il profilo durante titolazione e washout. La partizione modificata accelera l’aumento precoce nelle configurazioni PD1, mentre in C incide poco sul recupero finale. L’influenza di PD0/PD1 e della partizione include gli effetti sulla fase iniziale e sulle condizioni di sospensione. Nessuna variante è stata selezionata usando l’errore di verifica. [Hall 2024, Methods, Results e Tab. 1](https://doi.org/10.1002/oby.24027).
+
+L’adattamento metabolico esistente evolve con l’apporto, ad esempio in C il termine di termogenesi passa da circa −59 a +138 kcal/giorno in sette settimane. La risalita modererebbe l’accumulo a parità di apporto. I dati di peso non distinguono una previsione errata di questa risposta da un apporto o guadagno troppo elevato. Anche la differenza tra partecipanti selezionati dopo il run-in in STEP 4 e il sottoinsieme di completatori di STEP 1 nell’Extension limita il confronto. Il risultato sostiene una spiegazione meccanicistica parziale: il modello riproduce il verso del recupero, ma i tempi e l’entità non coincidono in entrambi i protocolli. Il fenomeno è interpretato come dinamica del bilancio energetico dopo la cessazione del trattamento. [Hall 2011, Webappendix](https://doi.org/10.1016/S0140-6736(11)60812-X) · [STEP 4, Results](https://doi.org/10.1001/jama.2021.3224) · [Extension, §§2.2–2.4](https://doi.org/10.1111/dom.14725).
+
+La suite completa ha superato 90 test su Python 3.12.10. I controlli M07 verificano continuità degli stati, salto nel deposito durante la prosecuzione, cambio di ingresso nell’Extension, washout, denominatori, soglia e benchmark. Una seconda esecuzione ha prodotto gli stessi hash per grafico, metriche e residui. Per M09 si riserva STEP 1 alla calibrazione, tenendo conto del suo precedente uso da parte di Hall per il fit durante trattamento, e STEP 4 alla verifica primaria. L’Extension rimane una verifica correlata alla popolazione di calibrazione. Una futura modifica motivata dagli scarti M07 richiederà di dichiarare questa dipendenza prima di rivalutare i risultati.
