@@ -1,0 +1,3364 @@
+{
+  "protocol": "docs/identification_protocol.md",
+  "calibration_source": "data/processed/step_1.csv",
+  "series": "observed_on_treatment",
+  "calibration_csv_sha256_lf": "6d85279975c7eed053282806e39c7300541927f4ad8eb60318608abe7d6955b4",
+  "optimizer": {
+    "method": "trf",
+    "seed": 26009,
+    "starts": 4,
+    "max_nfev": 70,
+    "tolerance": 1e-08
+  },
+  "reference_concentration_nmol_per_l": 75.99126963660002,
+  "weights": 1,
+  "candidates": {
+    "original": {
+      "M07": {
+        "coordinates": {
+          "deficit": 500.0,
+          "suppression": 800.0,
+          "gain_fraction": 0.8473684210526315,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 46.0,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.9207123742378197,
+              "mae_pp": 0.8239214694149717,
+              "bias_pp": 0.8239214694149717,
+              "max_abs_error_pp": 1.4672110630099926,
+              "end_residual_pp": 0.17369092376869233
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -1.72268398418296,
+                "residual_pp": 0.5773160158170398
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.0463527360517384,
+                "residual_pp": 0.9536472639482616
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -4.620016867851017,
+                "residual_pp": 1.3799831321489826
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -6.432788936990008,
+                "residual_pp": 1.4672110630099926
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -8.315950934640526,
+                "residual_pp": 1.3840490653594735
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -11.152676236639703,
+                "residual_pp": 0.847323763360297
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -13.154934966018306,
+                "residual_pp": 0.6450650339816946
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -14.565516480387453,
+                "residual_pp": 0.6344835196125462
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -15.554450365631723,
+                "residual_pp": 0.6455496343682761
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -16.24518325181057,
+                "residual_pp": 0.35481674818943176
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.726309076231306,
+                "residual_pp": 0.17369092376869233
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.6377295139464259,
+              "mae_pp": 0.5896062229435833,
+              "bias_pp": -0.5896062229435833,
+              "max_abs_error_pp": 1.033193542842184,
+              "end_residual_pp": -1.033193542842184
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.3336365358307845,
+                "residual_pp": -0.23363653583078436
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -2.0180190302811263,
+                "residual_pp": -0.3180190302811263
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.5318280757329337,
+                "residual_pp": -0.3318280757329335
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.92264197061175,
+                "residual_pp": -0.42264197061175013
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -3.2203784683530357,
+                "residual_pp": -0.42037846835303583
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -3.6198121509546044,
+                "residual_pp": -0.7198121509546045
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.8511995382855435,
+                "residual_pp": -0.7511995382855434
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.985101672142255,
+                "residual_pp": -0.6851016721422551
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -4.0625428764315075,
+                "residual_pp": -0.7625428764315076
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -4.107314590913691,
+                "residual_pp": -0.8073145909136912
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -4.133193542842184,
+                "residual_pp": -1.033193542842184
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.7919628176350791,
+          "mae_pp": 0.7067638461792775,
+          "bias_pp": 0.11715762323569424,
+          "max_abs_error_pp": 1.4672110630099926,
+          "end_residual_pp": -1.033193542842184
+        }
+      },
+      "PD0_Emax": {
+        "specs": [
+          {
+            "name": "deficit",
+            "nominal": 250.0,
+            "lower": 0.0,
+            "upper": 500.0,
+            "scale": 500.0
+          },
+          {
+            "name": "suppression",
+            "nominal": 800.0,
+            "lower": 0.0,
+            "upper": 1600.0,
+            "scale": 1600.0
+          }
+        ],
+        "starts": [
+          {
+            "index": 0,
+            "initial_parameters": {
+              "deficit": 250.0,
+              "suppression": 800.0,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 412.16566373482186,
+              "suppression": 1599.9999999999998,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.785969254468341,
+            "rmse_pp": 0.35585807017994875,
+            "mae_pp": 0.2669470443653363,
+            "bias_pp": 0.032271882993202744,
+            "max_abs_error_pp": 0.8433740512423622,
+            "end_residual_pp": -0.30764303847428387,
+            "nfev": 17,
+            "njev": 17,
+            "optimality": 2.2298552388091238e-07,
+            "status": 4,
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "initial_parameters": {
+              "deficit": 351.43093001416605,
+              "suppression": 463.027395073218,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 412.1656661595946,
+              "suppression": 1599.9999999964102,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.78596925446891,
+            "rmse_pp": 0.3558580701799851,
+            "mae_pp": 0.2669470437994837,
+            "bias_pp": 0.03227186720153762,
+            "max_abs_error_pp": 0.8433740689525173,
+            "end_residual_pp": -0.3076430585071481,
+            "nfev": 17,
+            "njev": 17,
+            "optimality": 8.380075555914644e-07,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "initial_parameters": {
+              "deficit": 287.38047468245014,
+              "suppression": 1185.863393669522,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 412.1656780195771,
+              "suppression": 1599.9999999996326,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.78596925446855,
+            "rmse_pp": 0.35585807017996207,
+            "mae_pp": 0.2669470410265987,
+            "bias_pp": 0.032271789908348496,
+            "max_abs_error_pp": 0.8433741557050123,
+            "end_residual_pp": -0.30764315649131335,
+            "nfev": 16,
+            "njev": 16,
+            "optimality": 6.48769439495604e-06,
+            "status": 4,
+            "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "initial_parameters": {
+              "deficit": 242.21949208037836,
+              "suppression": 666.262595244455,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 412.1656687309639,
+              "suppression": 1599.99999999941,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.785969254468448,
+            "rmse_pp": 0.3558580701799556,
+            "mae_pp": 0.266947043197717,
+            "bias_pp": 0.03227185043764789,
+            "max_abs_error_pp": 0.8433740877756382,
+            "end_residual_pp": -0.30764307975111027,
+            "nfev": 17,
+            "njev": 17,
+            "optimality": 5.269960492777174e-07,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          }
+        ],
+        "best": {
+          "index": 0,
+          "initial_parameters": {
+            "deficit": 250.0,
+            "suppression": 800.0,
+            "gain_fraction": 0.0,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "parameters": {
+            "deficit": 412.16566373482186,
+            "suppression": 1599.9999999999998,
+            "gain_fraction": 0.0,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "sse_pp2": 2.785969254468341,
+          "rmse_pp": 0.35585807017994875,
+          "mae_pp": 0.2669470443653363,
+          "bias_pp": 0.032271882993202744,
+          "max_abs_error_pp": 0.8433740512423622,
+          "end_residual_pp": -0.30764303847428387,
+          "nfev": 17,
+          "njev": 17,
+          "optimality": 2.2298552388091238e-07,
+          "status": 4,
+          "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+          "success": true,
+          "near_bounds": [
+            "suppression"
+          ],
+          "active_mask": [
+            0,
+            1
+          ]
+        },
+        "minimum_reproduced": true,
+        "jacobian": {
+          "coordinates": [
+            "deficit",
+            "suppression"
+          ],
+          "singular_values": [
+            33.12341732495103,
+            10.775795699686867
+          ],
+          "rank": 2,
+          "condition_number": 3.0738720599457503,
+          "column_cosines": [
+            [
+              1.0,
+              0.6879301439506446
+            ],
+            [
+              0.6879301439506446,
+              1.0
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.6879301439506446
+        },
+        "scaled_jacobian": [
+          [
+            -1.3380944728851318,
+            -0.7256686687469482
+          ],
+          [
+            -2.02614963054657,
+            -1.8115371465682983
+          ],
+          [
+            -2.5483936071395874,
+            -3.4603893756866455
+          ],
+          [
+            -2.949459135532379,
+            -5.4548450112342834
+          ],
+          [
+            -3.2560460567474365,
+            -7.433151483535767
+          ],
+          [
+            -3.656516194343567,
+            -9.933482050895691
+          ],
+          [
+            -3.8762078285217285,
+            -11.340583801269531
+          ],
+          [
+            -3.992960572242737,
+            -12.119736552238464
+          ],
+          [
+            -4.053518295288086,
+            -12.544558882713318
+          ],
+          [
+            -4.084299564361572,
+            -12.773788690567017
+          ],
+          [
+            -4.099645614624023,
+            -12.896583795547485
+          ],
+          [
+            -1.336050033569336,
+            -0.0
+          ],
+          [
+            -2.0205989480018616,
+            -0.0
+          ],
+          [
+            -2.534860372543335,
+            -0.0
+          ],
+          [
+            -2.925936132669449,
+            -0.0
+          ],
+          [
+            -3.223678469657898,
+            -0.0
+          ],
+          [
+            -3.6224186420440674,
+            -0.0
+          ],
+          [
+            -3.8526199758052826,
+            -0.0
+          ],
+          [
+            -3.985282778739929,
+            -0.0
+          ],
+          [
+            -4.061661660671234,
+            -0.0
+          ],
+          [
+            -4.105600714683533,
+            -0.0
+          ],
+          [
+            -4.130873084068298,
+            -0.0
+          ]
+        ],
+        "coordinates": {
+          "deficit": 412.16566373482186,
+          "suppression": 1599.9999999999998,
+          "gain_fraction": 0.0,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 0.0,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.48848512259247767,
+              "mae_pp": 0.4425270427963224,
+              "bias_pp": 0.08237291025583512,
+              "max_abs_error_pp": 0.8433740512423622,
+              "end_residual_pp": 0.5685877485912059
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -1.8205808123510692,
+                "residual_pp": 0.47941918764893066
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.4658179033461023,
+                "residual_pp": 0.5341820966538977
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -5.526079298851605,
+                "residual_pp": 0.473920701148395
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -7.823203819629554,
+                "residual_pp": 0.07679618037044644
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -10.026122869384269,
+                "residual_pp": -0.32612286938426926
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -12.843374051242362,
+                "residual_pp": -0.8433740512423622
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -14.449330945082384,
+                "residual_pp": -0.649330945082383
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -15.362019863263665,
+                "residual_pp": -0.1620198632636658
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -15.877764067830679,
+                "residual_pp": 0.32223593216932045
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -16.16819210479533,
+                "residual_pp": 0.43180789520467044
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.331412251408793,
+                "residual_pp": 0.5685877485912059
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.12104634331613118,
+              "mae_pp": 0.09136704593435022,
+              "bias_pp": -0.01782914426942963,
+              "max_abs_error_pp": 0.30764303847428387,
+              "end_residual_pp": -0.30764303847428387
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.098813587332248,
+                "residual_pp": 0.0011864126677521014
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -1.6629358645507963,
+                "residual_pp": 0.03706413544920362
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.086387563553904,
+                "residual_pp": 0.11361243644609598
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.4084850804329427,
+                "residual_pp": 0.09151491956705726
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -2.653917068120548,
+                "residual_pp": 0.14608293187945165
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -2.9833385222563624,
+                "residual_pp": -0.08333852225636251
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.1743446545916987,
+                "residual_pp": -0.07434465459169859
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.285002376852497,
+                "residual_pp": 0.014997623147502637
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.349079532695043,
+                "residual_pp": -0.04907953269504306
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.386173298103401,
+                "residual_pp": -0.08617329810340113
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.407643038474284,
+                "residual_pp": -0.30764303847428387
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.35585807017994875,
+          "mae_pp": 0.2669470443653363,
+          "bias_pp": 0.032271882993202744,
+          "max_abs_error_pp": 0.8433740512423622,
+          "end_residual_pp": -0.30764303847428387
+        }
+      },
+      "PD1_Emax": {
+        "specs": [
+          {
+            "name": "deficit",
+            "nominal": 250.0,
+            "lower": 0.0,
+            "upper": 500.0,
+            "scale": 500.0
+          },
+          {
+            "name": "suppression",
+            "nominal": 800.0,
+            "lower": 0.0,
+            "upper": 1600.0,
+            "scale": 1600.0
+          },
+          {
+            "name": "gain_fraction",
+            "nominal": 0.8473684210526315,
+            "lower": 0.0,
+            "upper": 0.95,
+            "scale": 1.0
+          }
+        ],
+        "starts": [
+          {
+            "index": 0,
+            "initial_parameters": {
+              "deficit": 250.0,
+              "suppression": 800.0,
+              "gain_fraction": 0.8473684210526315,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 416.7780907844758,
+              "suppression": 1449.9609019085078,
+              "gain_fraction": 0.19265061439493952,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.43934468715769,
+            "rmse_pp": 0.3329854410656916,
+            "mae_pp": 0.24989550384527937,
+            "bias_pp": 0.045229572832809546,
+            "max_abs_error_pp": 0.6781246972179353,
+            "end_residual_pp": -0.34574943322788476,
+            "nfev": 11,
+            "njev": 11,
+            "optimality": 7.067318066836944e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 1,
+            "initial_parameters": {
+              "deficit": 351.43093001416605,
+              "suppression": 463.027395073218,
+              "gain_fraction": 0.5460229018966553,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 416.7780381852419,
+              "suppression": 1449.9630298662084,
+              "gain_fraction": 0.1926478735119574,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.4393446870245903,
+            "rmse_pp": 0.33298544105660716,
+            "mae_pp": 0.24989577625478007,
+            "bias_pp": 0.04522928809816964,
+            "max_abs_error_pp": 0.6781216868117887,
+            "end_residual_pp": -0.3457489986734701,
+            "nfev": 12,
+            "njev": 12,
+            "optimality": 4.848645366033536e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 2,
+            "initial_parameters": {
+              "deficit": 370.5823105217256,
+              "suppression": 775.1023746572107,
+              "gain_fraction": 0.39559341592639513,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 416.77804987573495,
+              "suppression": 1449.9621478693607,
+              "gain_fraction": 0.19264901993741976,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.4393446870617663,
+            "rmse_pp": 0.3329854410591445,
+            "mae_pp": 0.24989565274834638,
+            "bias_pp": 0.04522945440514732,
+            "max_abs_error_pp": 0.6781229818329901,
+            "end_residual_pp": -0.3457490952557456,
+            "nfev": 11,
+            "njev": 11,
+            "optimality": 3.848193314572457e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "initial_parameters": {
+              "deficit": 124.62932193348634,
+              "suppression": 369.3086541729002,
+              "gain_fraction": 0.5401549522129502,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 416.7780419603389,
+              "suppression": 1449.9626574353217,
+              "gain_fraction": 0.19264834331484318,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.439344687036619,
+            "rmse_pp": 0.3329854410574281,
+            "mae_pp": 0.24989572802681018,
+            "bias_pp": 0.04522939328611482,
+            "max_abs_error_pp": 0.6781222469559651,
+            "end_residual_pp": -0.3457490298618442,
+            "nfev": 12,
+            "njev": 12,
+            "optimality": 1.7305172790381386e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "best": {
+          "index": 1,
+          "initial_parameters": {
+            "deficit": 351.43093001416605,
+            "suppression": 463.027395073218,
+            "gain_fraction": 0.5460229018966553,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "parameters": {
+            "deficit": 416.7780381852419,
+            "suppression": 1449.9630298662084,
+            "gain_fraction": 0.1926478735119574,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "sse_pp2": 2.4393446870245903,
+          "rmse_pp": 0.33298544105660716,
+          "mae_pp": 0.24989577625478007,
+          "bias_pp": 0.04522928809816964,
+          "max_abs_error_pp": 0.6781216868117887,
+          "end_residual_pp": -0.3457489986734701,
+          "nfev": 12,
+          "njev": 12,
+          "optimality": 4.848645366033536e-06,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied.",
+          "success": true,
+          "near_bounds": [],
+          "active_mask": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minimum_reproduced": true,
+        "jacobian": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction"
+          ],
+          "singular_values": [
+            38.86765025912059,
+            11.055289700825533,
+            3.0221362719284177
+          ],
+          "rank": 3,
+          "condition_number": 12.86098533019467,
+          "column_cosines": [
+            [
+              1.0,
+              0.7128566269018944,
+              0.6693396227034063
+            ],
+            [
+              0.7128566269018944,
+              1.0,
+              0.9769256346850409
+            ],
+            [
+              0.6693396227034063,
+              0.9769256346850409,
+              0.9999999999999999
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.9769256346850409
+        },
+        "scaled_jacobian": [
+          [
+            -1.343093067407608,
+            -0.7282547652721405,
+            -0.03619566559791565
+          ],
+          [
+            -2.0461373031139374,
+            -1.8274284899234772,
+            -0.1676894724369049
+          ],
+          [
+            -2.5988824367523193,
+            -3.518440544605255,
+            -0.5091882944107056
+          ],
+          [
+            -3.0452988743782043,
+            -5.602142930030823,
+            -1.1450715065002441
+          ],
+          [
+            -3.4048922061920166,
+            -7.71541965007782,
+            -2.038748621940613
+          ],
+          [
+            -3.890293836593628,
+            -10.484992027282715,
+            -3.7463345527648926
+          ],
+          [
+            -4.171750783920288,
+            -12.12214982509613,
+            -5.183958292007446
+          ],
+          [
+            -4.330530881881714,
+            -13.0752534866333,
+            -6.283644676208496
+          ],
+          [
+            -4.41818380355835,
+            -13.621690034866333,
+            -7.076571941375732
+          ],
+          [
+            -4.465728998184204,
+            -13.931634902954102,
+            -7.626739025115967
+          ],
+          [
+            -4.491119861602783,
+            -14.106110572814941,
+            -7.998499870300293
+          ],
+          [
+            -1.3361446559429169,
+            0.0,
+            0.0
+          ],
+          [
+            -2.02072337269783,
+            0.0,
+            0.0
+          ],
+          [
+            -2.534785121679306,
+            0.0,
+            0.0
+          ],
+          [
+            -2.9261186718940735,
+            0.0,
+            0.0
+          ],
+          [
+            -3.2237716019153595,
+            0.0,
+            0.0
+          ],
+          [
+            -3.6224693059921265,
+            0.0,
+            0.0
+          ],
+          [
+            -3.852657228708267,
+            0.0,
+            0.0
+          ],
+          [
+            -3.9852865040302277,
+            0.0,
+            0.0
+          ],
+          [
+            -4.061635583639145,
+            0.0,
+            0.0
+          ],
+          [
+            -4.105550795793533,
+            0.0,
+            0.0
+          ],
+          [
+            -4.130803793668747,
+            0.0,
+            0.0
+          ]
+        ],
+        "coordinates": {
+          "deficit": 416.7780381852419,
+          "suppression": 1449.9630298662084,
+          "gain_fraction": 0.1926478735119574,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 10.458027419220544,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.45170790340340106,
+              "mae_pp": 0.39930001450263786,
+              "bias_pp": 0.13830989761556803,
+              "max_abs_error_pp": 0.6781216868117887,
+              "end_residual_pp": 0.32273304879031883
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -1.7718355120693863,
+                "residual_pp": 0.5281644879306135
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.3467256261150435,
+                "residual_pp": 0.6532743738849565
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -5.321878313188211,
+                "residual_pp": 0.6781216868117887
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -7.55467841306724,
+                "residual_pp": 0.3453215869327604
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -9.739866814167764,
+                "residual_pp": -0.039866814167764275
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -12.635257347689532,
+                "residual_pp": -0.6352573476895316
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -14.36502863017257,
+                "residual_pp": -0.56502863017257
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -15.395292850849017,
+                "residual_pp": -0.19529285084901815
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -16.005398343306055,
+                "residual_pp": 0.19460165669394414
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -16.36536232439425,
+                "residual_pp": 0.23463767560575022
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.57726695120968,
+                "residual_pp": 0.32273304879031883
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.1331111487225247,
+              "mae_pp": 0.10049153800692227,
+              "bias_pp": -0.04785132141922876,
+              "max_abs_error_pp": 0.3457489986734701,
+              "end_residual_pp": -0.3457489986734701
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.1111386367335774,
+                "residual_pp": -0.01113863673357729
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -1.681575790166745,
+                "residual_pp": 0.01842420983325499
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.1097713141789765,
+                "residual_pp": 0.09022868582102372
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.4354765718482607,
+                "residual_pp": 0.06452342815173928
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -2.6836551325737035,
+                "residual_pp": 0.11634486742629635
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -3.016754733534066,
+                "residual_pp": -0.11675473353406618
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.2098842699637697,
+                "residual_pp": -0.10988426996376965
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.321765651638098,
+                "residual_pp": -0.02176565163809796
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.3865472161721755,
+                "residual_pp": -0.08654721617217564
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.4240462201286737,
+                "residual_pp": -0.12404622012867383
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.44574899867347,
+                "residual_pp": -0.3457489986734701
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.33298544105660716,
+          "mae_pp": 0.24989577625478007,
+          "bias_pp": 0.04522928809816964,
+          "max_abs_error_pp": 0.6781216868117887,
+          "end_residual_pp": -0.3457489986734701
+        }
+      }
+    },
+    "modified": {
+      "M07": {
+        "coordinates": {
+          "deficit": 500.0,
+          "suppression": 800.0,
+          "gain_fraction": 0.8473684210526315,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 46.0,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.5663523949057204,
+              "mae_pp": 0.5030758804534965,
+              "bias_pp": 0.5030758804534965,
+              "max_abs_error_pp": 0.848454483235189,
+              "end_residual_pp": 0.6777361373943975
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -1.9546097221456393,
+                "residual_pp": 0.3453902778543605
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.4305463800305303,
+                "residual_pp": 0.5694536199694697
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -5.151545516764811,
+                "residual_pp": 0.848454483235189
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -7.119509593900009,
+                "residual_pp": 0.7804904060999913
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -9.13755062272682,
+                "residual_pp": 0.5624493772731789
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -11.966608903147902,
+                "residual_pp": 0.033391096852097846
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -13.740318271238571,
+                "residual_pp": 0.0596817287614293
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -14.847816344474186,
+                "residual_pp": 0.3521836555258133
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -15.535212295641587,
+                "residual_pp": 0.6647877043584121
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -15.96018380233588,
+                "residual_pp": 0.6398161976641212
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.2222638626056,
+                "residual_pp": 0.6777361373943975
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.6611699649624339,
+              "mae_pp": 0.6495279644961139,
+              "bias_pp": -0.6495279644961139,
+              "max_abs_error_pp": 0.888875216918164,
+              "end_residual_pp": -0.888875216918164
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.509277561921718,
+                "residual_pp": -0.40927756192171794
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -2.25247430628579,
+                "residual_pp": -0.55247430628579
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.7681490863150637,
+                "residual_pp": -0.5681490863150636
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -3.131241362689585,
+                "residual_pp": -0.6312413626895852
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -3.3873415056993927,
+                "residual_pp": -0.5873415056993929
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -3.695156550533718,
+                "residual_pp": -0.7951565505337181
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.847899194907012,
+                "residual_pp": -0.7478991949070117
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.9236056664097796,
+                "residual_pp": -0.6236056664097798
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.9611077125525362,
+                "residual_pp": -0.6611077125525364
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.9796794452244932,
+                "residual_pp": -0.6796794452244934
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.988875216918164,
+                "residual_pp": -0.888875216918164
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.6155894564496175,
+          "mae_pp": 0.5763019224748052,
+          "bias_pp": -0.07322604202130872,
+          "max_abs_error_pp": 0.888875216918164,
+          "end_residual_pp": -0.888875216918164
+        }
+      },
+      "PD0_Emax": {
+        "specs": [
+          {
+            "name": "deficit",
+            "nominal": 250.0,
+            "lower": 0.0,
+            "upper": 500.0,
+            "scale": 500.0
+          },
+          {
+            "name": "suppression",
+            "nominal": 800.0,
+            "lower": 0.0,
+            "upper": 1600.0,
+            "scale": 1600.0
+          }
+        ],
+        "starts": [
+          {
+            "index": 0,
+            "initial_parameters": {
+              "deficit": 250.0,
+              "suppression": 800.0,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 398.26447070017696,
+              "suppression": 1599.9999999999998,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 6.9881194908003765,
+            "rmse_pp": 0.5635971921828398,
+            "mae_pp": 0.36648579207714954,
+            "bias_pp": -0.008682046805150863,
+            "max_abs_error_pp": 1.347534474819355,
+            "end_residual_pp": -0.07800477004916972,
+            "nfev": 15,
+            "njev": 15,
+            "optimality": 2.4273466464018693e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "initial_parameters": {
+              "deficit": 351.43093001416605,
+              "suppression": 463.027395073218,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 398.2644637882141,
+              "suppression": 1599.9999999999998,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 6.9881194908002815,
+            "rmse_pp": 0.5635971921828359,
+            "mae_pp": 0.3664857937823482,
+            "bias_pp": -0.008682000949241915,
+            "max_abs_error_pp": 1.3475344232155564,
+            "end_residual_pp": -0.07800471494502625,
+            "nfev": 15,
+            "njev": 15,
+            "optimality": 3.8347206905790506e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "initial_parameters": {
+              "deficit": 287.38047468245014,
+              "suppression": 1185.863393669522,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 398.26446125621715,
+              "suppression": 1599.9999999999998,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 6.9881194908001705,
+            "rmse_pp": 0.5635971921828314,
+            "mae_pp": 0.366485794406995,
+            "bias_pp": -0.008681984151238543,
+            "max_abs_error_pp": 1.347534404311979,
+            "end_residual_pp": -0.07800469475923988,
+            "nfev": 14,
+            "njev": 14,
+            "optimality": 4.830864303458967e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "initial_parameters": {
+              "deficit": 242.21949208037836,
+              "suppression": 666.262595244455,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 398.26445492447135,
+              "suppression": 1599.9999999999993,
+              "gain_fraction": 0.0,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 6.988119490800289,
+            "rmse_pp": 0.5635971921828361,
+            "mae_pp": 0.3664857959690557,
+            "bias_pp": -0.008681942144670744,
+            "max_abs_error_pp": 1.3475343570400806,
+            "end_residual_pp": -0.07800464428074072,
+            "nfev": 15,
+            "njev": 15,
+            "optimality": 2.253719437439729e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "suppression"
+            ],
+            "active_mask": [
+              0,
+              1
+            ]
+          }
+        ],
+        "best": {
+          "index": 2,
+          "initial_parameters": {
+            "deficit": 287.38047468245014,
+            "suppression": 1185.863393669522,
+            "gain_fraction": 0.0,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "parameters": {
+            "deficit": 398.26446125621715,
+            "suppression": 1599.9999999999998,
+            "gain_fraction": 0.0,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "sse_pp2": 6.9881194908001705,
+          "rmse_pp": 0.5635971921828314,
+          "mae_pp": 0.366485794406995,
+          "bias_pp": -0.008681984151238543,
+          "max_abs_error_pp": 1.347534404311979,
+          "end_residual_pp": -0.07800469475923988,
+          "nfev": 14,
+          "njev": 14,
+          "optimality": 4.830864303458967e-06,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied.",
+          "success": true,
+          "near_bounds": [
+            "suppression"
+          ],
+          "active_mask": [
+            0,
+            1
+          ]
+        },
+        "minimum_reproduced": true,
+        "jacobian": {
+          "coordinates": [
+            "deficit",
+            "suppression"
+          ],
+          "singular_values": [
+            33.337911165467986,
+            10.910865530648737
+          ],
+          "rank": 2,
+          "condition_number": 3.0554781444076493,
+          "column_cosines": [
+            [
+              0.9999999999999999,
+              0.6848002261589682
+            ],
+            [
+              0.6848002261589682,
+              1.0
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.6848002261589682
+        },
+        "scaled_jacobian": [
+          [
+            -1.5141353011131287,
+            -0.8227795362472534
+          ],
+          [
+            -2.2643081843852997,
+            -2.0421504974365234
+          ],
+          [
+            -2.792474627494812,
+            -3.863944888114929
+          ],
+          [
+            -3.1690590381622314,
+            -6.030439496040344
+          ],
+          [
+            -3.4344077110290527,
+            -8.119535446166992
+          ],
+          [
+            -3.732935309410095,
+            -10.487042427062988
+          ],
+          [
+            -3.8627207279205322,
+            -11.592103481292725
+          ],
+          [
+            -3.9165273904800415,
+            -12.098719954490662
+          ],
+          [
+            -3.9378747940063477,
+            -12.327468395233154
+          ],
+          [
+            -3.9459221363067627,
+            -12.42973804473877
+          ],
+          [
+            -3.9487205743789673,
+            -12.475130677223206
+          ],
+          [
+            -1.5118420124053955,
+            -0.0
+          ],
+          [
+            -2.2559382021427155,
+            -0.0
+          ],
+          [
+            -2.7722641825675964,
+            -0.0
+          ],
+          [
+            -3.1354419887065887,
+            -0.0
+          ],
+          [
+            -3.3911384642124176,
+            -0.0
+          ],
+          [
+            -3.697388619184494,
+            -0.0
+          ],
+          [
+            -3.848429024219513,
+            -0.0
+          ],
+          [
+            -3.9227820932865143,
+            -0.0
+          ],
+          [
+            -3.959345817565918,
+            -0.0
+          ],
+          [
+            -3.977314382791519,
+            -0.0
+          ],
+          [
+            -3.986142575740814,
+            -0.0
+          ]
+        ],
+        "coordinates": {
+          "deficit": 398.26446125621715,
+          "suppression": 1599.9999999999998,
+          "gain_fraction": 0.0,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 0.0,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.7909306197322445,
+              "mae_pp": 0.6500074358876802,
+              "bias_pp": -0.04229870618956417,
+              "max_abs_error_pp": 1.347534404311979,
+              "end_residual_pp": 1.2070929226599088
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -2.020082896273423,
+                "residual_pp": 0.27991710372657685
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.8251639299426543,
+                "residual_pp": 0.1748360700573457
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -6.042098957889264,
+                "residual_pp": -0.0420989578892641
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -8.47241183427585,
+                "residual_pp": -0.5724118342758491
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -10.738864996055785,
+                "residual_pp": -1.0388649960557856
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -13.347534404311979,
+                "residual_pp": -1.347534404311979
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -14.602453960868633,
+                "residual_pp": -0.8024539608686325
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -15.204319628023333,
+                "residual_pp": -0.004319628023333522
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -15.491431415952716,
+                "residual_pp": 0.7085685840472831
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -15.628016667151478,
+                "residual_pp": 0.9719833328485237
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -15.69290707734009,
+                "residual_pp": 1.2070929226599088
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.09855122953423956,
+              "mae_pp": 0.08296415292630986,
+              "bias_pp": 0.0249347378870871,
+              "max_abs_error_pp": 0.17450777075149437,
+              "end_residual_pp": -0.07800469475923988
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.2014743537243633,
+                "residual_pp": -0.1014743537243632
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -1.7932128412411985,
+                "residual_pp": -0.09321284124119855
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.203782660235265,
+                "residual_pp": -0.0037826602352648564
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.4929717684158526,
+                "residual_pp": 0.0070282315841474485
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -2.697073288758789,
+                "residual_pp": 0.10292671124121089
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -2.9426872327556586,
+                "residual_pp": -0.042687232755658666
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.06481783957665,
+                "residual_pp": 0.035182160423349984
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.1254922292485054,
+                "residual_pp": 0.17450777075149437
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.15562149319486,
+                "residual_pp": 0.14437850680513975
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.170579481331659,
+                "residual_pp": 0.1294205186683408
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.17800469475924,
+                "residual_pp": -0.07800469475923988
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.5635971921828314,
+          "mae_pp": 0.366485794406995,
+          "bias_pp": -0.008681984151238543,
+          "max_abs_error_pp": 1.347534404311979,
+          "end_residual_pp": -0.07800469475923988
+        }
+      },
+      "PD1_Emax": {
+        "specs": [
+          {
+            "name": "deficit",
+            "nominal": 250.0,
+            "lower": 0.0,
+            "upper": 500.0,
+            "scale": 500.0
+          },
+          {
+            "name": "suppression",
+            "nominal": 800.0,
+            "lower": 0.0,
+            "upper": 1600.0,
+            "scale": 1600.0
+          },
+          {
+            "name": "gain_fraction",
+            "nominal": 0.8473684210526315,
+            "lower": 0.0,
+            "upper": 0.95,
+            "scale": 1.0
+          }
+        ],
+        "starts": [
+          {
+            "index": 0,
+            "initial_parameters": {
+              "deficit": 250.0,
+              "suppression": 800.0,
+              "gain_fraction": 0.8473684210526315,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 415.0067127005501,
+              "suppression": 1094.0771344984385,
+              "gain_fraction": 0.6463884943583922,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.5210734520301163,
+            "rmse_pp": 0.3385177215738501,
+            "mae_pp": 0.25271848087142984,
+            "bias_pp": 0.027138560986070866,
+            "max_abs_error_pp": 0.7217927302670848,
+            "end_residual_pp": -0.2114734486536456,
+            "nfev": 9,
+            "njev": 9,
+            "optimality": 2.2812837642322344e-05,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 1,
+            "initial_parameters": {
+              "deficit": 351.43093001416605,
+              "suppression": 463.027395073218,
+              "gain_fraction": 0.5460229018966553,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 415.0068112795061,
+              "suppression": 1094.0752983159682,
+              "gain_fraction": 0.6463907885413347,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.5210734522692007,
+            "rmse_pp": 0.33851772158990173,
+            "mae_pp": 0.25271866376409496,
+            "bias_pp": 0.02713862880784488,
+            "max_abs_error_pp": 0.7217955004465706,
+            "end_residual_pp": -0.2114742344913738,
+            "nfev": 9,
+            "njev": 9,
+            "optimality": 4.999001597297714e-05,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 2,
+            "initial_parameters": {
+              "deficit": 370.5823105217256,
+              "suppression": 775.1023746572107,
+              "gain_fraction": 0.39559341592639513,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 415.0064881743936,
+              "suppression": 1094.0825559910631,
+              "gain_fraction": 0.6463816560755465,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.521073452245694,
+            "rmse_pp": 0.3385177215883235,
+            "mae_pp": 0.25271801097817276,
+            "bias_pp": 0.02713801192714995,
+            "max_abs_error_pp": 0.7217841885857776,
+            "end_residual_pp": -0.2114716588078629,
+            "nfev": 8,
+            "njev": 8,
+            "optimality": 2.2933682548722097e-05,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "initial_parameters": {
+              "deficit": 124.62932193348634,
+              "suppression": 369.3086541729002,
+              "gain_fraction": 0.5401549522129502,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 415.00674530797073,
+              "suppression": 1094.076785187462,
+              "gain_fraction": 0.6463889122900058,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 2.521073452061968,
+            "rmse_pp": 0.33851772157598864,
+            "mae_pp": 0.2527185334663882,
+            "bias_pp": 0.027138513176602198,
+            "max_abs_error_pp": 0.721793184797864,
+            "end_residual_pp": -0.2114737085888745,
+            "nfev": 9,
+            "njev": 9,
+            "optimality": 2.508267736721157e-05,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [],
+            "active_mask": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "best": {
+          "index": 0,
+          "initial_parameters": {
+            "deficit": 250.0,
+            "suppression": 800.0,
+            "gain_fraction": 0.8473684210526315,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "parameters": {
+            "deficit": 415.0067127005501,
+            "suppression": 1094.0771344984385,
+            "gain_fraction": 0.6463884943583922,
+            "hill": 1.0,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "sse_pp2": 2.5210734520301163,
+          "rmse_pp": 0.3385177215738501,
+          "mae_pp": 0.25271848087142984,
+          "bias_pp": 0.027138560986070866,
+          "max_abs_error_pp": 0.7217927302670848,
+          "end_residual_pp": -0.2114734486536456,
+          "nfev": 9,
+          "njev": 9,
+          "optimality": 2.2812837642322344e-05,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied.",
+          "success": true,
+          "near_bounds": [],
+          "active_mask": [
+            0,
+            0,
+            0
+          ]
+        },
+        "minimum_reproduced": true,
+        "jacobian": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction"
+          ],
+          "singular_values": [
+            47.83618914734794,
+            11.325659879018072,
+            3.6583745506101844
+          ],
+          "rank": 3,
+          "condition_number": 13.075804154435003,
+          "column_cosines": [
+            [
+              1.0,
+              0.7731562398562802,
+              0.7286274117918835
+            ],
+            [
+              0.7731562398562802,
+              1.0,
+              0.977510601245154
+            ],
+            [
+              0.7286274117918835,
+              0.977510601245154,
+              0.9999999999999999
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.977510601245154
+        },
+        "scaled_jacobian": [
+          [
+            -1.5357844531536102,
+            -0.8339524269104004,
+            -0.04229545593261719
+          ],
+          [
+            -2.3510053753852844,
+            -2.1111220121383667,
+            -0.19570961594581604
+          ],
+          [
+            -3.0116461515426636,
+            -4.1177756786346436,
+            -0.5935304164886475
+          ],
+          [
+            -3.5870954394340515,
+            -6.682209670543671,
+            -1.3527117371559143
+          ],
+          [
+            -4.087422728538513,
+            -9.38367247581482,
+            -2.4597383737564087
+          ],
+          [
+            -4.750601887702942,
+            -12.955491185188293,
+            -4.627159953117371
+          ],
+          [
+            -5.123685956001282,
+            -15.016812086105347,
+            -6.441186308860779
+          ],
+          [
+            -5.328059911727905,
+            -16.185985565185547,
+            -7.810212731361389
+          ],
+          [
+            -5.437593221664429,
+            -16.83864665031433,
+            -8.781430959701538
+          ],
+          [
+            -5.495252370834351,
+            -17.198996782302856,
+            -9.443638324737549
+          ],
+          [
+            -5.5251054763793945,
+            -17.396400690078735,
+            -9.88311243057251
+          ],
+          [
+            -1.5121586620807648,
+            0.0,
+            0.0
+          ],
+          [
+            -2.2563107311725616,
+            0.0,
+            0.0
+          ],
+          [
+            -2.7727417647838593,
+            0.0,
+            0.0
+          ],
+          [
+            -3.13592329621315,
+            0.0,
+            0.0
+          ],
+          [
+            -3.3915728330612183,
+            0.0,
+            0.0
+          ],
+          [
+            -3.697642683982849,
+            0.0,
+            0.0
+          ],
+          [
+            -3.848492354154587,
+            0.0,
+            0.0
+          ],
+          [
+            -3.922688215970993,
+            0.0,
+            0.0
+          ],
+          [
+            -3.9591453969478607,
+            0.0,
+            0.0
+          ],
+          [
+            -3.977043181657791,
+            0.0,
+            0.0
+          ],
+          [
+            -3.9858296513557434,
+            0.0,
+            0.0
+          ]
+        ],
+        "coordinates": {
+          "deficit": 415.0067127005501,
+          "suppression": 1094.0771344984385,
+          "gain_fraction": 0.6463884943583922,
+          "hill": 1.0,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 35.08966112231272,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.46389443180617357,
+              "mae_pp": 0.40939637752283936,
+              "bias_pp": 0.14032459570837033,
+              "max_abs_error_pp": 0.7217927302670848,
+              "end_residual_pp": 0.3507169835542605
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -1.8377302025985864,
+                "residual_pp": 0.4622697974014134
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.3785638905797444,
+                "residual_pp": 0.6214361094202556
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -5.278207269732915,
+                "residual_pp": 0.7217927302670848
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -7.474998208917394,
+                "residual_pp": 0.4250017910826065
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -9.69610615856955,
+                "residual_pp": 0.0038938414304485747
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -12.660220106973952,
+                "residual_pp": -0.6602201069739522
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -14.401007879819417,
+                "residual_pp": -0.6010078798194165
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -15.41866681318621,
+                "residual_pp": -0.21866681318621062
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -16.009806148528615,
+                "residual_pp": 0.1901938514713848
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -16.351839751855803,
+                "residual_pp": 0.2481602481441989
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.549283016445738,
+                "residual_pp": 0.3507169835542605
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.11828124017919685,
+              "mae_pp": 0.09604058422002036,
+              "bias_pp": -0.08604747373622862,
+              "max_abs_error_pp": 0.2114734486536456,
+              "end_residual_pp": -0.2114734486536456
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.2521028304513848,
+                "residual_pp": -0.15210283045138473
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -1.8687582020162852,
+                "residual_pp": -0.16875820201628522
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.296618389650862,
+                "residual_pp": -0.09661838965086167
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.5979685549332943,
+                "residual_pp": -0.09796855493329426
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -2.8106311970998,
+                "residual_pp": -0.010631197099800094
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -3.0664966960470164,
+                "residual_pp": -0.16649669604701645
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.1936816728242667,
+                "residual_pp": -0.09368167282426665
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.256843084954586,
+                "residual_pp": 0.04315691504541386
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.288194807384559,
+                "residual_pp": 0.011805192615440774
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.3037533270828146,
+                "residual_pp": -0.003753327082814728
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.3114734486536457,
+                "residual_pp": -0.2114734486536456
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.3385177215738501,
+          "mae_pp": 0.25271848087142984,
+          "bias_pp": 0.027138560986070866,
+          "max_abs_error_pp": 0.7217927302670848,
+          "end_residual_pp": -0.2114734486536456
+        }
+      },
+      "PD1_Hill": {
+        "specs": [
+          {
+            "name": "deficit",
+            "nominal": 250.0,
+            "lower": 0.0,
+            "upper": 500.0,
+            "scale": 500.0
+          },
+          {
+            "name": "suppression",
+            "nominal": 800.0,
+            "lower": 0.0,
+            "upper": 1600.0,
+            "scale": 1600.0
+          },
+          {
+            "name": "gain_fraction",
+            "nominal": 0.8473684210526315,
+            "lower": 0.0,
+            "upper": 0.95,
+            "scale": 1.0
+          },
+          {
+            "name": "hill",
+            "nominal": 1.0,
+            "lower": 0.5,
+            "upper": 3.0,
+            "scale": 1.0
+          }
+        ],
+        "starts": [
+          {
+            "index": 0,
+            "initial_parameters": {
+              "deficit": 250.0,
+              "suppression": 800.0,
+              "gain_fraction": 0.8473684210526315,
+              "hill": 1.0,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 404.22914507904886,
+              "suppression": 873.8134709169988,
+              "gain_fraction": 0.9499999999999997,
+              "hill": 0.6408857619380384,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 0.5817711997366373,
+            "rmse_pp": 0.1626165595582886,
+            "mae_pp": 0.1246145927755762,
+            "bias_pp": -0.0032570045606457347,
+            "max_abs_error_pp": 0.4275233231646247,
+            "end_residual_pp": -0.1255561879743099,
+            "nfev": 8,
+            "njev": 8,
+            "optimality": 1.2838842488650793e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "gain_fraction"
+            ],
+            "active_mask": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "index": 1,
+            "initial_parameters": {
+              "deficit": 351.43093001416605,
+              "suppression": 463.027395073218,
+              "gain_fraction": 0.5460229018966553,
+              "hill": 2.352911552608628,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 404.2291420955721,
+              "suppression": 873.8134744876302,
+              "gain_fraction": 0.9499999999999998,
+              "hill": 0.6408857634127608,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 0.5817711997366141,
+            "rmse_pp": 0.16261655955828536,
+            "mae_pp": 0.12461459205244085,
+            "bias_pp": -0.0032569941643674923,
+            "max_abs_error_pp": 0.4275233232608695,
+            "end_residual_pp": -0.1255561641898688,
+            "nfev": 11,
+            "njev": 11,
+            "optimality": 8.763752665224513e-07,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "gain_fraction"
+            ],
+            "active_mask": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "index": 2,
+            "initial_parameters": {
+              "deficit": 242.21949208037836,
+              "suppression": 666.262595244455,
+              "gain_fraction": 0.236795711673624,
+              "hill": 1.0770447721451566,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 404.2291379836637,
+              "suppression": 873.8134773088525,
+              "gain_fraction": 0.9499999999999998,
+              "hill": 0.6408857011895903,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 0.5817711997366508,
+            "rmse_pp": 0.1626165595582905,
+            "mae_pp": 0.1246145759325426,
+            "bias_pp": -0.0032570080449388712,
+            "max_abs_error_pp": 0.4275233766980122,
+            "end_residual_pp": -0.1255561314094571,
+            "nfev": 12,
+            "njev": 12,
+            "optimality": 2.3038001219294766e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "gain_fraction"
+            ],
+            "active_mask": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "initial_parameters": {
+              "deficit": 284.2920801120791,
+              "suppression": 1182.6215597714588,
+              "gain_fraction": 0.48032652170470574,
+              "hill": 1.447323122002843,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "parameters": {
+              "deficit": 404.2291579192332,
+              "suppression": 873.813458737173,
+              "gain_fraction": 0.9499999999999997,
+              "hill": 0.640885798469234,
+              "ec50_nmol_per_l": 56.99345222745002
+            },
+            "sse_pp2": 0.581771199736798,
+            "rmse_pp": 0.16261655955831106,
+            "mae_pp": 0.12461460505526842,
+            "bias_pp": -0.003257037783261282,
+            "max_abs_error_pp": 0.4275233040365798,
+            "end_residual_pp": -0.1255562903370393,
+            "nfev": 10,
+            "njev": 10,
+            "optimality": 1.0893877659205381e-06,
+            "status": 2,
+            "message": "`ftol` termination condition is satisfied.",
+            "success": true,
+            "near_bounds": [
+              "gain_fraction"
+            ],
+            "active_mask": [
+              0,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "best": {
+          "index": 1,
+          "initial_parameters": {
+            "deficit": 351.43093001416605,
+            "suppression": 463.027395073218,
+            "gain_fraction": 0.5460229018966553,
+            "hill": 2.352911552608628,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "parameters": {
+            "deficit": 404.2291420955721,
+            "suppression": 873.8134744876302,
+            "gain_fraction": 0.9499999999999998,
+            "hill": 0.6408857634127608,
+            "ec50_nmol_per_l": 56.99345222745002
+          },
+          "sse_pp2": 0.5817711997366141,
+          "rmse_pp": 0.16261655955828536,
+          "mae_pp": 0.12461459205244085,
+          "bias_pp": -0.0032569941643674923,
+          "max_abs_error_pp": 0.4275233232608695,
+          "end_residual_pp": -0.1255561641898688,
+          "nfev": 11,
+          "njev": 11,
+          "optimality": 8.763752665224513e-07,
+          "status": 2,
+          "message": "`ftol` termination condition is satisfied.",
+          "success": true,
+          "near_bounds": [
+            "gain_fraction"
+          ],
+          "active_mask": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "minimum_reproduced": true,
+        "jacobian": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction",
+            "hill"
+          ],
+          "singular_values": [
+            55.965325672234734,
+            11.416402311733314,
+            7.346067410059221,
+            1.8069488126612663
+          ],
+          "rank": 4,
+          "condition_number": 30.972280609216178,
+          "column_cosines": [
+            [
+              1.0,
+              0.8212433860493953,
+              0.777022780041177,
+              -0.25519528305247263
+            ],
+            [
+              0.8212433860493953,
+              1.0,
+              0.9736199896132554,
+              -0.1680408567511195
+            ],
+            [
+              0.777022780041177,
+              0.9736199896132554,
+              0.9999999999999997,
+              0.03460502003646783
+            ],
+            [
+              -0.25519528305247263,
+              -0.1680408567511195,
+              0.03460502003646783,
+              0.9999999999999999
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.9736199896132554
+        },
+        "scaled_jacobian": [
+          [
+            -1.5827804803848267,
+            -1.7752856016159058,
+            -0.10206401348114014,
+            2.0346559584140778
+          ],
+          [
+            -2.474644035100937,
+            -3.654627501964569,
+            -0.3654010593891144,
+            3.090720623731613
+          ],
+          [
+            -3.22858464717865,
+            -5.99280446767807,
+            -0.8772813081741333,
+            3.4224286675453186
+          ],
+          [
+            -3.9009876251220703,
+            -8.635424852371216,
+            -1.6861647367477417,
+            3.0714534521102905
+          ],
+          [
+            -4.499679088592529,
+            -11.312395334243774,
+            -2.760706901550293,
+            2.2947356700897217
+          ],
+          [
+            -5.350267171859741,
+            -15.100659489631653,
+            -4.917187213897705,
+            1.1380128860473633
+          ],
+          [
+            -5.8788001537323,
+            -17.484854221343994,
+            -6.830150604248047,
+            0.32686591148376465
+          ],
+          [
+            -6.2006988525390625,
+            -18.962842226028442,
+            -8.38056206703186,
+            -0.23547637462615967
+          ],
+          [
+            -6.393501162528992,
+            -19.866155743598938,
+            -9.568593621253967,
+            -0.6188161373138428
+          ],
+          [
+            -6.507489919662476,
+            -20.412566423416138,
+            -10.445799589157104,
+            -0.8769698143005371
+          ],
+          [
+            -6.574151039123535,
+            -20.740559577941895,
+            -11.07694959640503,
+            -1.0493113994598389
+          ],
+          [
+            -1.5119485557079315,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -2.2560790181159973,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -2.7724258601665497,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.135611116886139,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.3912934362888336,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.6974772810935974,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.8484521210193634,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.922746330499649,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.959270566701889,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.9772190153598785,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            -3.986029326915741,
+            0.0,
+            -0.0,
+            0.0
+          ]
+        ],
+        "coordinates": {
+          "deficit": 404.2291420955721,
+          "suppression": 873.8134744876302,
+          "gain_fraction": 0.9499999999999998,
+          "hill": 0.6408857634127608,
+          "ec50_nmol_per_l": 56.99345222745002
+        },
+        "gain_reduction_at_reference": 49.27313455840214,
+        "arms": {
+          "semaglutide": {
+            "baseline_kg": 105.4,
+            "metrics": {
+              "rmse_pp": 0.21127196323834166,
+              "mae_pp": 0.16747915884135722,
+              "bias_pp": 0.008089841981318336,
+              "max_abs_error_pp": 0.4275233232608695,
+              "end_residual_pp": 0.2027547856293168
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 1283,
+                "observed_pct": -2.3,
+                "predicted_pct": -2.2376365535269116,
+                "residual_pp": 0.062363446473088224
+              },
+              {
+                "week": 8,
+                "n": 1259,
+                "observed_pct": -4.0,
+                "predicted_pct": -3.9727659322161935,
+                "residual_pp": 0.027234067783806548
+              },
+              {
+                "week": 12,
+                "n": 1225,
+                "observed_pct": -6.0,
+                "predicted_pct": -5.83670015345632,
+                "residual_pp": 0.1632998465436799
+              },
+              {
+                "week": 16,
+                "n": 1206,
+                "observed_pct": -7.9,
+                "predicted_pct": -7.791914741213413,
+                "residual_pp": 0.1080852587865877
+              },
+              {
+                "week": 20,
+                "n": 1193,
+                "observed_pct": -9.7,
+                "predicted_pct": -9.702143642147554,
+                "residual_pp": -0.002143642147554914
+              },
+              {
+                "week": 28,
+                "n": 1176,
+                "observed_pct": -12.0,
+                "predicted_pct": -12.42752332326087,
+                "residual_pp": -0.4275233232608695
+              },
+              {
+                "week": 36,
+                "n": 1166,
+                "observed_pct": -13.8,
+                "predicted_pct": -14.169451915547814,
+                "residual_pp": -0.3694519155478133
+              },
+              {
+                "week": 44,
+                "n": 1135,
+                "observed_pct": -15.2,
+                "predicted_pct": -15.277522361773975,
+                "residual_pp": -0.0775223617739762
+              },
+              {
+                "week": 52,
+                "n": 1115,
+                "observed_pct": -16.2,
+                "predicted_pct": -15.978308401970532,
+                "residual_pp": 0.22169159802946758
+              },
+              {
+                "week": 60,
+                "n": 1100,
+                "observed_pct": -16.6,
+                "predicted_pct": -16.419799498721233,
+                "residual_pp": 0.18020050127876885
+              },
+              {
+                "week": 68,
+                "n": 1059,
+                "observed_pct": -16.9,
+                "predicted_pct": -16.69724521437068,
+                "residual_pp": 0.2027547856293168
+              }
+            ]
+          },
+          "placebo": {
+            "baseline_kg": 105.2,
+            "metrics": {
+              "rmse_pp": 0.09084298781173783,
+              "mae_pp": 0.08175002526352446,
+              "bias_pp": -0.014603830310053321,
+              "max_abs_error_pp": 0.12771166958822322,
+              "end_residual_pp": -0.1255561641898688
+            },
+            "visits": [
+              {
+                "week": 4,
+                "n": 647,
+                "observed_pct": -1.1,
+                "predicted_pct": -1.2195103675487262,
+                "residual_pp": -0.11951036754872613
+              },
+              {
+                "week": 8,
+                "n": 637,
+                "observed_pct": -1.7,
+                "predicted_pct": -1.8201255046654485,
+                "residual_pp": -0.12012550466544858
+              },
+              {
+                "week": 12,
+                "n": 613,
+                "observed_pct": -2.2,
+                "predicted_pct": -2.2368549919929093,
+                "residual_pp": -0.03685499199290909
+              },
+              {
+                "week": 16,
+                "n": 607,
+                "observed_pct": -2.5,
+                "predicted_pct": -2.5303766201746236,
+                "residual_pp": -0.030376620174623614
+              },
+              {
+                "week": 20,
+                "n": 593,
+                "observed_pct": -2.8,
+                "predicted_pct": -2.7375283457304778,
+                "residual_pp": 0.06247165426952206
+              },
+              {
+                "week": 28,
+                "n": 576,
+                "observed_pct": -2.9,
+                "predicted_pct": -2.9867952523301433,
+                "residual_pp": -0.0867952523301434
+              },
+              {
+                "week": 36,
+                "n": 555,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.1107273047529582,
+                "residual_pp": -0.010727304752958133
+              },
+              {
+                "week": 44,
+                "n": 529,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.1722883304117766,
+                "residual_pp": 0.12771166958822322
+              },
+              {
+                "week": 52,
+                "n": 520,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.2028535259658653,
+                "residual_pp": 0.09714647403413457
+              },
+              {
+                "week": 60,
+                "n": 514,
+                "observed_pct": -3.3,
+                "predicted_pct": -3.2180257256477884,
+                "residual_pp": 0.08197427435221138
+              },
+              {
+                "week": 68,
+                "n": 499,
+                "observed_pct": -3.1,
+                "predicted_pct": -3.225556164189869,
+                "residual_pp": -0.1255561641898688
+              }
+            ]
+          }
+        },
+        "metrics": {
+          "rmse_pp": 0.16261655955828536,
+          "mae_pp": 0.12461459205244085,
+          "bias_pp": -0.0032569941643674923,
+          "max_abs_error_pp": 0.4275233232608695,
+          "end_residual_pp": -0.1255561641898688
+        }
+      }
+    }
+  },
+  "selection_by_partition": {
+    "original": {
+      "choice": "PD0_Emax",
+      "pd1_gates": {
+        "converged": true,
+        "absolute_improvement": false,
+        "relative_improvement": false,
+        "both_minima_reproduced": true,
+        "jacobian_adequate": true,
+        "added_parameter_interior": true
+      },
+      "shape_diagnostics": {
+        "step": 0.0001,
+        "hill_only": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction",
+            "hill"
+          ],
+          "singular_values": [
+            38.92932155106677,
+            11.129350455297027,
+            5.36729252459725,
+            1.504461737048545
+          ],
+          "rank": 4,
+          "condition_number": 25.87591335319592,
+          "column_cosines": [
+            [
+              1.0,
+              0.7128566269018944,
+              0.6693396227034063,
+              -0.4445104124128591
+            ],
+            [
+              0.7128566269018944,
+              1.0,
+              0.9769256346850409,
+              -0.41627861689855017
+            ],
+            [
+              0.6693396227034063,
+              0.9769256346850409,
+              0.9999999999999999,
+              -0.246109449103884
+            ],
+            [
+              -0.4445104124128591,
+              -0.41627861689855017,
+              -0.246109449103884,
+              1.0
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.9769256346850409
+        },
+        "hill_and_ec50": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction",
+            "hill",
+            "relative_ec50"
+          ],
+          "singular_values": [
+            38.99414782844632,
+            11.13186011109294,
+            5.5225747230608455,
+            1.5152770938403433,
+            0.17866814775698073
+          ],
+          "rank": 5,
+          "condition_number": 218.24901818249685,
+          "column_cosines": [
+            [
+              1.0,
+              0.7128566269018944,
+              0.6693396227034063,
+              -0.4445104124128591,
+              -0.6945036715761792
+            ],
+            [
+              0.7128566269018944,
+              1.0,
+              0.9769256346850409,
+              -0.41627861689855017,
+              -0.8614997790788327
+            ],
+            [
+              0.6693396227034063,
+              0.9769256346850409,
+              0.9999999999999999,
+              -0.246109449103884,
+              -0.7532149748896861
+            ],
+            [
+              -0.4445104124128591,
+              -0.41627861689855017,
+              -0.246109449103884,
+              1.0,
+              0.8157718713551153
+            ],
+            [
+              -0.6945036715761792,
+              -0.8614997790788327,
+              -0.7532149748896861,
+              0.8157718713551153,
+              1.0
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.9769256346850409
+        }
+      },
+      "hill_eligible": false,
+      "hill_gates": null
+    },
+    "modified": {
+      "choice": "PD1_Emax",
+      "pd1_gates": {
+        "converged": true,
+        "absolute_improvement": true,
+        "relative_improvement": true,
+        "both_minima_reproduced": true,
+        "jacobian_adequate": true,
+        "added_parameter_interior": true
+      },
+      "shape_diagnostics": {
+        "step": 0.0001,
+        "hill_only": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction",
+            "hill"
+          ],
+          "singular_values": [
+            47.84449725521498,
+            11.445990409187468,
+            5.596626244107432,
+            1.6609232411946155
+          ],
+          "rank": 4,
+          "condition_number": 28.805965302046665,
+          "column_cosines": [
+            [
+              1.0,
+              0.7731562398562802,
+              0.7286274117918835,
+              -0.3102540319544259
+            ],
+            [
+              0.7731562398562802,
+              1.0,
+              0.977510601245154,
+              -0.19045982277086107
+            ],
+            [
+              0.7286274117918835,
+              0.977510601245154,
+              0.9999999999999999,
+              -0.011866890901862968
+            ],
+            [
+              -0.3102540319544259,
+              -0.19045982277086107,
+              -0.011866890901862968,
+              0.9999999999999998
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.977510601245154
+        },
+        "hill_and_ec50": {
+          "coordinates": [
+            "deficit",
+            "suppression",
+            "gain_fraction",
+            "hill",
+            "relative_ec50"
+          ],
+          "singular_values": [
+            48.259889105856715,
+            11.448015835729349,
+            5.631556105150754,
+            1.7433508870482761,
+            0.17522693656016883
+          ],
+          "rank": 5,
+          "condition_number": 275.4136438907919,
+          "column_cosines": [
+            [
+              1.0,
+              0.7731562398562802,
+              0.7286274117918835,
+              -0.3102540319544259,
+              -0.7825323366423083
+            ],
+            [
+              0.7731562398562802,
+              1.0,
+              0.977510601245154,
+              -0.19045982277086107,
+              -0.9925689282135097
+            ],
+            [
+              0.7286274117918835,
+              0.977510601245154,
+              0.9999999999999999,
+              -0.011866890901862968,
+              -0.9644997144782944
+            ],
+            [
+              -0.3102540319544259,
+              -0.19045982277086107,
+              -0.011866890901862968,
+              0.9999999999999998,
+              0.27243501995025976
+            ],
+            [
+              -0.7825323366423083,
+              -0.9925689282135097,
+              -0.9644997144782944,
+              0.27243501995025976,
+              1.0
+            ]
+          ],
+          "max_abs_off_diagonal_cosine": 0.9925689282135097
+        }
+      },
+      "hill_eligible": true,
+      "hill_gates": {
+        "converged": true,
+        "absolute_improvement": false,
+        "relative_improvement": true,
+        "both_minima_reproduced": true,
+        "jacobian_adequate": true,
+        "added_parameter_interior": true
+      }
+    }
+  },
+  "selected": {
+    "partition": "original",
+    "candidate": "PD0_Emax",
+    "parameters": {
+      "deficit": 412.16566373482186,
+      "suppression": 1599.9999999999998,
+      "gain_fraction": 0.0,
+      "hill": 1.0,
+      "ec50_nmol_per_l": 56.99345222745002
+    }
+  }
+}
