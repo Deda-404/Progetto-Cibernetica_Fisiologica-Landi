@@ -47,3 +47,18 @@ La [revisione FDA, riferimento 5098541, §4.1.1, Tab. 4.1.4](https://www.fda.gov
 | $D_j,\Delta t$ | 0,25 → 0,5 → 1,0 → 1,7 → 2,4 mg, ogni 7 giorni | [STEP 4, Methods ed eFig. 1](https://doi.org/10.1001/jama.2021.3224). Quattro dosi per livello prima di 2,4 mg. La randomizzazione segue 20 settimane di run-in. |
 
 Come confronto esterno, la [monografia canadese, §10.3 Tab. 7](https://pdf.hres.ca/dpd_pm/00075043.PDF) riporta 155 h di emivita, 119 nmol/L di picco allo stato stazionario e AUC di 14 698 nmol·h/L in 168 h. Sono dati riassuntivi di una coorte separata, trascritti in [data/processed](../data/processed/README.md). I guadagni e le magnitudini di Hall 2024 restano fit fenomenologici distinti dai parametri PK.
+
+## Farmacodinamica e integrazione
+
+| Simbolo | Valore e unità | Provenienza e ruolo |
+| --- | --- | --- |
+| $C_{\mathrm{ref}}$ | 75,99 nmol/L | Derivato come media periodica $D/(7\,CL_{\mathrm{app}})$ per lo schema nominale a 2,4 mg, convertito in nmol/L. |
+| $EC_{50}/C_{\mathrm{ref}}$ | 0,75, pari a circa 56,99 nmol/L | Scelta esplorativa per confrontare forme con la stessa risposta al riferimento. Nessuna stima clinica di EC50 per il blocco dell’appetito. |
+| $n$ | 1 oppure 2 | $n=1$ definisce Emax normalizzato. $n=2$ è una scelta esplorativa per un confronto con curva di Hill più ripida. |
+| $P_{\mathrm{ref}}$ | 1300 kcal/giorno | Ancora illustrativa dalla scala di $P_{\max}$ di Hall 2024, Tab. 1, per la partizione originale. La scelta attribuisce al ramo dipendente da $C$ la scala dell’intervento complessivo e assume $D_{\mathrm{sv}}=0$. |
+| $k_0,\,\Delta k_{\mathrm{ref}}$ | 95 e 0 o 46 kcal/(kg·giorno) | $k_0$ da Hall 2024, Methods. PD0 pone $\Delta k_{\mathrm{ref}}=0$. PD1 impone $k(C_{\mathrm{ref}})=49$ come confronto fenomenologico con Tab. 1. Questo ancoraggio non stima una risposta farmacodinamica. |
+| $P_\infty,\,\Delta k_\infty$ | Emax/PD1: 2275 e 80,5. Hill/PD1: 2031,25 e 71,875 | Quantità derivate dividendo le ampiezze al riferimento per $E(C_{\mathrm{ref}})$. Unità di $P_{\mathrm{ref}}$ e $k_0$. Con PD0 la riduzione del guadagno è zero per entrambe le forme. |
+| $D_{\mathrm{sv}},P_{\mathrm{ref}}$ nell’alternativa | 500 e 800 kcal/giorno | 500 è l’obiettivo di counseling in STEP 1/4, Methods. L’uso costante è ipotetico e 800 è il complemento a 1300 per evitare il doppio conteggio al riferimento. |
+| $C_{\mathrm{Forbes}}$ nel ramo modificato | $2.756\times10.4$ kg | Moltiplicatore derivato in M03. Parametro anatomico di scenario costante nel tempo. Nel confronto integrato la PD rimane identica alla partizione originale. |
+
+$EC_{50}$, $n$ e le ampiezze PD restano da identificare o vincolare con dati adeguati. L’ancoraggio al riferimento permette il confronto fra strutture a parità di soppressione, anche quando cambia l’asintoto. Il riferimento medio della PK serve alla scala dei parametri e la simulazione valuta $E$ sulla concentrazione istantanea.

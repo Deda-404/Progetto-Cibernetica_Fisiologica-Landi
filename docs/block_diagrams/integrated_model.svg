@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img"
+     aria-labelledby="title description">
+  <title id="title">Semaglutide e bilancio energetico di Hall</title>
+  <desc id="description">Le dosi discrete alimentano il deposito del modello farmacocinetico.
+  La concentrazione governa la soppressione dell’apporto e l’eventuale riduzione del guadagno.
+  Il modello di Hall calcola le uscite fisiologiche e la variazione di peso chiude l’anello.
+  Il deficit associato allo stile di vita è un ingresso esterno separato.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006273"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="350" fill="#ffffff"/>
+  <g fill="#172f3a" font-family="Segoe UI, Arial, sans-serif">
+    <text x="24" y="40" font-size="24" font-weight="600">Sistema integrato PK/PD con retroazione del peso</text>
+    <g fill="#edf5f4" stroke="#9dbab7" stroke-width="1.1">
+      <rect x="24" y="80" width="150" height="98" rx="8"/>
+      <rect x="201" y="80" width="150" height="98" rx="8"/>
+      <rect x="378" y="80" width="151" height="98" rx="8"/>
+      <rect x="556" y="80" width="177" height="98" rx="8"/>
+      <rect x="760" y="80" width="216" height="98" rx="8"/>
+      <rect x="354" y="249" width="221" height="72" rx="8"/>
+      <rect x="758" y="249" width="218" height="72" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-weight="600" font-size="17">
+      <text x="99" y="113">Somministrazione</text>
+      <text x="276" y="113">Farmacocinetica</text>
+      <text x="453" y="113">Farmacodinamica</text>
+      <text x="644" y="113">Apporto energetico</text>
+      <text x="868" y="113">Metabolismo di Hall</text>
+      <text x="464" y="277">Stile di vita</text>
+      <text x="867" y="277">Uscite fisiologiche</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#32505b">
+      <text x="99" y="137">Eventi (tⱼ, Dⱼ)</text>
+      <text x="99" y="158">salto nel deposito</text>
+      <text x="276" y="137">Deposito e centrale</text>
+      <text x="276" y="158">concentrazione Cₚ</text>
+      <text x="453" y="137">Effetto E(Cₚ)</text>
+      <text x="453" y="158">Termini P(Cₚ), k(Cₚ)</text>
+      <text x="644" y="144">EI₀ − Dₛᵥ − P − k ΔW</text>
+      <text x="868" y="137">Bilancio di energia</text>
+      <text x="868" y="158">ramo lineare o non lineare</text>
+      <text x="464" y="300">Deficit esterno Dₛᵥ (kcal/giorno)</text>
+      <text x="867" y="298">Peso, massa grassa, massa priva</text>
+      <text x="867" y="314">di grasso e dispendio</text>
+    </g>
+    <g fill="none" stroke="#006273" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M174 127 H198"/>
+      <path d="M351 127 H375"/>
+      <path d="M529 127 H553"/>
+      <path d="M733 127 H757"/>
+      <path d="M464 249 V218 H592 V181"/>
+      <path d="M847 178 V223 H690 V181"/>
+      <path d="M925 178 V246"/>
+    </g>
+    <text x="767" y="212" text-anchor="middle" font-size="13" fill="#006273">Retroazione ΔW</text>
+  </g>
+</svg>

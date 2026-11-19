@@ -87,4 +87,55 @@ Si sommano le risposte traslate per verificare una sequenza di dosi con un calco
 
 ### Esperimento di prosecuzione e sospensione
 
-Lo schema nominale di STEP 4 è simulato per 68 settimane. Dopo 20 settimane comuni, la prosecuzione mantiene gli eventi settimanali e la sospensione omette il primo evento al giorno 140. L’ultima dose del ramo sospensione avviene al giorno 133. I grafici mostrano le prime 32 settimane e un dettaglio semilogaritmico dell’eliminazione. L’uscita alimenterà la farmacodinamica in una fase successiva. [Rubino et al., STEP 4, Methods e Supplement 1](https://doi.org/10.1001/jama.2021.3224).
+Lo schema nominale di STEP 4 è simulato per 68 settimane. Dopo 20 settimane comuni, la prosecuzione mantiene gli eventi settimanali e la sospensione omette il primo evento al giorno 140. L’ultima dose del ramo sospensione avviene al giorno 133. I grafici PK isolati mostrano le prime 32 settimane e un dettaglio semilogaritmico dell’eliminazione. [Rubino et al., STEP 4, Methods e Supplement 1](https://doi.org/10.1001/jama.2021.3224).
+
+## Farmacodinamica e configurazioni
+
+Si valuta la concentrazione istantanea $C$ in nmol/L. La curva Emax normalizzata è $E=C/(EC_{50}+C)$, caso $n=1$ della famiglia di Hill $E=C^n/(EC_{50}^n+C^n)$, con $EC_{50}>0$ in nmol/L e $n>0$ adimensionale. Il calcolo usa la logistica di $n(\log C-\log EC_{50})$ per $C>0$ ed estende il valore esatto $E=0$ all’origine.
+
+Si definisce $C_{\mathrm{ref}}$ come la media periodica della PK di M04 nello schema nominale di mantenimento. Detto $E_{\mathrm{ref}}=E(C_{\mathrm{ref}})$, le due ipotesi del progetto sono
+
+$$
+P(C)=P_{\mathrm{ref}}\frac{E(C)}{E_{\mathrm{ref}}},
+\qquad
+k(C)=k_0-\Delta k_{\mathrm{ref}}\frac{E(C)}{E_{\mathrm{ref}}}.
+$$
+
+$P_{\mathrm{ref}}$ è in kcal/giorno. $k_0$ e $\Delta k_{\mathrm{ref}}$ sono in kcal/(kg·giorno). L’asintoto della soppressione è $P_\infty=P_{\mathrm{ref}}/E_{\mathrm{ref}}$. Il codice richiede $0\le\Delta k_{\mathrm{ref}}/E_{\mathrm{ref}}\le k_0$, così il guadagno resta non negativo a ogni esposizione. Per $C=0$ si ottengono $P=0$ e $k=k_0$. La saturazione di $P$ e $k$ segue quella di $E$.
+
+**PD0** fissa $\Delta k_{\mathrm{ref}}=0$. **PD1** esplora una riduzione del guadagno con $\Delta k_{\mathrm{ref}}>0$. Entrambe sono confrontate con $n=1$ e $n=2$. **PD2** prevederebbe un compartimento con $\dot C_e=k_{e0}(C-C_e)$. Lo stato non entra nelle simulazioni perché le fonti non isolano un ritardo dell’appetito rispetto alla concentrazione. L’accumulo del farmaco e la dinamica del peso introducono già ritardi osservabili. I coefficienti di Hall scalano un confronto teorico con l’intervento complessivo alla dose studiata. La scelta di $EC_{50}$, $n$ e della dipendenza di $k$ dalla concentrazione è esplorativa. [Hall 2024](https://doi.org/10.1002/oby.24027), [Strathe et al. 2023, §2.3](https://doi.org/10.1111/dom.15211).
+
+## Sistema ibrido in anello chiuso
+
+[Schema a blocchi in SVG](block_diagrams/integrated_model.svg)
+
+~~~mermaid
+flowchart LR
+    D["Dosi discrete (tⱼ, Dⱼ)"] --> PK["Deposito e compartimento centrale"]
+    PK -->|Concentrazione plasmatica| PD["Emax / Hill"]
+    PD -->|Soppressione P e guadagno k| EI["Apporto energetico"]
+    SV["Deficit esterno dello stile di vita"] --> EI
+    EI --> H["Hall lineare o non lineare"]
+    H -->|Variazione del peso| EI
+    H --> OUT["Peso e, nel ramo non lineare, composizione e dispendio"]
+~~~
+
+- **Stato.** $(A_d,A_c^*,x)$ nel ramo lineare, con $x=W-W_0$. Nel ramo non lineare è $(A_d,A_c^*,F,\Delta L,G,\Delta ECF,AT)$.
+- **Ingressi.** Sequenza degli eventi $(t_j,D_j)$ e deficit esogeno $D_{\mathrm{sv}}$ in kcal/giorno. Nelle simulazioni $D_{\mathrm{sv}}$ è costante e parte al tempo zero. Il ramo non lineare usa una quota costante di carboidrati e variazione di sodio nulla.
+- **Uscite.** $C,E,P,k,\Delta EI,W$ in entrambi i rami. Apporto totale, dispendio, massa grassa e massa priva di grasso richiedono gli stati del ramo non lineare.
+- **Parametri.** $k_a,CL_{\mathrm{app}},V_{\mathrm{app}}$ per la PK. $C_{\mathrm{ref}},EC_{50},n,P_{\mathrm{ref}},k_0,\Delta k_{\mathrm{ref}}$ per la PD. $\rho,\varepsilon,W_0$ o la baseline e i coefficienti di Hall per il metabolismo. Il coefficiente di Forbes viene cambiato fra simulazioni, a PD invariata.
+- **Condizioni iniziali ed eventi.** Si parte dall’equilibrio metabolico senza farmaco né deficit esterno, con PK nulla. Un evento somma $D_j$ ad $A_d$. Il centrale, la concentrazione, l’effetto e gli stati metabolici sono continui. Il codice condivide il gestore degli eventi con M04.
+
+Nel ramo lineare
+
+$$
+\rho\dot x=-D_{\mathrm{sv}}-P(C)-[\varepsilon+k(C)]x.
+$$
+
+Nel ramo non lineare $EI=EI_0-D_{\mathrm{sv}}-P(C)-k(C)(W-W_0)$ alimenta le eq. 1–9 di Hall. Lo scenario principale assegna tutta la scala fenomenologica di Hall al ramo dipendente da $C$ e pone $D_{\mathrm{sv}}=0$. L’alternativa alloca 500 kcal/giorno alla dieta e 800 kcal/giorno a $P_{\mathrm{ref}}$, conservando 1300 kcal/giorno complessivi al riferimento. Il valore 500 è l’obiettivo di counseling del protocollo STEP. Il deficit perpetuo è un’ipotesi. [STEP 1, Methods](https://doi.org/10.1056/NEJMoa2032183), [STEP 4, Methods](https://doi.org/10.1001/jama.2021.3224).
+
+### Equilibri e somministrazioni periodiche
+
+Con $C$ fissata esternamente e $D_{\mathrm{sv}}$ costante, il ramo ridotto ha equilibrio $x^*=-(D_{\mathrm{sv}}+P(C))/(\varepsilon+k(C))$ e polo $\lambda=-(\varepsilon+k(C))/\rho<0$. La soluzione è $x(t)=x^*+[x(0)-x^*]e^{\lambda t}$. Senza dose e deficit si ritrova il basale $x^*=0$. Nel ramo non lineare, un equilibrio richiede $EI=EE$, $AT=\beta_{AT}(EI-EI_0)$, $G=G_0\sqrt{CI/CI_0}$ e $\Delta ECF=[\Delta Na-\xi_{CI}(1-CI/CI_0)]/\xi_{Na}$. La partizione lega $F$ e $\Delta L$ mediante $\Delta L=C_{\mathrm{Forbes}}\log(F/F_0)$ lungo la traiettoria inizializzata al basale. L’equilibrio basale è verificato numericamente anche per la partizione modificata.
+
+Con dosi settimanali, la PK converge a un profilo periodico e il ramo lineare è forzato da coefficienti periodici. Nella mappa settimanale dello stato di peso, a PK fissata nel suo regime periodico, il moltiplicatore delle perturbazioni è $\exp[-\int_0^7(\varepsilon+k(C(s)))/\rho\,ds]$, compreso fra zero e uno. L’equilibrio con $C=C_{\mathrm{ref}}$ è un riferimento analitico. La media settimanale di un effetto saturante dipende dall’intero profilo di concentrazione.

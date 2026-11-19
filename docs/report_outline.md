@@ -1,11 +1,11 @@
 # Indice della relazione
 
 1. **Introduzione.** Omeostasi ponderale, contesto fisiologico della semaglutide, domanda di ricerca.
-2. **Stato dell’arte.** Bilancio energetico Hall 2011, feedback Hall 2024, confronto esplorativo con T2D, studi STEP e sospensione.
-3. **Modellazione.** Stati, ingressi, uscite, equilibrio basale, composizione corporea, PK/PD, schema a blocchi e risposta post-sospensione. Nausea se identificabile.
-4. **Implementazione in Python.** Architettura, risoluzione delle ODE e delle discontinuità, provenienza dei dati, registro dei parametri e test.
-5. **Identificazione e analisi.** Calibrazione, equilibri e stabilità, sensibilità, identificabilità e incertezza.
-6. **Simulazioni.** Baseline e trattamento, prosecuzione e sospensione, verifica con i trial ed eventuale analisi della tollerabilità.
+2. **Stato dell’arte.** Hall 2011 e 2024, confronto con T2D, studi STEP, esperimenti sull’apporto e modello esposizione–peso di Strathe.
+3. **Modellazione.** Stato ibrido, PK con eventi, ancoraggio di Emax e Hill, PD0 e PD1, criterio per PD2, feedback, stile di vita e partizione corporea. [Schema a blocchi](block_diagrams/integrated_model.svg).
+4. **Implementazione in Python.** Solver a eventi condiviso, modelli di Hall, dati, tracciabilità e verifiche analitiche e numeriche.
+5. **Identificazione e analisi.** Equilibrio a concentrazione costante, regime periodico, sensibilità sul solo peso e successiva calibrazione con incertezza.
+6. **Simulazioni.** Baseline, confronto Hall–PK/PD, risposte preliminari in prosecuzione e sospensione. Verifica separata sui trial ed eventuale tollerabilità.
 7. **Discussione e conclusioni.** Interpretazione fisiologica e cibernetica, limiti, generalizzabilità e sviluppi.
 
 **Appendici.** Equazioni e unità, parametri, codice, dati e istruzioni per riprodurre ciascun risultato.
