@@ -113,14 +113,18 @@ class IntegratedTrajectory:
 
 def simulate_integrated(
     model: IntegratedModel, times_days: ArrayLike, doses: Sequence[Dose],
-    *, rtol: float = 1e-9, atol: float = 1e-11,
+    *, initial_state: ArrayLike | None = None, rtol: float = 1e-9, atol: float = 1e-11,
 ) -> IntegratedTrajectory:
-    """Run the common dosing solver and evaluate physiological outputs."""
+    """Evaluate a phase with local times and doses and an optional carried state."""
     if not all(isfinite(value) and value > 0 for value in (rtol, atol)):
         raise ValueError("Solver tolerances must be finite and positive.")
     days = _sample_days(times_days)
+    expected = model.initial_state()
+    start = expected if initial_state is None else np.asarray(initial_state, dtype=float)
+    if start.shape != expected.shape or not np.isfinite(start).all() or (start[:2] < 0).any():
+        raise ValueError("Initial state must match the model and have nonnegative PK amounts.")
     states = _integrate_dose_events(
-        model.pk, days, doses, model.initial_state(), model.rates, rtol=rtol, atol=atol,
+        model.pk, days, doses, start, model.rates, rtol=rtol, atol=atol,
     )
     if not np.isfinite(states).all() or (states[:2] < 0).any():
         raise ValueError("The trajectory is outside the physical PK domain.")

@@ -11,9 +11,9 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 | M04 · sottosistema isolato verificato | PK sottocutanea con dose discreta, assorbimento, accumulo e washout. M01, M03. `pk.py` e `simulations/semaglutide_pk.py`. | FDA §4.1.1, Tab. 4.1.4 e STEP 4. Test di eventi, bilancio, continuità, non negatività, emivita, media periodica e confronto con soluzione esatta. | Parametri tipici da STEP 1/STEP TEENS. Il confronto esterno è descrittivo. |
 | M05 · implementata e verificata | Confronto Emax/Hill per PD0 e PD1. M03–M04. `pd.py`. | Hall, Strathe e studi sull’apporto. Test di ancoraggio, effetto nullo, continuità, monotonia, saturazione e guadagno non negativo. | $EC_{50}$ e $n$ esplorativi. PD2 rimane condizionata a dati sul ritardo. |
 | M06 · integrata e verificata | Sistema ibrido a due rami metabolici, `model.py`, `scenarios.py` e schema a blocchi. M02–M05. | Test su equilibrio, bilancio, continuità, legge di salto, convergenza e limite esatto. Sensibilità locale sul peso sintetico. | Simulazioni preliminari. Le mappe concentrazione–apporto e concentrazione–guadagno sono ipotesi del progetto. |
-| M07 · da avviare | Simulare prosecuzione e sospensione. M06. `simulations/`, `results/`. | STEP 4 e STEP 1 Extension. Confrontare washout, recupero e traiettoria di prosecuzione, preservando inizializzazione e intervento dietetico di ciascun trial. | Le differenze del disegno sperimentale impediscono di aggregare direttamente i due studi. |
+| M07 · confronto esplorativo completato | Simulare prosecuzione e sospensione con PK/PD–Hall. `simulations/weight_regain.py`, `validation/withdrawal_benchmark.py`. | Previsione congelata prima della digitalizzazione. Confronti separati con STEP 4 e STEP 1 Extension a parità di protocollo nominale. | STEP 4 sottostima il recupero finale. L’Extension mostra un recupero iniziale e finale sovrastimato. |
 | M08 · condizionata ai dati | Valutare `adverse_effects.py` e lo scenario nausea. M04, M07. | Wharton et al. (2022), Fig. 2 e supplemento. Servono serie temporali e informazione sufficiente a distinguere insorgenza e risoluzione. | Una curva di prevalenza da sola identifica al più un bilancio fra i due flussi. |
-| M09 · da avviare | Estrarre dati, stimare parametri con `least_squares` e verificare su dati riservati. M06–M07. `data/processed/`, `identification/fit.py`, `validation/`. | STEP 1 per calibrazione, STEP 4 per verifica primaria, Extension per verifica correlata. Riportare RMSE, MAE, residui ed errore relativo dove il denominatore è informativo. | Registrare estimand, incertezza di digitalizzazione e uso precedente dei dati da parte di Hall. |
+| M09 · da avviare | Definire il criterio di stima prima del fit, stimare con `least_squares` e verificare sui dati riservati. M06–M07. `data/processed/`, `identification/fit.py`, `validation/`. | STEP 1 già estratto per calibrazione, STEP 4 per verifica primaria, Extension per verifica correlata. Conservare il benchmark congelato M07 come riferimento. | Allineare il target alla definizione osservata o all’estimand scelto. Documentare l’uso precedente di STEP 1 da Hall e la consultazione delle verifiche in M07. |
 | M10 · da avviare | Analizzare poli, Jacobiano, sensibilità e incertezza. M06 e M09. `analysis/stability.py`, `sensitivity.py`, `identifiability.py`. | Verifica nel limite lineare e lungo le traiettorie periodiche, profili di likelihood e perturbazioni dei parametri. | Gli intervalli sul fit dei dati medi descrivono incertezza del modello di gruppo. |
 | M11 · da avviare | Redigere la relazione e valutare un simulatore interattivo. M09–M10. `docs/`, `results/`, `app.py` se utile. | Riproduzione dell’intera pipeline in ambiente pulito e tracciabilità delle figure. | L’interfaccia è facoltativa. |
 
@@ -42,3 +42,12 @@ Gli identificativi seguenti appartengono all’esperimento integrato. La tabella
 | S04 | Prima dose omessa alla settimana 20 secondo il disegno STEP 4. Verifica funzionale fino alla settimana 68. |
 | S05 | Confronto PK/PD con la rampa fenomenologica di Hall 2024 su 104 settimane. |
 | S06 | Confronto a esposizione identica di PD0 e PD1, ciascuna con Emax e Hill. |
+
+### Scenari M07
+
+| ID | Protocollo simulato |
+| --- | --- |
+| S07-A | STEP 4, prosecuzione dopo 20 settimane di run-in fino alla settimana 68, con intervento sullo stile di vita. |
+| S07-B | STEP 4, prima dose omessa alla settimana 20, seguito fino alla settimana 68 con lo stesso intervento sullo stile di vita. |
+| S07-C | STEP 1 Extension, trattamento fino alla settimana 68, poi 52 settimane senza farmaco e senza intervento strutturato sullo stile di vita. |
+| S07-D | Otto combinazioni di PD0/PD1, Emax/Hill e partizione originale/modificata, con gli stessi protocolli e scala farmacodinamica di riferimento. |
