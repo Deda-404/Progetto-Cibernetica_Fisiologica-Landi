@@ -19,6 +19,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m simulations.semaglutide_pk
 .\.venv\Scripts\python.exe -m simulations.integrated_pkpd
 .\.venv\Scripts\python.exe -m simulations.weight_regain
+.\.venv\Scripts\python.exe -m simulations.calibration
+.\.venv\Scripts\python.exe -m validation.clinical_validation
 ```
 
 Gli script producono grafici in `results/figures/` e metriche in `results/metrics/`. GitHub Actions esegue la suite su Python 3.12 e 3.13.
@@ -30,13 +32,16 @@ Gli script producono grafici in `results/figures/` e metriche in `results/metric
 5. [Farmacocinetica isolata](results/figures/semaglutide_pk.png). Esposizione prevista dallo schema nominale STEP 4 e verifica con soluzione analitica. [Metriche PK](results/metrics/semaglutide_pk.json).
 6. [Sistema integrato PK/PD e Hall](results/figures/integrated_pkpd.png). Prosecuzione, sospensione funzionale, confronto con Hall e ipotesi Emax/Hill. [Metriche e sensibilità sul peso](results/metrics/integrated_pkpd.json) · [Schema a blocchi](docs/block_diagrams/integrated_model.svg).
 7. [Recupero ponderale dopo sospensione](results/figures/weight_regain.png). Confronto della [previsione congelata](results/predictions/README.md) con STEP 4 e STEP 1 Extension. [Metriche](results/metrics/weight_regain.json) · [Residui per visita](results/metrics/weight_regain_residuals.csv).
+8. [Calibrazione STEP 1](results/figures/calibration.png). Fit congiunto dei due bracci osservati on-treatment. [Protocollo](docs/identification_protocol.md) · [Parametri a confronto](results/figures/parameter_comparison.png) · [Configurazione congelata e tentativi di stima](results/metrics/calibration.json).
+9. [Verifica dopo il cambio di fase](results/figures/clinical_validation.png). Previsioni M07 e M09 su STEP 4 e STEP 1 Extension. [Metriche](results/metrics/clinical_validation.json) · [Residui](results/metrics/clinical_validation_residuals.csv).
 
 Il [registro di ricerca](docs/research_log.md) riporta avanzamento, scarti e limiti di riproducibilità. Il [registro dei dati](data/processed/README.md) documenta la provenienza delle serie simulate pubblicate e delle osservazioni.
 
-La simulazione integrata usa i calendari nominali STEP come ingressi. Le ampiezze al riferimento e la forma Emax/Hill sono ipotesi esplorative. Il comando M07 legge le previsioni archiviate e rigenera il confronto clinico. La stima dei parametri su STEP 1 è riservata a M09.
+La simulazione integrata usa i calendari nominali STEP come ingressi. Il comando M07 legge le previsioni archiviate e rigenera il suo confronto. M09 esegue la stima con il solo CSV di STEP 1. Il comando di verifica legge la configurazione salvata e i due CSV di follow-up e usa nomi di output distinti da M07. Per rigenerare entrambi in una cartella separata, passare `--output-dir <cartella>` ai due comandi M09 e `--calibration <cartella>/metrics/calibration.json` al comando di verifica. La calibrazione non stampa risultati intermedi e può richiedere diversi minuti.
 
 - [Roadmap](ROADMAP.md)
 - [Proposta e disegno dello studio](docs/project_proposal.md)
 - [Modello matematico](docs/mathematical_model.md)
 - [Riferimenti](docs/scientific_references.md) e [registro parametri](docs/parameter_registry.md)
 - [Limiti](docs/limitations.md) e [indice della relazione](docs/report_outline.md)
+- [Rapporto tecnico M08–M09](docs/technical_report_m08_m09.md) e [valutazione della tollerabilità gastrointestinale](docs/nausea_assessment.md)
