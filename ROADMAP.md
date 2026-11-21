@@ -1,6 +1,6 @@
 # Roadmap della ricerca
 
-La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari passano da verifiche numeriche a confronti con dati longitudinali indipendenti. I file indicati per le milestone aperte sono deliverable previsti.
+La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari passano da verifiche numeriche a confronti retrospettivi su dati longitudinali separati dalla calibrazione. L’Extension riutilizza un sottogruppo di STEP 1.
 
 | Milestone e stato | Obiettivo, dipendenze e file | Fonte, test e accettazione | Limite |
 | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 | M09 · identificazione e confronto completati | Stimare con `least_squares` e confrontare sui dati riservati. [Protocollo](docs/identification_protocol.md) · [Rapporto](docs/technical_report_m08_m09.md). | STEP 1 on-treatment per calibrazione, STEP 4 per verifica primaria, Extension per verifica correlata. Benchmark M07 preservato. | Verifica retrospettiva su esiti già esaminati in M07. I residui aggregati lasciano aperta l’identificazione fisiologica. |
 | M10 · analisi sistemistica completata | Equilibri, orbita periodica, riduzione di Forbes, sensibilità e robustezza. [Rapporto](docs/technical_report_m10.md). | Verifiche nel limite lineare, profili di costo su STEP 1, test dei bound e scenari Sobol. Configurazioni M07 e M09 conservate. | Stabilità locale sulle foglie di Forbes. Inviluppi di scenario per medie simulate. |
 | M11 · consegna scientifica | [Relazione](report/relazione.pdf), [schema](docs/block_diagrams/schema_m11.pdf), [sintesi A4](report/one-page.pdf), [presentazione](presentation/esame.pdf) e simulatore Streamlit. | [Audit finale](docs/final_audit.md), controllo dei PDF, test e riproduzione in ambiente separato. [Guida](docs/getting_started.md) · [Manifest](docs/delivery_manifest.md) | Interfaccia didattica su scenari medi. I limiti di M07–M10 restano pertinenti. |
+| M12 · revisione scientifica | [Relazione finale](report/relazione_finale.pdf), [presentazione finale](presentation/esame_finale.pdf), grafici e contrasti di sicurezza dei trial STEP. | [Registro delle fonti e riproduzione](docs/m12_evidence.md). Verifica di conteggi, finestre, IC e continuità dei benchmark M00–M11. | Il rischio di EA tardivi resta non quantificabile. La nausea resta un’analisi osservazionale. |
 
 ## Scenari
 

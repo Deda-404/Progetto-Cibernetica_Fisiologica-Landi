@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\input{report/pdf-settings.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{183048}
+\definecolor{teal}{HTML}{126A68}
+\titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries\raggedright\color{ink}}{\thechapter}{.65em}{}
+\titlespacing*{\chapter}{0pt}{-9pt}{20pt}
+\hypersetup{pdftitle={Modellazione dinamica degli effetti della semaglutide sul peso corporeo e analisi della sicurezza durante e dopo il trattamento},pdfauthor={Alessio De Dato}}
+\graphicspath{{build/m12/figures/}{results/figures/}{docs/block_diagrams/}}
+\input{build/m11/values.tex}
+\newcommand{\sv}{\mathrm{sv}}
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth,height=.42\textheight,keepaspectratio]{#1}%
+  \caption{#2}\label{#3}\end{figure}}
+\newcommand{\ptable}[2]{\begin{tabular}{@{}lrrrr@{}}\toprule
+Evento & #1 & #2 & $\Delta$ (pp) & IC 95\% (pp)\\\midrule}
+\raggedbottom
+\begin{document}
+\begin{titlepage}
+\color{ink}
+{\Large Università di Pisa\par}
+\vspace{.4em}
+Laurea Magistrale in Ingegneria Robotica e dell'Automazione\par
+Cibernetica Fisiologica \textbullet{} 260II \textbullet{} 6 CFU\par
+\vfill
+\noindent\rule{\linewidth}{.7pt}\par\medskip
+{\huge\bfseries\raggedright Modellazione dinamica degli effetti\\
+della semaglutide sul peso corporeo\\
+e analisi della sicurezza durante\\
+e dopo il trattamento\par}
+\vfill
+\noindent\begin{tabular}{@{}ll@{}}
+Studente & Alessio De Dato\\
+Docenti di riferimento & Prof. Alberto Landi e Prof. Paolo Piaggi\\
+Revisione & 21 novembre 2026
+\end{tabular}
+\end{titlepage}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{report/m12/01_introduzione.tex}
+\input{report/m12/02_fondamenti.tex}
+\input{report/m12/03_modello.tex}
+\input{report/m12/04_metodi.tex}
+\input{report/m12/05_risultati.tex}
+\input{report/m12/06_conclusioni.tex}
+\bibliographystyle{plainnat}
+\bibliography{report/references,report/references_m12}
+\end{document}
