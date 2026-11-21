@@ -1,0 +1,99 @@
+\chapter{Risultati}
+
+\section{Perdita ponderale durante il trattamento}
+
+STEP~1 ha randomizzato 1961 adulti, 1306 a semaglutide e 655 a placebo, con supporto sullo stile di vita in entrambi i bracci. La Fig.~\ref{m12:step1} mostra tutte le visite usate nel fit. Nel gruppo semaglutide la perdita è più rapida durante titolazione e rallenta verso fine trattamento. A settimana 68 M09 stima $-16{,}33$\% contro $-16{,}9$\% della curva osservata on-treatment (1059 partecipanti disponibili). Nel placebo il modello stima $-3{,}41$\% contro $-3{,}1$\% (499 partecipanti). La discrepanza finale è rispettivamente $+0{,}57$ e $-0{,}31$ pp. I volumi di osservazione differiscono da quelli dell'analisi primaria. \citep[Methods e Fig. 1B]{wilding2021}
+
+\fig{step1_weight.pdf}{Calibrazione STEP~1 del riferimento M09. Le linee collegano le previsioni alle visite di valutazione, i cerchi rappresentano le medie osservate on-treatment. In basso i residui aritmetici con segno.}{m12:step1}
+
+\begin{table}[!htbp]\centering\small
+\caption{Errori nel target STEP~1 on-treatment, in pp. I due bracci contribuiscono con 11 visite ciascuno.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Serie & RMSE & MAE & Residuo finale\\\midrule
+Semaglutide & 0,488 & 0,443 & $+0{,}569$\\
+Placebo & 0,121 & 0,091 & $-0{,}308$\\
+Due bracci & $\MZeroNineRMSE$ & 0,267 & --\\
+\bottomrule\end{tabular}
+\end{table}
+
+Con l'estimand \emph{treatment policy} a settimana 68, STEP~1 riporta $-14{,}9$\% e $-2{,}4$\%, con differenza stimata $-12{,}4$ pp (IC 95\% $-13{,}4$ a $-11{,}5$). L'analisi include gli eventi intercorrenti come interruzione o terapie di salvataggio. Le medie on-treatment della Fig.~1B sono il target della calibrazione. Il valore $\MZeroNineRMSE$ pp misura l'accordo descrittivo in-sample con quel target. Il modello interpreta la dinamica come variazione dell'apporto in retroazione. La concentrazione, la soppressione, il guadagno e i flussi energetici di queste traiettorie rimangono uscite simulate. \citep[Fig. 1B, Tab. 2 e Statistical Analysis]{wilding2021}
+
+\section{Recupero ponderale dopo la sospensione}
+
+In STEP~4, 902 adulti iniziano 20 settimane di run-in. Fra gli 803 randomizzati, 535 proseguono semaglutide e 268 passano a placebo. Il sostegno allo stile di vita continua in entrambi i bracci. Nell'Extension terminano il farmaco e l'intervento strutturato a settimana 68. Il sottogruppo include 327 partecipanti, 228 ex semaglutide e 99 ex placebo, seguiti fino a settimana 120. La Fig.~\ref{m12:withdraw} distingue l'ultima dose nominale dalla prima dose omessa e mette in evidenza la diversa evoluzione tra le due fasi. \citep[Methods, Fig. 1 e Fig. 2C]{rubino2021}\citep[sez. 2.1--2.4 e Fig. 1A]{wilding2022}
+
+\fig{withdrawal_weight.pdf}{Verifica retrospettiva M09. Le linee sono simulazioni e i cerchi sono medie osservate. La dose nominale del ramo di sospensione precede di una settimana l'omissione programmata. STEP~4 ha un run-in comune. Nell'Extension è riportato il braccio originariamente assegnato a semaglutide.}{m12:withdraw}
+
+\begin{table}[!htbp]\centering\small
+\caption{Variazione dal cambio di fase in kg. Gli RMSE ancorati sono in pp del peso a settimana 0. Fonte degli endpoint STEP~4, Tab.~2 treatment policy. Extension, Tab.~S1 con 197 differenze appaiate.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Scenario & M07 (kg) & M09 (kg) & Clinica (kg) & RMSE M09\\\midrule
+STEP 4, prosecuzione & $-8{,}87$ & $\RegainFourA$ & $\ObservedFourA$ & 0,76\\
+STEP 4, sospensione & $+4{,}21$ & $+\RegainFourB$ & $+\ObservedFourB$ & 1,54\\
+STEP 1 Extension & $+17{,}15$ & $+\RegainExtension$ & $+\ObservedExtension$ & 3,74\\
+\bottomrule\end{tabular}
+\label{m12:recovery}
+\end{table}
+
+Nella sospensione STEP~4 lo scarto finale è $+0{,}59$ kg e il recupero supera inizialmente la pendenza osservata. L'RMSE dal cambio di fase aumenta da 0,68 pp in M07 a 1,54 in M09, mentre l'endpoint si avvicina alla stima clinica. Nell'Extension lo scarto finale è $+4{,}74$ kg. Il tempo a metà recupero è 9,7 settimane nel modello e circa 25,5 mediante interpolazione delle medie osservate. Il confronto tra giorni e settimane distingue decadimento farmacologico e risposta tissutale. \citep[Fig. 2C e Tab. 2]{rubino2021}\citep[Fig. 1A e Tab. S1]{wilding2022}
+
+A stato iniziale comune, eliminare istantaneamente $P$ in M09 aumenterebbe il recupero alle prime sette settimane di circa 1,05 kg in STEP~4 e 1,07 kg nell'Extension. Il washout limita quindi la velocità iniziale nel modello. In PD0 il guadagno resta costante e la risposta dipende dal richiamo già presente per $W<W_0$. In PD1/Emax originale, far ritornare $k$ al basale invece di mantenerlo al valore alla sospensione aggiunge 0,37 e 0,14 kg finali. L'effetto è più grande nel comparatore M07. Conservare il deficit nel controfattuale Extension produce 13,22 kg di recupero invece dei $\RegainExtension$ kg del riferimento. Le 256 traiettorie Sobol M10 sono fisicamente ammissibili e l'inviluppo centrale M09 con azzeramento del deficit è 15,54--17,98 kg, che lascia lo scarto Extension. Questi confronti sono simulati. Manca una misura longitudinale di apporto e dispendio dopo l'interruzione che distingua compensazione dell'appetito, termogenesi e comportamento.
+
+\section{Effetti collaterali durante il trattamento}
+
+Nella Tab.~\ref{m12:step1ae}, la nausea ha la maggiore differenza assoluta fra i singoli sintomi selezionati. Interessa 577 dei 1306 partecipanti con semaglutide e 114 dei 655 con placebo. La differenza è 26,78 pp (IC 95\% 22,69--30,61). Vomito, diarrea e stipsi hanno anch'essi frequenze superiori. I disturbi possono coesistere nella stessa persona. I conteggi dell'aggregato gastrointestinale (GI) rispettano tale sovrapposizione. \citep[Tab. 3]{wilding2021}
+
+\begin{table}[!htbp]\centering\small
+\caption{STEP~1, settimane di trattamento 0--68 e finestra on-treatment fino a 49 giorni dalla dose recente. Le colonne dei bracci riportano persone/totale (\%). IC di Newcombe calcolati sui conteggi.}
+\label{m12:step1ae}
+\ptable{Semaglutide}{Placebo}
+\input{build/m12/step1_events.tex}
+\end{tabular}
+\end{table}
+
+L'analisi temporale distingue sintomi e ricorrenze. In STEP~1 la nausea ha 62,6 contro 17,6 episodi per 100 anni-persona e una durata mediana di 8 contro 6 giorni. Nel braccio trattato la stipsi dura tipicamente più degli altri sintomi considerati (mediana per episodio 35 giorni). Il confronto delle durate è illustrato in Fig.~\ref{m12:duration}. L'analisi post hoc di Wharton su STEP~1--3 comprende 2117 e 1262 partecipanti assegnati rispettivamente ai bracci 2,4 mg e placebo, con popolazione con diabete in STEP~2. La prevalenza di nausea, diarrea e vomito raggiunge un massimo intorno a settimana 20 e poi diminuisce. L'incidenza cumulativa dei primi eventi GI cresce soprattutto durante la titolazione e tende a stabilizzarsi dopo. Fra gli episodi GI nel braccio semaglutide del pooling, il 99,5\% è classificato non serio e il 98,1\% di intensità lieve o moderata. Gli EA GI severi riguardano il 4,1\% dei partecipanti contro 0,9\%, e le interruzioni permanenti per EA GI il 4,3\% contro 0,7\%. Il pooling ricomprende STEP~1 e rimane separato dai contrasti calcolati qui. \citep[Tab. 3 e Fig. S8]{wilding2021}\citep[sez. 3.2--3.3, Fig. 1--2 e Tab. S2]{wharton2022}
+
+\fig{gi_duration.pdf}{Durata mediana per episodio dei quattro sintomi GI principali in STEP~1. Le mediane si riferiscono agli episodi osservati nella definizione on-treatment della Fig.~S8.}{m12:duration}
+
+In STEP~1 gli EA seri interessano il 9,8\% contro il 6,4\%, e le interruzioni per EA GI il 4,5\% contro lo 0,8\%. Tre partecipanti con semaglutide hanno avuto pancreatite acuta e sono guariti durante il trial. La Tab.~\ref{m12:step1ae} mostra l'incertezza di questo confronto raro. In SELECT, su persone con malattia cardiovascolare accertata e senza diabete, gli eventi della colecisti erano il 2,8\% contro il 2,3\% e la pancreatite acuta rara in entrambi i bracci (17 e 24 soggetti). La raccolta degli episodi non seri in SELECT era selettiva. La revisione Cochrane trova effetti molto incerti sugli EA seri nel medio termine (RR 1,01, IC 95\% 0,78--1,29). Il campione e la definizione di esito cambiano fra queste fonti. In ambito regolatorio, l'etichetta iniettiva tratta pancreatite, colecisti, reazioni GI severe e danno renale da deplezione di volume. Il PRAC EMA classifica la NAION come reazione molto rara dei medicinali a base di semaglutide. Queste valutazioni forniscono contesto per eventi specifici, senza stimare il loro tempo d'insorgenza dopo sospensione nella popolazione STEP. \citep[Tab. 3 e Results]{wilding2021}\citep[Methods e Results]{kushner2025}\citep[Summary of findings, medio termine]{bracchiglione2025}\citep[sez. 5 e 6.1]{fda2026}\citep[Conclusione PRAC sulla NAION]{ema2025}
+
+Si potrebbe rappresentare la frazione di soggetti con nausea $N$ con $\dot N=\lambda(1-N)-\mu N$. Per $0<N<1$, fissata una prevalenza, ogni $\mu$ ammissibile determina $\lambda=(\dot N+\mu N)/(1-N)$. Scelte diverse dei due tassi riproducono quindi la stessa curva se l'insorgenza può variare liberamente. Un vincolo funzionale tra esposizione e insorgenza darebbe ulteriori condizioni soltanto con dati sincronizzati sufficienti. La mediana per episodio permette di dedurre $\mu=\ln 2/m$ solo sotto ipotesi esponenziale omogenea e con adeguate informazioni sulla censura. Il confronto di mediazione di Wharton usa il verificarsi dell'evento come mediatore del peso, con stime inferiori a 1 pp di perdita aggiuntiva dovuta agli EA GI. Quella definizione lascia indeterminato un flusso calorico legato a ciascun episodio. Per questi motivi l'analisi resta osservazionale e il bilancio del peso mantiene gli stati di M09. \citep[sez. 3.5 e Fig. 4]{wharton2022}
+
+\section{Effetti collaterali dopo la sospensione}
+
+La Fig.~\ref{m12:timeline} colloca l'ultima dose nel calendario simulato. Nei primi giorni continua l'assorbimento dal deposito. Nei giorni successivi domina l'eliminazione dal centrale. La fascia equivale all'ordine di grandezza regolatorio della presenza residua di farmaco e il suo termine è schematico. La linea del peso prosegue a mesi dalla dose. Una concentrazione bassa in M09 e una visita successiva indicano una fase del protocollo. La causa di un eventuale sintomo richiede dati clinici sul soggetto e sul momento di esordio. \citep[sez. 12.3]{fda2026}
+
+\fig{withdrawal_timeline.pdf}{STEP~1 Extension. Tratteggio a settimana 68, prima dose nominale omessa. Il fondo verde indica il trattamento, la fascia ocra l'esposizione residua approssimativa e il fondo bianco il follow-up tardivo. La curva PK è simulata e i cerchi rappresentano visite ponderali.}{m12:timeline}
+
+\paragraph{Dopo il passaggio a placebo.}
+In STEP~4 la randomizzazione seleziona chi raggiunge 2,4 mg entro la finestra prevista ed è ancora in trattamento a settimana 20. Durante il run-in il 71,4\% riporta EA GI e il 5,3\% interrompe per EA di qualunque tipo. La Tab.~\ref{m12:step4ae} confronta gli esordi del periodo randomizzato. Qualsiasi evento GI interessa il 41,9\% con prosecuzione e il 26,1\% dopo passaggio a placebo (differenza 15,75 pp, IC 95\% 8,83--22,22). La nausea interessa il 14,0\% contro il 4,9\%. La prevalenza GI nel braccio passato a placebo tende a ridursi con il tempo e la maggioranza degli eventi GI nel trial si risolve senza interruzione. La Fig.~2E--H di Wharton dà l'andamento temporale per sintomo, mentre la Tab.~3 di STEP~4 include aggregati di esordio per il periodo. Un evento a esordio dopo randomizzazione può essere una recidiva. Un episodio persistente dal run-in può contribuire alla prevalenza senza essere un nuovo esordio. \citep[Methods, Tab. 3 ed eTab. 8]{rubino2021}\citep[sez. 3.6, Fig. 2E--H]{wharton2022}
+
+\begin{table}[!htbp]\centering\small
+\caption{STEP~4, evento con esordio nel periodo randomizzato e finestra di sicurezza fino a 49 giorni dalla dose assegnata. Le interruzioni derivano dal modulo di fine trattamento (nota b). Persone/totale (\%).}
+\label{m12:step4ae}
+\ptable{Prosecuzione}{Passaggio a placebo}
+\input{build/m12/step4_events.tex}
+\end{tabular}
+\end{table}
+
+\fig{adverse_events.pdf}{Differenze assolute e IC puntuali al 95\% nelle coorti separate. A sinistra semaglutide meno placebo in STEP~1. A destra prosecuzione meno passaggio a placebo in STEP~4 dopo run-in. Un valore positivo indica maggiore frequenza nel primo braccio.}{m12:forest}
+
+L'analisi di sicurezza di STEP~4 registra eventi fino al termine del trial (settimana 75) e definisce on-treatment la somministrazione recente del prodotto assegnato. Il comparatore continua a ricevere placebo dopo settimana 20, perciò il suo conteggio può includere eventi sia durante esposizione residua alla semaglutide sia più tardi. Gli aggregati disponibili non consentono di calcolare un rischio separato per questi due intervalli. Per la stessa ragione 0 pancreatiti nei due bracci non dimostra rischio nullo. La Fig.~\ref{m12:forest} mostra i due studi con i rispettivi confronti, senza confronti diretti fra le diverse popolazioni. \citep[Methods e Tab. 3]{rubino2021}
+
+Nel periodo randomizzato, la durata mediana di un episodio di nausea era 8 giorni con prosecuzione e 5 dopo il passaggio a placebo. Sono durate dall'esordio dell'episodio. I dati aggregati non forniscono il tempo dall'ultima somministrazione alla risoluzione dei sintomi già presenti durante il run-in. \citep[Fig. 2E]{wharton2022}
+
+\paragraph{Nel follow-up tardivo.}
+L'Extension ha misurato peso, pressione e biomarcatori e registrato alcuni trattamenti concomitanti. Gli eventi avversi non furono raccolti sistematicamente. Persistenza, risoluzione, nuovi esordi e manifestazioni tardive dopo l'eliminazione non hanno quindi in questo studio un denominatore di sorveglianza adeguato. \citep[sez. 2.2--2.4]{wilding2022}
+
+STEP~10 ha seguito 207 adulti con obesità e prediabete (138 semaglutide, 69 placebo) per 28 settimane dopo 52 di trattamento. Ha raccolto EA selezionati, con visita di sicurezza a settimana 57 e Tab.~3 soprattutto on-treatment. Il testo segnala due decessi nel gruppo semaglutide, giudicati dallo sponsor non correlati al farmaco. Le cause riportate sono tumore anaplastico della tiroide, diagnosticato a settimana 21, ed embolia polmonare nel periodo off-treatment. Queste informazioni descrivono i casi osservati. Manca una stima del rischio per sintomo e per finestra di washout o follow-up tardivo. \citep[Methods, Outcomes, Tab. 3 e Results]{mcgowan2024}
+
+\begin{table}[!htbp]\centering\small
+\caption{STEP~1 Extension, ExAS, gruppo ex semaglutide. Medie osservate per visita, con $n$ specifico per esito. Per i trigliceridi si riporta la media geometrica. Fonte Tab.~2.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Indicatore & Sett. 0 ($n$) & Sett. 68 ($n$) & Sett. 120 ($n$)\\\midrule
+\input{build/m12/extension_markers.tex}
+\end{tabular}
+\label{m12:markers}
+\end{table}
+
+Nel gruppo ex semaglutide pressione sistolica, HbA1c e trigliceridi risalgono dalla settimana 68 (Tab.~\ref{m12:markers}). La media finale di HbA1c e trigliceridi resta sotto il basale. I cambiamenti si osservano insieme al recupero di peso, con numerosità variabili fra visite e possibili contributi da comportamento, terapie concomitanti e selezione. Il recupero resta un esito di efficacia. \citep[sez. 2.2, 3.3--3.4 e Tab. 2]{wilding2022}

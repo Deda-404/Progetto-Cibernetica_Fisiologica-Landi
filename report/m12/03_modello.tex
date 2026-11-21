@@ -1,0 +1,41 @@
+\chapter{Modello matematico e sviluppo ingegneristico}
+
+\section{Dal modello di Hall al peso corporeo}
+
+Il primo riferimento è il ramo linearizzato di Hall. Indicate con $W_0$ la massa iniziale e con $w=W-W_0$ la sua variazione, l'equazione ridotta è $\rho\dot w=\Delta EI-\varepsilon w$. $\rho$ si misura in kcal/kg, $\varepsilon$ in kcal/(kg giorno) e $\Delta EI$ in kcal/giorno. Un ingresso costante dà l'equilibrio $w^*=\Delta EI/\varepsilon$ e un avvicinamento esponenziale con costante $\rho/\varepsilon$. Questa risposta chiusa è il primo controllo dell'integrazione numerica. La rampa di Hall del 2024 aggiunge la retroazione $\Delta EI=-P(t)-kw$. Per $P$ costante, il richiamo cresce da $\varepsilon$ a $\varepsilon+k$ e il plateau dipende da entrambi i contributi. \citep[Webappendix eq. 10--15]{hall2011}\citep[p. 67 dopo eq. 4]{hallchow2011}\citep[Methods e Tab. 1]{hall2024}
+
+Nel ramo non lineare, $F$ è la massa grassa, $\Delta L$ la variazione di tessuto magro, $G$ la massa di glicogeno, $\Delta ECF$ la variazione di volume di fluido extracellulare e $AT$ la termogenesi adattativa. Le prime tre quantità sono in kg, il fluido in litri e $AT$ in kcal/giorno. La chiusura energetica e la ricostruzione di $W$ sono
+\begin{align}
+ EI-EE &= \rho_F\dot F+\rho_L\Delta\dot L+\rho_G\dot G,\label{m12:balance}\\
+ W &= W_0+F-F_0+\Delta L+(1+\lambda_G)(G-G_0)+d_{\rm ECF}\Delta ECF .
+\end{align}
+Le densità tissutali $\rho_i$ convertono flussi di massa in flussi energetici. Il glicogeno ha un bilancio da carboidrati con svuotamento quadratico e $\Delta ECF$ risponde a sodio e carboidrati. $AT$ tende a $0{,}14(EI-EI_0)$ con costante di tempo di 14 giorni. Il dispendio $EE$ contiene attività, termogenesi legata alla dieta, effetto delle masse e costi di variazione tissutale. Il basale parte in equilibrio, con $EI_0=EE_0$. Nel progetto il 50\% dell'apporto è attribuito ai carboidrati e la variazione del sodio è nulla. $d_{\rm ECF}=1$ kg/L converte volume in massa. L'uscita $W-F$ comprende anche acqua e glicogeno. \citep[Webappendix, eq. 1--9]{hall2011}
+
+La quota energetica magra è $p=b/(b+F)$ con $b=C_F\rho_L/\rho_F$ e $C_F=10{,}4$ kg nella partizione originale. La ricostruzione M03 della partizione modificata aumenta $C_F$ di un fattore $2{,}756$, derivato dalle densità arrotondate nella Tab.~1 di Hall 2024 a massa grassa basale fissata. La percentuale tissutale regolata dalla partizione e il guadagno dell'appetito restano concetti distinti. La scelta M09 conserva la partizione originale. \citep[Webappendix, eq. 3--4, 10 e 12]{hall2011}\citep[Tab. 1 e Results]{hall2024}
+
+\section{Farmacocinetica e farmacodinamica}
+
+Si usa un deposito sottocutaneo $A_d$ e un compartimento centrale apparente $A_c^*$, entrambi in mg equivalenti di dose. L'iniezione $D_j$ in mg agisce al tempo preassegnato $t_j$ solo sul deposito. Fra due dosi,
+\begin{equation}
+\dot A_d=-k_aA_d,\qquad \dot A_c^*=k_aA_d-k_eA_c^*,\qquad
+k_e=CL_{\rm app}/V_{\rm app},\qquad A_d(t_j^+)=A_d(t_j^-)+D_j .
+\label{m12:pk}
+\end{equation}
+La concentrazione è $C=10^6 A_c^*/(M V_{\rm app})$ in nmol/L, con $M=4113{,}6$ g/mol. I parametri tipici della revisione FDA sono $k_a=0{,}7944$ giorno$^{-1}$, $CL_{\rm app}=1{,}0968$ L/giorno e $V_{\rm app}=10{,}6$ L, da cui $k_e\simeq0{,}10347$ giorno$^{-1}$. L'emivita terminale è $\ln 2/k_e=\PKHalf$ giorni. Per una dose singola e $k_a\ne k_e$, $A_c^*=D k_a(e^{-k_e t}-e^{-k_a t})/(k_a-k_e)$. Il caso limite è $D k_a t e^{-k_a t}$. La sovrapposizione delle risposte traslate controlla la soluzione ai tempi di somministrazione e di washout. \citep[sez. 4.1.1, Tab. 4.1.4, nota alla Fig. 4.1.6]{fda2022}
+
+Per collegare la concentrazione all'apporto il progetto introduce due mappe saturanti. Definizioni e chiusura dell'anello sono
+\begin{gather}
+ e(C)=\frac{C^n}{EC_{50}^n+C^n},\quad
+ P(C)=P_{\rm ref}\frac{e(C)}{e(C_{\rm ref})},\quad
+ k(C)=k_0[1-\eta e(C)],\\
+ EI=EI_0-D_{\sv}-P(C)-k(C)(W-W_0).\label{m12:ei}
+\end{gather}
+$P$ e $D_{\sv}$ sono flussi in kcal/giorno. Il deficit efficace $D_{\sv}$ riassume lo stile di vita e differisce dall'obiettivo prescritto. $k$ è in kcal/(kg giorno). Se $W<W_0$ il richiamo $-k(W-W_0)$ è positivo e attenua la riduzione di apporto. Il modello Emax ha $n=1$ e usa $EC_{50}=56{,}99$ nmol/L come scelta esplorativa fissata. $C_{\rm ref}=75{,}99$ nmol/L è la media a regime settimanale calcolata da dose e clearance. $k_0=95$ kcal/(kg giorno) è ancorato al riferimento fenomenologico di Hall. Le dipendenze a saturazione da $C$ sono ipotesi del progetto. PD0 impone $\eta=0$. PD1 consente a $k$ di diminuire all'aumentare di $C$. Quando l'esposizione si riduce, $P$ tende a zero in entrambi e $k$ torna al basale in PD1. \citep[Methods e Tab. 1]{hall2024}
+
+\fig{schema_m11.pdf}{Schema a blocchi del sistema ibrido. P1 è la cinetica di deposito e centrale, P2 la mappa farmacodinamica, A1 la legge dell'apporto e M1 il bilancio metabolico. Il collegamento tratteggiato agisce solo in PD1.}{m12:diagram}
+
+\section{Salti, retroazione e stabilità}
+
+Il deposito, il centrale e i cinque stati metabolici si propagano fra gli eventi. In un evento si aggiorna il solo deposito, così $C$ e $W$ restano continui. Durante titolazione si applica il calendario nominale STEP. Alla sospensione si omettono le somministrazioni successive, trasferendo tutti gli stati al nuovo intervallo. Quando lo stile di vita è interrotto, l'ingresso $D_{\sv}$ si annulla e l'apporto cambia senza un salto di peso. La Fig.~\ref{m12:diagram} riassume la costruzione. \citep[Methods ed eFig. 1]{rubino2021}\citep[sez. 2.1--2.3]{wilding2022}
+
+Dalla partizione di Forbes si ha $\Delta\dot L=(C_F/F)\dot F$ finché $F>0$. La quantità $H_F=\Delta L-C_F\log(F/F_0)$ si conserva fra gli eventi e nei salti. Il sistema completo ammette dunque una direzione neutra. Nel regime periodico settimanale la mappa pre-dose $\Pi(x)=\Phi_7(x+D e_d)$ descrive un salto seguito da sette giorni di flusso, dove $e_d$ identifica la coordinata del deposito. M10 trova il raggio spettrale ridotto $\WeeklyRadius$ in M09. Il risultato riguarda perturbazioni locali a $H_F$ fissato. La costante metabolica lenta del riferimento a lavaggio avvenuto è $\MetabolicTau$ giorni nell'Extension, distinta dall'emivita di $C$ e dal tempo di metà recupero del peso osservato su grandi escursioni. \citep[Webappendix eq. 3--4 e 10]{hall2011}

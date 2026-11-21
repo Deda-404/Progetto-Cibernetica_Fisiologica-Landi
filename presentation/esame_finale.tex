@@ -1,0 +1,162 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{presentation/theme.tex}
+\graphicspath{{build/m12/figures/}{results/figures/}{docs/block_diagrams/}}
+\hypersetup{pdftitle={Modellazione dinamica degli effetti della semaglutide sul peso corporeo e analisi della sicurezza durante e dopo il trattamento},pdfauthor={Alessio De Dato}}
+\begin{document}
+
+\begin{frame}[plain]
+  {\color{teal}\small\bfseries Università di Pisa \quad\textbullet\quad Cibernetica Fisiologica 260II}\par
+  \vspace{6mm}
+  {\LARGE\bfseries Modellazione dinamica degli effetti della semaglutide sul peso corporeo\par}
+  \vspace{3mm}
+  {\large Analisi della sicurezza durante e dopo il trattamento\par}
+  \vspace{5mm}
+  {\color{teal}\rule{.48\linewidth}{.5pt}}\par\medskip
+  Alessio De Dato\par
+  \small Laurea Magistrale in Ingegneria Robotica e dell'Automazione\par
+  Prof. Alberto Landi e Prof. Paolo Piaggi
+\end{frame}
+
+\begin{frame}{Peso e sicurezza prima e dopo l'interruzione}
+\large Adulti senza diabete, semaglutide sottocutanea 2,4 mg.
+\medskip
+\normalsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Durante il trattamento & Dopo l'ultima dose\\\midrule
+Peso & 1. Perdita e plateau & 2. Recupero e washout\\
+Sicurezza & 3. Frequenza e andamento & 4. Persistenza, risoluzione, nuovi EA\\
+\bottomrule
+\end{tabular}
+\medskip
+
+Le traiettorie di peso sono simulate. Gli eventi avversi (EA) sono analizzati dai conteggi e dalle finestre di osservazione.
+\end{frame}
+
+\begin{frame}{Hall collega composizione, energia e peso}
+\[
+EI-EE=\rho_F\dot F+\rho_L\Delta\dot L+\rho_G\dot G .
+\]
+\begin{itemize}
+\item Hall 2011 distingue tessuti, glicogeno, fluidi e termogenesi.
+\item Il ramo linearizzato verifica la risposta esponenziale a ingresso costante.
+\item Hall 2024 chiude l'anello con $\Delta EI=-P(t)-k(W-W_0)$.
+\item Il progetto sostituisce la rampa fenomenologica con un ingresso da esposizione.
+\end{itemize}
+\source{Hall 2011, Webappendix eq. 1--15. Hall 2024, Methods e Tab. 1.}
+\end{frame}
+
+\begin{frame}{Dosi discrete e retroazione sull'apporto}
+\deckfigure{schema_m11.pdf}{.70}
+\[
+EI=EI_0-D_{\rm sv}-P(C)-k(C)(W-W_0),\qquad
+k(C)=k_0[1-\eta e(C)] .
+\]
+\end{frame}
+
+\begin{frame}{Verifica numerica e ricostruzione della letteratura}
+\begin{columns}[T,onlytextwidth]
+\column{.58\textwidth}
+\deckfigure{hall_figure_1gh.png}{.75}
+\column{.38\textwidth}
+\small
+Hall 2011, Fig. 3\par
+80,527 kg simulati, 80,5 kg pubblicati.
+\medskip
+
+Hall 2024, Fig. 1G--H\par
+RMSE peso $0{,}501$ pp. Scarto medio $+0{,}485$ pp.
+\medskip
+
+PK centrale\par
+Errore massimo $1{,}33\cdot10^{-10}$ mg equivalenti contro la soluzione analitica.
+\end{columns}
+\source{Benchmark M02--M04. La ricostruzione Hall 2024 usa una digitalizzazione delle curve simulate.}
+\end{frame}
+
+\begin{frame}{STEP 1 calibra le traiettorie durante il trattamento}
+\deckfigure{step1_weight.pdf}{.84}
+\source{STEP 1, Fig. 1B. Cerchi osservati e linee simulate. RMSE congiunto $\MZeroNineRMSE$ pp, MAE $0{,}267$ pp.}
+\end{frame}
+
+\begin{frame}{Il recupero simulato precede le medie osservate}
+\deckfigure{withdrawal_weight.pdf}{.78}
+\source{STEP 4, Fig. 2C. STEP 1 Extension, Fig. 1A. Le curve sono verifiche retrospettive senza rifit.}
+\end{frame}
+
+\begin{frame}{La nausea è il sintomo con il maggiore scarto in STEP 1}
+\deckfigure{adverse_events.pdf}{.74}
+\source{Tab. 3 dei due trial. Differenze grezze e IC 95\% puntuali. STEP 4 confronta prosecuzione e passaggio a placebo dopo il run-in.}
+\end{frame}
+
+\begin{frame}{Dopo il run-in, meno esordi GI con il passaggio a placebo}
+\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+STEP 4, periodo randomizzato & Prosecuzione & Passaggio a placebo\\\midrule
+Partecipanti con EA GI & 224/535 (41,9\%) & 70/268 (26,1\%)\\
+Partecipanti con nausea & 75/535 (14,0\%) & 13/268 (4,9\%)\\
+\bottomrule\end{tabular}
+\par\medskip
+\raggedright
+\begin{itemize}
+\item Il run-in seleziona chi arriva a 2,4 mg e lo assume a settimana 20.
+\item Gli esordi includono possibili recidive. La finestra usa il prodotto assegnato.
+\item I conteggi aggregano esposizione residua e follow-up più tardivo.
+\end{itemize}
+\source{STEP 4, Methods e Tab. 3. Wharton, sez. 3.6 e Fig. 2E--H.}
+\end{frame}
+
+\begin{frame}{Il peso continua a risalire dopo la caduta dell'esposizione}
+\deckfigure{withdrawal_timeline.pdf}{.74}
+\source{Il washout è approssimativo. Nell'Extension risalgono pressione, HbA1c e trigliceridi. Mancano conteggi sistematici degli EA.}
+\end{frame}
+
+\begin{frame}{Stabilità e identificabilità rispondono a domande diverse}
+\[
+H_F=\Delta L-C_F\log(F/F_0),\qquad
+\rho(D\Pi_{\rm rid})=\WeeklyRadius .
+\]
+\begin{itemize}
+\item Stabilità locale su una foglia di Forbes. La direzione trasversa è neutra.
+\item Peso aggregato: coseno $0{,}977$ fra sensibilità di soppressione e modulazione.
+\item Perturbare $k_0$ del 10\% in entrambi i bracci sposta l'ottimo di $P_{\rm ref}$ di circa 111 kcal/giorno.
+\item Una stessa prevalenza di nausea può derivare da coppie diverse di tassi di esordio e risoluzione.
+\end{itemize}
+\source{Analisi M08--M10. PD0/Emax originale è il riferimento congelato.}
+\end{frame}
+
+\begin{frame}{L'Extension quantifica lo scarto più grande}
+\centering
+\scenarioTable
+\par\medskip
+\raggedright
+\begin{itemize}
+\item Extension a metà recupero: 9,7 settimane simulate e circa 25,5 osservate per interpolazione.
+\item Il controfattuale con deficit mantenuto porta il recupero a 13,22 kg.
+\item Le 256 traiettorie Sobol descrivono scenari, con quantili M09 Extension 15,54--17,98 kg.
+\end{itemize}
+\source{Kg dal cambio di fase. STEP 4 Tab. 2 treatment policy. Extension Tab. S1, 197 differenze appaiate.}
+\end{frame}
+
+\begin{frame}{Conclusioni sui quattro obiettivi}
+\begin{enumerate}
+\item \textbf{Durante.} Il modello descrive le curve medie di calibrazione STEP 1.
+\item \textbf{Dopo.} Il washout avvia il recupero e il bilancio ne sostiene la dinamica lenta. L'Extension resta sovrastimata.
+\item \textbf{Sicurezza durante.} Gli eventi GI sono più frequenti e spesso compaiono nella titolazione. I tassi dinamici restano indeterminati.
+\item \textbf{Sicurezza dopo.} STEP 4 informa sul cambio di strategia. L'Extension documenta peso e biomarcatori, con rischio tardivo degli EA non quantificabile.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Fonti essenziali}
+\small
+\begin{tabular}{@{}ll@{}}
+Hall et al. 2011, bilancio energetico & \href{https://doi.org/10.1016/S0140-6736(11)60812-X}{10.1016/S0140-6736(11)60812-X}\\
+Hall 2024, feedback dell'appetito & \href{https://doi.org/10.1002/oby.24027}{10.1002/oby.24027}\\
+FDA, PK tipica & \href{https://www.fda.gov/media/166020/download?attachment=}{NDA 215256, sez. 4.1.1}\\
+Wilding et al. 2021, STEP 1 & \href{https://doi.org/10.1056/NEJMoa2032183}{10.1056/NEJMoa2032183}\\
+Rubino et al. 2021, STEP 4 & \href{https://doi.org/10.1001/jama.2021.3224}{10.1001/jama.2021.3224}\\
+Wilding et al. 2022, Extension & \href{https://doi.org/10.1111/dom.14725}{10.1111/dom.14725}\\
+Wharton et al. 2022, analisi GI & \href{https://doi.org/10.1111/dom.14551}{10.1111/dom.14551}
+\end{tabular}
+\end{frame}
+\end{document}

@@ -4,7 +4,14 @@ Progetto di Cibernetica Fisiologica (260II), Laurea Magistrale in Ingegneria Rob
 
 La domanda di ricerca è quanto del recupero ponderale dopo sospensione della semaglutide si possa spiegare con la perdita dell’esposizione farmacologica e il ripristino del feedback dell’appetito. La popolazione obiettivo comprende adulti con obesità senza diabete. L’analisi riguarda traiettorie medie di gruppo.
 
-## Consegna scientifica
+## Consegna scientifica M12
+
+- [Relazione finale A4](report/relazione_finale.pdf) · [Presentazione finale Beamer](presentation/esame_finale.pdf)
+- [Fonti, finestre di osservazione e riproduzione](docs/m12_evidence.md) · [Conteggi eventi avversi](data/processed/m12_adverse_events.csv) · [Differenze e intervalli](results/m12/adverse_events.json)
+
+M12 integra perdita e recupero ponderale con i risultati clinici di sicurezza durante il trattamento e dopo la sospensione. I contrasti di sicurezza sono specifici per studio e protocollo. I prodotti M12 si rigenerano con `python -m scripts.m12_analysis` e `python -m scripts.build_m12`.
+
+## Archivio della consegna M11
 
 - [Relazione](report/relazione.pdf) · [Sintesi A4](report/one-page.pdf) · [Schema vettoriale](docs/block_diagrams/schema_m11.pdf)
 - [Presentazione di esame](presentation/esame.pdf) · [Versione breve](presentation/esame-breve.pdf) · [Scaletta orale](presentation/discussione.md) · [Domande e risposte](presentation/domande.md)

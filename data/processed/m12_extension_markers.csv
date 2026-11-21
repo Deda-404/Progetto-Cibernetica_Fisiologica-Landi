@@ -1,0 +1,19 @@
+marker,unit,arm,week,n,mean,dispersion_kind,dispersion,doi,locator
+systolic_bp,mmHg,former_semaglutide,0,228,129,SD,14,10.1111/dom.14725,Table 2
+systolic_bp,mmHg,former_semaglutide,68,228,121,SD,14,10.1111/dom.14725,Table 2
+systolic_bp,mmHg,former_semaglutide,120,197,131,SD,15,10.1111/dom.14725,Table 2
+systolic_bp,mmHg,former_placebo,0,99,130,SD,15,10.1111/dom.14725,Table 2
+systolic_bp,mmHg,former_placebo,68,99,128,SD,13,10.1111/dom.14725,Table 2
+systolic_bp,mmHg,former_placebo,120,93,132,SD,15,10.1111/dom.14725,Table 2
+hba1c,percent,former_semaglutide,0,228,5.7,SD,0.3,10.1111/dom.14725,Table 2
+hba1c,percent,former_semaglutide,68,227,5.2,SD,0.3,10.1111/dom.14725,Table 2
+hba1c,percent,former_semaglutide,120,196,5.6,SD,0.3,10.1111/dom.14725,Table 2
+hba1c,percent,former_placebo,0,99,5.7,SD,0.3,10.1111/dom.14725,Table 2
+hba1c,percent,former_placebo,68,98,5.5,SD,0.4,10.1111/dom.14725,Table 2
+hba1c,percent,former_placebo,120,91,5.7,SD,0.5,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_semaglutide,0,227,131.1,CV_percent,46.5,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_semaglutide,68,228,95.7,CV_percent,50.1,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_semaglutide,120,194,122.4,CV_percent,57.3,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_placebo,0,97,132.7,CV_percent,53.7,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_placebo,68,99,119.4,CV_percent,51.9,10.1111/dom.14725,Table 2
+triglycerides,mg/dL,former_placebo,120,92,140.8,CV_percent,57.7,10.1111/dom.14725,Table 2

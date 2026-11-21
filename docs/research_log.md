@@ -145,3 +145,9 @@ Ricomponendo le componenti in una cartella separata si ottengono gli stessi SHA-
 ## 19 novembre 2026 · M11
 
 Base `e0a706b`, merge della PR #6. La consegna raccoglie risultati, equazioni e incertezze di M00–M10 in una relazione LaTeX, uno schema vettoriale, una sintesi A4 e due presentazioni. Il simulatore didattico richiama i riferimenti congelati e usa gli stessi moduli di simulazione. I confronti clinici sono circoscritti ai preset esatti. Il [manifest](delivery_manifest.md) raccoglie i file prodotti. L’[audit](final_audit.md) registra i criteri di accettazione, le verifiche e le differenze di riproducibilità.
+
+## 21 novembre 2026 · M12
+
+Base `e0bee7a`, merge della PR #7. La revisione analizza quattro esiti e preserva modello, calibrazione, dati e prodotti M00–M11. Per STEP 1 e STEP 4 si riportano differenze assolute e IC puntuali di Newcombe. La nausea in STEP 1 aumenta di 26,78 pp (IC 95% 22,69–30,61). Dopo il run-in STEP 4 il contrasto prosecuzione meno passaggio a placebo è +15,75 pp (8,83–22,22) per qualsiasi evento GI. Le finestre dei trial non separano l’esposizione residua dal rischio tardivo. L’Extension misura peso e biomarcatori senza sorveglianza sistematica degli EA.
+
+Verificati i tre hash congelati, `pip check`, 128 test alla base e 132 nel ramo M12. La rigenerazione separata riproduce i cinque grafici vettoriali, il JSON e i PDF nell’ambiente locale. [Fonti e riproduzione M12](m12_evidence.md) · [Relazione](../report/relazione_finale.pdf) · [Presentazione](../presentation/esame_finale.pdf)
