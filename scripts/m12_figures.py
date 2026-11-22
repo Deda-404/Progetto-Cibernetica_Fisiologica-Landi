@@ -11,7 +11,7 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 import numpy as np
 
-from cibernetica.scenarios import nominal_step_doses
+from cibernetica.scenarios import DAYS_PER_WEEK, STEP_4_RUN_IN_WEEKS, STEP_TREATMENT_WEEKS, nominal_step_doses
 from delivery.simulator import Simulation, preset, simulate
 from scripts.m12_analysis import COMMON, EVENT_LABELS, ROOT
 
@@ -54,7 +54,11 @@ def calibration_plot(destination: Path) -> None:
 def recovery_plot(cases: dict[str, Simulation], destination: Path) -> None:
     """Compare archived model protocols with matching observed weight visits."""
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.8), sharey=True, layout="constrained")
-    for axis, title, codes in zip(axes, ("STEP 4", "STEP 1 Extension"), (("S07-B", "S07-A"), ("S07-C",)), strict=True):
+    panels = (
+        ("STEP 4", ("S07-B", "S07-A"), STEP_4_RUN_IN_WEEKS),
+        ("STEP 1 Extension", ("S07-C",), STEP_TREATMENT_WEEKS),
+    )
+    for axis, (title, codes, phase_week) in zip(axes, panels, strict=True):
         for code in codes:
             result = cases[code]
             color = TEAL if code != "S07-A" else CLAY
@@ -63,11 +67,11 @@ def recovery_plot(cases: dict[str, Simulation], destination: Path) -> None:
             axis.scatter([int(row["week"]) for row in result.clinical],
                          [float(row["value"]) for row in result.clinical],
                          color=color, facecolors="white", s=18, zorder=3)
-        phase = 20 if title == "STEP 4" else 68
-        last = nominal_step_doses(phase)[-1].day / 7
-        axis.axvline(last, color=MUTED, linestyle=":", linewidth=1.25)
-        axis.axvline(phase, color=INK, linestyle="--", linewidth=1.1)
-        axis.set(title=title, xlabel="Settimane dall’inizio del protocollo", xlim=(0, 69 if phase == 20 else 121))
+        last_dose_week = nominal_step_doses(phase_week)[-1].day / DAYS_PER_WEEK
+        axis.axvline(last_dose_week, color=MUTED, linestyle=":", linewidth=1.25)
+        axis.axvline(phase_week, color=INK, linestyle="--", linewidth=1.1)
+        axis.set(title=title, xlabel="Settimane dall’inizio del protocollo",
+                 xlim=(0, cases[codes[0]].series["week"][-1] + 1))
         axis.legend(loc="lower left", fontsize=9, frameon=False)
     axes[0].set_ylabel("Variazione dal basale (%)")
     fig.legend(handles=[
@@ -115,18 +119,18 @@ def timeline_plot(extension: Simulation, destination: Path) -> None:
     """Relate nominal PK and weight to the extension's documented data collection."""
     fig, (pk, weight) = plt.subplots(2, 1, figsize=(9.0, 4.6), sharex=True, layout="constrained")
     week = extension.series["week"]
-    last_dose = nominal_step_doses(68)[-1].day / 7
+    last_dose = nominal_step_doses(STEP_TREATMENT_WEEKS)[-1].day / DAYS_PER_WEEK
     for axis in (pk, weight):
         axis.axvspan(62, last_dose, color=TEAL, alpha=0.08)
         axis.axvspan(last_dose, last_dose + 7, color=CLAY, alpha=0.11)
         axis.axvline(last_dose, color=CLAY, linestyle=":", linewidth=1.25)
-        axis.axvline(68, color=INK, linestyle="--", linewidth=1.05)
+        axis.axvline(STEP_TREATMENT_WEEKS, color=INK, linestyle="--", linewidth=1.05)
     pk.plot(week, extension.series["concentration_nmol_per_l"], color=TEAL, linewidth=1.8)
     pk.set(ylabel="C simulata (nmol/L)", xlim=(62, 121))
-    pk.text(0.01, 1.055, "Ultima dose nominale: sett. 67", transform=pk.transAxes, color=CLAY)
+    pk.text(0.01, 1.055, f"Ultima dose nominale: sett. {last_dose:g}", transform=pk.transAxes, color=CLAY)
     pk.text(0.99, 1.055, "Circa 5–7 settimane di esposizione residua", transform=pk.transAxes, ha="right")
     weight.plot(week, extension.series["weight_change_pct"], color=TEAL, linewidth=1.8)
-    rows = [row for row in extension.clinical if int(row["week"]) >= 68]
+    rows = [row for row in extension.clinical if int(row["week"]) >= STEP_TREATMENT_WEEKS]
     weight.scatter([int(row["week"]) for row in rows], [float(row["value"]) for row in rows],
                    facecolors="white", edgecolors=TEAL, zorder=3)
     weight.set(xlabel="Settimane dalla randomizzazione STEP 1", ylabel="Peso dal basale (%)")

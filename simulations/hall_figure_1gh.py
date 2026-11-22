@@ -14,8 +14,8 @@ from scipy.integrate import solve_ivp
 
 from cibernetica.appetite import AppetiteFeedback, InterventionRamp
 from cibernetica.hall_nonlinear import Diet, HallMetabolism
-from cibernetica.metabolism import KJ_PER_KCAL, LinearParameters
-from simulations.hall_appetite import alpha_from_density, reconstruct_baseline
+from cibernetica.metabolism import KJ_PER_KCAL, LinearParameters, alpha_from_density
+from simulations.hall_appetite import reconstruct_baseline
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402

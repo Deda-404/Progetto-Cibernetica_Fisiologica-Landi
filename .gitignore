@@ -7,12 +7,8 @@ build/
 dist/
 .coverage
 *.pdf
-!/report/relazione.pdf
 !/report/relazione_finale.pdf
-!/report/one-page.pdf
-!/presentation/esame.pdf
 !/presentation/esame_finale.pdf
-!/presentation/esame-breve.pdf
 !/docs/block_diagrams/schema_m11.pdf
 !/results/m12/figures/*.pdf
 data/raw/*

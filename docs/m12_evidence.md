@@ -40,4 +40,4 @@ python -m scripts.m12_analysis
 python -m scripts.build_m12
 ```
 
-`m12_analysis` scrive il JSON e cinque figure vettoriali in [results/m12](../results/m12/). Legge la calibrazione archiviata e riusa il simulatore M11 per le traiettorie M09. `build_m12` rigenera figure e tabelle in `build/m12` e compila i documenti con pdfLaTeX, BibTeX e i componenti della [guida M11](getting_started.md), più `titlesec` e `xurl` (in `texlive-latex-extra` su Debian/Ubuntu). I prodotti M11 restano disponibili.
+`m12_analysis` scrive il JSON e cinque figure vettoriali in `results/m12/`. Legge la calibrazione archiviata e riusa il simulatore per le traiettorie M09. `build_m12` rigenera figure e tabelle in `build/m12` e compila i documenti con pdfLaTeX e BibTeX. [Risultati](../results/m12/) · [Guida](getting_started.md)

@@ -1,5 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \input{presentation/theme.tex}
+\input{build/m12/values.tex}
 \graphicspath{{build/m12/figures/}{results/figures/}{docs/block_diagrams/}}
 \hypersetup{pdftitle={Modellazione dinamica degli effetti della semaglutide sul peso corporeo e analisi della sicurezza durante e dopo il trattamento},pdfauthor={Alessio De Dato}}
 \begin{document}
@@ -18,40 +19,39 @@
 \end{frame}
 
 \begin{frame}{Peso e sicurezza prima e dopo l'interruzione}
-\large Adulti senza diabete, semaglutide sottocutanea 2,4 mg.
+\large Che cosa spiega il recupero di peso quando si interrompono le dosi?
 \medskip
 \normalsize
 \begin{tabular}{@{}lll@{}}
 \toprule
  & Durante il trattamento & Dopo l'ultima dose\\\midrule
-Peso & 1. Perdita e plateau & 2. Recupero e washout\\
-Sicurezza & 3. Frequenza e andamento & 4. Persistenza, risoluzione, nuovi EA\\
+Peso & Perdita e plateau & Recupero e washout\\
+Sicurezza & Frequenza, durata e gravità & Persistenza, risoluzione, nuovi eventi\\
 \bottomrule
 \end{tabular}
 \medskip
 
-Le traiettorie di peso sono simulate. Gli eventi avversi (EA) sono analizzati dai conteggi e dalle finestre di osservazione.
+Adulti senza diabete nei trial STEP, semaglutide sottocutanea con mantenimento a 2,4 mg. Il peso è simulato e confrontato con le medie osservate. La sicurezza è descritta dai conteggi clinici.
 \end{frame}
 
-\begin{frame}{Hall collega composizione, energia e peso}
+\begin{frame}{Da Hall 2011 alla retroazione dell'appetito}
 \[
 EI-EE=\rho_F\dot F+\rho_L\Delta\dot L+\rho_G\dot G .
 \]
 \begin{itemize}
-\item Hall 2011 distingue tessuti, glicogeno, fluidi e termogenesi.
-\item Il ramo linearizzato verifica la risposta esponenziale a ingresso costante.
-\item Hall 2024 chiude l'anello con $\Delta EI=-P(t)-k(W-W_0)$.
-\item Il progetto sostituisce la rampa fenomenologica con un ingresso da esposizione.
+\item Il bilancio 2011 collega apporto e dispendio alle riserve. La forma lineare offre un controllo analitico.
+\item Hall 2024 chiude l'anello: la perdita di peso aumenta la spinta a mangiare.
+\item La rampa di Hall descrive il trattamento. Per seguire il washout, il progetto lega la soppressione alla concentrazione.
 \end{itemize}
 \source{Hall 2011, Webappendix eq. 1--15. Hall 2024, Methods e Tab. 1.}
 \end{frame}
 
-\begin{frame}{Dosi discrete e retroazione sull'apporto}
-\deckfigure{schema_m11.pdf}{.70}
+\begin{frame}{Dalle dosi all'apporto energetico}
+\deckfigure{schema_m11.pdf}{.59}
 \[
-EI=EI_0-D_{\rm sv}-P(C)-k(C)(W-W_0),\qquad
-k(C)=k_0[1-\eta e(C)] .
+EI=EI_0-D_{\rm sv}-P(C)-k(C)(W-W_0).
 \]
+\small Le dosi alimentano il deposito. La concentrazione centrale determina la soppressione $P(C)$. In PD0 il guadagno $k$ è fisso. In PD1 dipende da $C$.
 \end{frame}
 
 \begin{frame}{Verifica numerica e ricostruzione della letteratura}
@@ -69,14 +69,14 @@ RMSE peso $0{,}501$ pp. Scarto medio $+0{,}485$ pp.
 \medskip
 
 PK centrale\par
-Errore massimo $1{,}33\cdot10^{-10}$ mg equivalenti contro la soluzione analitica.
+L'integrazione coincide con la risposta analitica entro $1{,}33\cdot10^{-10}$ mg equivalenti.
 \end{columns}
 \source{Benchmark M02--M04. La ricostruzione Hall 2024 usa una digitalizzazione delle curve simulate.}
 \end{frame}
 
 \begin{frame}{STEP 1 calibra le traiettorie durante il trattamento}
-\deckfigure{step1_weight.pdf}{.84}
-\source{STEP 1, Fig. 1B. Cerchi osservati e linee simulate. RMSE congiunto $\MZeroNineRMSE$ pp, MAE $0{,}267$ pp.}
+\deckfigure{step1_weight.pdf}{.76}
+\source{STEP 1, Fig. 1B. Undici visite on-treatment per braccio, con pari peso nel fit. Cerchi osservati e linee simulate. RMSE congiunto $\MZeroNineRMSE$ pp.}
 \end{frame}
 
 \begin{frame}{Il recupero simulato precede le medie osservate}
@@ -84,9 +84,29 @@ Errore massimo $1{,}33\cdot10^{-10}$ mg equivalenti contro la soluzione analitic
 \source{STEP 4, Fig. 2C. STEP 1 Extension, Fig. 1A. Le curve sono verifiche retrospettive senza rifit.}
 \end{frame}
 
+\begin{frame}{Nell'Extension il modello sovrastima il recupero di 4,74 kg}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & Simulato (kg) & Clinica (kg) & RMSE ancorato (pp)\\
+\midrule
+STEP 4, prosecuzione & $\RegainFourA$ & $\ObservedFourA$ & $\AnchoredRMSEFourA$\\
+STEP 4, sospensione & $+\RegainFourB$ & $+\ObservedFourB$ & $\AnchoredRMSEFourB$\\
+STEP 1 Extension & $+\RegainExtension$ & $+\ObservedExtension$ & $\AnchoredRMSEExtension$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+\begin{itemize}
+\item In STEP 4 il sostegno sullo stile di vita prosegue. Nell'Extension termina con il trattamento.
+\item Mantenere il deficit efficace nella simulazione Extension riduce il recupero a 13,22 kg. L'apporto nel follow-up rimane ignoto.
+\end{itemize}
+\source{Kg dal cambio di fase. STEP 4 Tab. 2, treatment policy. Extension Tab. S1, 197 differenze appaiate.}
+\end{frame}
+
 \begin{frame}{La nausea è il sintomo con il maggiore scarto in STEP 1}
 \deckfigure{adverse_events.pdf}{.74}
-\source{Tab. 3 dei due trial. Differenze grezze e IC 95\% puntuali. STEP 4 confronta prosecuzione e passaggio a placebo dopo il run-in.}
+\source{STEP 1 Tab. 3, nausea 577/1306 contro 114/655 (IC in figura), e Fig. S8, durata mediana 8 e 6 giorni per episodio. STEP 4 Tab. 3, prosecuzione meno passaggio a placebo.}
 \end{frame}
 
 \begin{frame}{Dopo il run-in, meno esordi GI con il passaggio a placebo}
@@ -111,31 +131,14 @@ Partecipanti con nausea & 75/535 (14,0\%) & 13/268 (4,9\%)\\
 \source{Il washout è approssimativo. Nell'Extension risalgono pressione, HbA1c e trigliceridi. Mancano conteggi sistematici degli EA.}
 \end{frame}
 
-\begin{frame}{Stabilità e identificabilità rispondono a domande diverse}
-\[
-H_F=\Delta L-C_F\log(F/F_0),\qquad
-\rho(D\Pi_{\rm rid})=\WeeklyRadius .
-\]
+\begin{frame}{Che cosa si può inferire dalle medie di gruppo}
 \begin{itemize}
-\item Stabilità locale su una foglia di Forbes. La direzione trasversa è neutra.
-\item Peso aggregato: coseno $0{,}977$ fra sensibilità di soppressione e modulazione.
-\item Perturbare $k_0$ del 10\% in entrambi i bracci sposta l'ottimo di $P_{\rm ref}$ di circa 111 kcal/giorno.
-\item Una stessa prevalenza di nausea può derivare da coppie diverse di tassi di esordio e risoluzione.
+\item La verifica è retrospettiva. STEP 4 era già stato esaminato e l'Extension proviene dalla coorte STEP 1.
+\item Soppressione e modulazione dell'appetito producono effetti simili sul peso. Nel candidato PD1 il coseno fra le sensibilità è $0{,}977$.
+\item La stabilità calcolata è locale e riferita a perturbazioni che rispettano l'invariante della partizione corporea.
+\item La prevalenza di nausea può derivare da coppie diverse di tassi di esordio e risoluzione. Il modello ponderale non include uno stato per la nausea.
 \end{itemize}
-\source{Analisi M08--M10. PD0/Emax originale è il riferimento congelato.}
-\end{frame}
-
-\begin{frame}{L'Extension quantifica lo scarto più grande}
-\centering
-\scenarioTable
-\par\medskip
-\raggedright
-\begin{itemize}
-\item Extension a metà recupero: 9,7 settimane simulate e circa 25,5 osservate per interpolazione.
-\item Il controfattuale con deficit mantenuto porta il recupero a 13,22 kg.
-\item Le 256 traiettorie Sobol descrivono scenari, con quantili M09 Extension 15,54--17,98 kg.
-\end{itemize}
-\source{Kg dal cambio di fase. STEP 4 Tab. 2 treatment policy. Extension Tab. S1, 197 differenze appaiate.}
+\source{Analisi di identificabilità e stabilità M10. PD0/Emax con partizione originale è il riferimento M09.}
 \end{frame}
 
 \begin{frame}{Conclusioni sui quattro obiettivi}

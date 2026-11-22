@@ -144,7 +144,7 @@ Ricomponendo le componenti in una cartella separata si ottengono gli stessi SHA-
 
 ## 19 novembre 2026 · M11
 
-Base `e0a706b`, merge della PR #6. La consegna raccoglie risultati, equazioni e incertezze di M00–M10 in una relazione LaTeX, uno schema vettoriale, una sintesi A4 e due presentazioni. Il simulatore didattico richiama i riferimenti congelati e usa gli stessi moduli di simulazione. I confronti clinici sono circoscritti ai preset esatti. Il [manifest](delivery_manifest.md) raccoglie i file prodotti. L’[audit](final_audit.md) registra i criteri di accettazione, le verifiche e le differenze di riproducibilità.
+Base `e0a706b`, merge della PR #6. La consegna raccoglie risultati, equazioni e incertezze di M00–M10 in una relazione LaTeX, uno schema vettoriale, una sintesi A4 e due presentazioni. Il simulatore didattico richiama i riferimenti congelati e usa gli stessi moduli di simulazione. I confronti clinici sono circoscritti ai preset esatti. [Manifest storico](https://github.com/Deda-404/Progetto-Cibernetica_Fisiologica-Landi/blob/14df8b1/docs/delivery_manifest.md) · [Audit M11](audit_m11.md)
 
 ## 21 novembre 2026 · M12
 
