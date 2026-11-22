@@ -11,7 +11,6 @@ from scipy.integrate import solve_ivp
 from cibernetica.appetite import AppetiteFeedback, InterventionRamp
 from cibernetica.hall_nonlinear import Diet, HallMetabolism
 from cibernetica.metabolism import LinearParameters
-from cibernetica.metabolism import alpha_from_density as alpha_from_density
 from cibernetica.scenarios import HALL_2024_PAL, STEP_1_BASELINE_WEIGHT_KG
 
 matplotlib.use("Agg")

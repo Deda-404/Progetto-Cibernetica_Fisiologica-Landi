@@ -20,7 +20,7 @@
 
 ## Documenti forniti
 
-La scaletta e l’indice di due pagine hanno guidato [proposta](project_proposal.md), [roadmap](../ROADMAP.md) e [indice della relazione](report_outline.md). I quattro PDF di Hall sono accessibili. Il PDF del seminario di novembre 2026 è cifrato e richiede una password per la consultazione.
+La scaletta e l’indice di due pagine hanno guidato la proposta e la pianificazione. I quattro PDF di Hall sono accessibili. Il PDF del seminario di novembre 2026 è cifrato e richiede una password per la consultazione. [Proposta](project_proposal.md) · [Roadmap](roadmap.md) · [Indice preliminare](https://github.com/Deda-404/Progetto-Cibernetica_Fisiologica-Landi/blob/06033c0/docs/report_outline.md)
 
 ## Estrazione e confronto
 

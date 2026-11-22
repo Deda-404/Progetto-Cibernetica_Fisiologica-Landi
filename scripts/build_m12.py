@@ -1,6 +1,7 @@
 """Build the M12 clinical figures, report and Beamer presentation."""
 
 import argparse
+import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,6 +13,45 @@ from scripts.m12_figures import make_figures
 
 BUILD = ROOT / "build/m12"
 SOURCES = (Path("report/relazione_finale.tex"), Path("presentation/esame_finale.tex"))
+
+
+def write_values(destination: Path) -> None:
+    """Render the publication macros from the archived results."""
+    metrics = ROOT / "results/metrics"
+    pk, calibration, validation, system = (
+        json.loads((metrics / f"{name}.json").read_text(encoding="utf-8"))
+        for name in ("semaglutide_pk", "calibration", "clinical_validation", "system_analysis")
+    )
+    selected = calibration["selected"]
+    parameters = selected["parameters"]
+    fit = calibration["candidates"][selected["partition"]][selected["candidate"]]["metrics"]
+    dynamics = system["dynamics"]["M09"]
+    values = {
+        "PKHalf": (pk["single_dose_theory"]["elimination_half_life_days"], 2),
+        "MZeroNineRMSE": (fit["rmse_pp"], 3),
+        "MZeroNineDeficit": (parameters["deficit"], 2),
+        "MZeroNineSuppression": (parameters["suppression"], 0),
+        "MetabolicTau": (dynamics["withdrawal"]["Extension"]["summary"]["terminal_reduced_tau_days"], 1),
+        "WeeklyRadius": (dynamics["periodic"]["reduced_monodromy"]["spectral_radius"], 5),
+    }
+    benchmark = validation["benchmark"][validation["selected_key"]]
+    for scenario, suffix in (("S07-A", "FourA"), ("S07-B", "FourB"), ("S07-C", "Extension")):
+        series = benchmark[scenario]
+        comparison = series["comparison"]
+        endpoint = next(
+            row for row in comparison["published_endpoints"]
+            if row["unit"] == "kg" and row["week"] == comparison["end_week"]
+            and row["reference_week"] == comparison["anchor_week"] and row["series"] != "trial_product"
+        )
+        values[f"Regain{suffix}"] = (series["model_recovery"]["signed_weight_change_kg"], 2)
+        values[f"Observed{suffix}"] = (endpoint["observed"], 2)
+        values[f"AnchoredRMSE{suffix}"] = (comparison["change_since_anchor_in_pp_of_baseline"]["rmse_pp"], 2)
+
+    macros = []
+    for key, (value, digits) in values.items():
+        number = f"{value:.{digits}f}".replace(".", "{,}")
+        macros.append(rf"\newcommand{{\{key}}}{{{number}}}")
+    destination.write_text("\n".join(macros) + "\n", encoding="ascii")
 
 
 def risk_table(events: dict, study: str, destination: Path) -> None:
@@ -47,12 +87,8 @@ def build(destination: Path) -> None:
         risk_table(events, study, BUILD / f"{name}_events.tex")
     marker_table(BUILD / "extension_markers.tex")
     make_figures(events, BUILD / "figures")
-    # Reuse M11's archived benchmark macros without changing its tracked artifacts.
-    from scripts import build_delivery
-
-    build_delivery.BUILD.mkdir(parents=True, exist_ok=True)
-    build_delivery.write_values()
-    epoch = datetime(2026, 11, 21, tzinfo=timezone.utc).timestamp()
+    write_values(BUILD / "values.tex")
+    epoch = datetime(2026, 11, 22, tzinfo=timezone.utc).timestamp()
     env = dict(os.environ, SOURCE_DATE_EPOCH=str(int(epoch)), FORCE_SOURCE_DATE="1")
     for source in SOURCES:
         command = ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", "-file-line-error",
