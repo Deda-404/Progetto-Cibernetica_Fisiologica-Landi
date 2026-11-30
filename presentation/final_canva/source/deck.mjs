@@ -8,6 +8,7 @@ const work = "build/final-canva";
 const output = "presentation/final_canva";
 const W = 1280;
 const H = 720;
+const scaleFactor = process.argv.includes("--canva-uhd") ? 2 : 1;
 const left = 65;
 const right = 1215;
 const width = right - left;
@@ -32,23 +33,24 @@ if (process.argv.includes("--equations")) {
 }
 
 const markers = JSON.parse(await fs.readFile(path.join(work,"markers.json"),"utf8"));
-const pres = Presentation.create({slideSize:{width:W,height:H}});
+const pres = Presentation.create({slideSize:{width:W*scaleFactor,height:H*scaleFactor}});
 const noLine = {fill:"none",width:0};
 const formatNumber = (i) => String(i).padStart(2,"0");
+const frame = (x,y,w,h) => ({left:x*scaleFactor, top:y*scaleFactor, width:w*scaleFactor, height:h*scaleFactor});
 
 function block(slide, x, y, w, h, fill=color.paper, name="") {
   return slide.shapes.add({
-    name, geometry:"rect", position:{left:x,top:y,width:w,height:h}, fill, line:noLine,
+    name, geometry:"rect", position:frame(x,y,w,h), fill, line:noLine,
   });
 }
 
 function txt(slide, value, x, y, w, h, opt={}) {
   const shape = slide.shapes.add({
-    name:opt.name ?? "", geometry:"textbox", position:{left:x,top:y,width:w,height:h}, fill:"none", line:noLine,
+    name:opt.name ?? "", geometry:"textbox", position:frame(x,y,w,h), fill:"none", line:noLine,
   });
   shape.text = value;
   shape.text.style = {
-    typeface:"Arial", fontSize:opt.size ?? 24, color:opt.color ?? color.ink,
+    typeface:"Arial", fontSize:(opt.size ?? 24)*scaleFactor, color:opt.color ?? color.ink,
     bold:opt.bold ?? false, alignment:opt.align ?? "left", verticalAlignment:opt.valign ?? "middle",
     insets:0, wrap:opt.wrap ?? "square", autoFit:"none",
   };
@@ -57,7 +59,7 @@ function txt(slide, value, x, y, w, h, opt={}) {
 
 function arrow(slide, x, y, w, h, direction="right", name="") {
   slide.shapes.add({
-    name, geometry:`${direction}Arrow`, position:{left:x,top:y,width:w,height:h},
+    name, geometry:`${direction}Arrow`, position:frame(x,y,w,h),
     fill:color.blue, line:noLine,
   });
 }
@@ -74,7 +76,7 @@ async function picture(slide, stem, x, y, w, h, align="center") {
   const height = size.height * scale;
   slide.images.add({
     blob:new Uint8Array(buf), contentType:"image/png", alt:stem, fit:"contain",
-    position:{left:x+(align==="left"?0:(w-width)/2),top:y+(h-height)/2,width,height},
+    position:frame(x+(align==="left"?0:(w-width)/2),y+(h-height)/2,width,height),
   });
 }
 
@@ -95,18 +97,18 @@ function table(slide, headers, rows, x, y, w, rowH, fontSize, colWeights) {
   const weights = colWeights ?? (columns===2?[1.38,1]:[1.55,...Array(columns-1).fill(1)]);
   const total = weights.reduce((a,b)=>a+b,0);
   const item = slide.tables.add({
-    rows:values.length, columns, left:x, top:y, width:w, height:values.length*rowH, values,
-    columnWidths:weights.map((v)=>w*v/total),
+    rows:values.length, columns, ...frame(x,y,w,values.length*rowH), values,
+    columnWidths:weights.map((v)=>w*v/total*scaleFactor),
   });
   item.styleOptions = {headerRow:false,bandedRows:false};
-  item.borders.assign({style:"solid",fill:color.line,width:0.65});
+  item.borders.assign({style:"solid",fill:color.line,width:0.65*scaleFactor});
   values.forEach((row, ri) => {
-    item.rows[ri].height = rowH;
+    item.rows[ri].height = rowH*scaleFactor;
     row.forEach((_, ci) => {
       const cell = item.getCell(ri,ci);
       cell.fill = ri === 0 ? color.frost : (ri%2 ? color.white : color.paper);
       cell.text.style = {
-        typeface:"Arial",fontSize:ri===0?fontSize-1:fontSize,color:ri===0?color.navy:color.ink,
+        typeface:"Arial",fontSize:(ri===0?fontSize-1:fontSize)*scaleFactor,color:ri===0?color.navy:color.ink,
         bold:ri===0||ci===0,alignment:ci===0?"left":"center",verticalAlignment:"middle",
       };
     });
@@ -257,7 +259,7 @@ async function body(slide,spec,i) {
     }
     case "chart": {
       const isWideTable=spec.headers?.length===5;
-      const chartW=n===13?568:isWideTable?552:665;
+      const chartW=n===13?568:n===15?648:isWideTable?552:665;
       const sidebar=left+chartW+24;
       const sw=right-sidebar;
       await picture(slide,spec.assets[0],left,179,chartW,445);
@@ -271,7 +273,8 @@ async function body(slide,spec,i) {
         const weights=n===26?[1.85,1,1,1]:isWideTable?[1.65,1,1,1,1]:undefined;
         table(slide,spec.headers,rows,sidebar+18,y,sw-18,isWideTable?62:66,isWideTable?16:n===26?17:19,weights);
       } else {
-        rowList(slide,rows,sidebar+18,y,sw-18,rows.length===3?83:76,true);
+        const placed = n===15 ? rows.map(([label,value],j)=>[label,j===2?value.replace(" · "," ·\n"):value]) : rows;
+        rowList(slide,placed,sidebar+18,y,sw-18,rows.length===3?83:76,true);
       }
       if(n===20 || n===21){
         txt(slide,"Puntinato  ultima dose nominale\nTratteggio  prima dose omessa",sidebar+19,500,sw-20,68,{size:17,color:color.muted});
@@ -323,7 +326,7 @@ for(const [i,spec] of slides.entries()){
 }
 
 const pptx=await PresentationFile.exportPptx(pres);
-await pptx.save(path.join(work,"draft.pptx"));
+await pptx.save(path.join(work,scaleFactor===2?"canva_uhd.pptx":"draft.pptx"));
 await fs.writeFile(path.join(work,"editorial.json"), JSON.stringify({
   slides:slides.map((s,i)=>({...s, note:notes(s,i), equations:equationEntries(s,i)})), questions,bibliography,
 },null,2));

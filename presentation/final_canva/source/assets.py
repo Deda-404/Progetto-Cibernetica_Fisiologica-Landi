@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
@@ -69,7 +70,9 @@ def archive_pdf(name: str) -> None:
 def save(figure: Figure, stem: str, *, transparent: bool = False) -> None:
     """Export the slide image and vector source at fixed settings."""
     figure.savefig(DEST / f"{stem}.png", dpi=260, transparent=transparent, bbox_inches="tight", pad_inches=0.09)
-    figure.savefig(DEST / f"{stem}.svg", transparent=transparent, bbox_inches="tight", pad_inches=0.09, metadata={"Date": None})
+    vector = DEST / f"{stem}.svg"
+    figure.savefig(vector, transparent=transparent, bbox_inches="tight", pad_inches=0.09, metadata={"Date": None})
+    vector.write_bytes(re.sub(rb"[ \t]+(?=\r?$)", b"", vector.read_bytes(), flags=re.MULTILINE))
     plt.close(figure)
 
 
@@ -163,6 +166,49 @@ def plot_candidates() -> None:
     save(fig,"model_candidates")
 
 
+def plot_system_diagnostics() -> None:
+    """Display readable panels using the archived M10 diagnostics without recomputation."""
+    system = json.loads((RESULTS/"metrics/system_analysis.json").read_text(encoding="utf-8"))
+    palette = (BLUE, RUST, GRAY)
+    local = system["local"]["M09"]["Extension"]
+    fig, ax = plt.subplots(figsize=(5.15,3.5),layout="constrained")
+    for (coordinate, label), color in zip(
+        (("suppression","Soppressione"), ("deficit","Deficit efficace"), ("baseline_gain","Guadagno basale")),
+        palette, strict=True,
+    ):
+        ax.plot(np.asarray(local["days"])/7,local["coordinates"][coordinate]["fine_weekly"]["regain_kg"],
+                label=label,color=color)
+    ax.axhline(0,color=GRAY,linewidth=0.75)
+    ax.set(xlabel="Settimane dalla sospensione",ylabel="Derivata del recupero\n(kg per unità di scala)")
+    ax.set_ylim(top=19)
+    ax.legend(frameon=False,fontsize=9,loc="upper left")
+    save(fig,"sensitivity_detail")
+
+    extended = system["identifiability"]["extended_directions"]
+    fig, ax = plt.subplots(figsize=(5.15,3.5),layout="constrained")
+    for partition, label, color in (("original","Originale",BLUE),("modified","Modificata",RUST)):
+        values = extended[partition]["singular_values"]
+        ax.semilogy(range(1,len(values)+1),values,"o-",label=label,color=color)
+    ax.set(xlabel="Indice del valore singolare",ylabel="Sensibilità scalata (pp)",xticks=range(1,6))
+    ax.legend(frameon=False,fontsize=9)
+    save(fig,"identifiability_detail")
+
+    fig, ax = plt.subplots(figsize=(5.15,3.5),layout="constrained")
+    extension = system["uncertainty"]["M09"]["protocols"]["Extension"]
+    weeks = np.asarray(extension["days"])/7
+    envelope = extension["envelopes"]["regain_kg"]
+    ax.fill_between(weeks,envelope["q05"],envelope["q95"],color=PALE,alpha=.30,label="Quantili 5–95")
+    ax.plot(weeks,envelope["median"],color=BLUE,label="Mediana M09")
+    clinical = json.loads((RESULTS/"metrics/clinical_validation.json").read_text(encoding="utf-8"))
+    comparison = clinical["benchmark"][clinical["selected_key"]]["S07-C"]["comparison"]
+    endpoint = next(row for row in comparison["published_endpoints"] if row["series"]=="observed_phase_change" and row["unit"]=="kg")
+    ax.scatter([endpoint["week"]-endpoint["reference_week"]],[endpoint["observed"]],
+               marker="D",color=RUST,zorder=4,label="Osservato appaiato")
+    ax.set(xlabel="Settimane dalla sospensione",ylabel="Recupero di peso (kg)")
+    ax.legend(frameon=False,fontsize=9,loc="lower right")
+    save(fig,"uncertainty_detail")
+
+
 def plot_equations() -> None:
     """Typeset the vetted equations as vector and transparent raster resources."""
     equations = json.loads((WORK/"equations.json").read_text(encoding="utf-8"))
@@ -183,11 +229,8 @@ def main() -> None:
     for name in ("hall_lancet", "hall_figure_1gh", "hall_linear", "semaglutide_pk"):
         archive_png(name, name)
     panels = {
-        "integrated_detail": ("integrated_pkpd", (0, 0.505, 1, 1)),
-        "periodic_stability": ("periodic_stability", (0, 0.06, 1, 0.51)),
-        "sensitivity_detail": ("sensitivity", (0.704, 0.065, 1, 1)),
-        "identifiability_detail": ("identifiability", (0.665, 0.48, 1, 1)),
-        "uncertainty_detail": ("uncertainty", (0, 0.49, 0.343, 0.99)),
+        "integrated_detail": ("integrated_pkpd", (0, 0.497, 1, 1)),
+        "periodic_stability": ("periodic_stability", (0, 0, 1, 0.51)),
     }
     for target, (source, crop) in panels.items():
         archive_png(target, source, crop)
@@ -200,6 +243,7 @@ def main() -> None:
     plot_events("STEP 4", "step4_events")
     plot_pd()
     plot_candidates()
+    plot_system_diagnostics()
     plot_equations()
     markers = rows(PROCESSED/"m12_extension_markers.csv")
     names = {"systolic_bp":"Sistolica [mmHg]", "hba1c":"HbA1c [%]", "triglycerides":"Trigliceridi [mg/dL]"}

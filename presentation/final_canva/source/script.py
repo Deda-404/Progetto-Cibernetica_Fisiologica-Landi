@@ -195,7 +195,7 @@ def write_manifest() -> None:
         lines.extend([f"- Nota di interpretazione. {slide['detail']}", ""])
     lines += [
         "## Derivazione grafica", "",
-        "- Hall, titolazione PK, pannelli del sistema integrato e diagnostiche M10 riprendono i raster di `results/figures`. I pannelli selezionati conservano assi e legende.",
+        "- Hall, titolazione PK, pannelli del sistema integrato e stabilità periodica riprendono i raster di `results/figures`. Le tre diagnostiche M10 usano direttamente le serie nel JSON archiviato. Il diamante nel grafico d’incertezza indica l’endpoint clinico appaiato dell’Extension riportato in Tab. S1.",
         "- La calibrazione, le durate e la sequenza washout/peso derivano dai PDF M12. I grafici per STEP 4 ed Extension riproducono il simulatore archiviato senza rifit e sovrappongono i marcatori digitalizzati.",
         "- I residui provengono da `clinical_validation_residuals.csv`. Le frequenze derivano da persone con almeno un evento divise per persone del braccio. Le mediane GI provengono dalla Fig. S8 STEP 1.",
         "- I biomarcatori mantengono unità e natura delle medie. I denominatori e le dispersioni rimangono in `m12_extension_markers.csv`.",
