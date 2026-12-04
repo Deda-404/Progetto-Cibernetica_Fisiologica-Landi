@@ -18,6 +18,8 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 | M11 · consegna scientifica | Relazione, schema, sintesi A4, presentazioni e simulatore Streamlit. [Manifest storico](https://github.com/Deda-404/Progetto-Cibernetica_Fisiologica-Landi/blob/14df8b1/docs/delivery_manifest.md) | [Audit M11](audit_m11.md), controllo dei PDF, test e riproduzione in ambiente separato. | Interfaccia didattica su scenari medi. I limiti di M07–M10 restano pertinenti. |
 | M12 · revisione scientifica | [Relazione finale](../report/relazione_finale.pdf), [presentazione finale](../presentation/esame_finale.pdf), grafici e contrasti di sicurezza dei trial STEP. | [Registro delle fonti e riproduzione](m12_evidence.md). Verifica di conteggi, finestre, IC e continuità dei benchmark M00–M11. | Il rischio di EA tardivi resta non quantificabile. La nausea resta un’analisi osservazionale. |
 
+**M13 · verifica preliminare della dinamica post-sospensione.** Il confronto tra washout M09 e azzeramento controfattuale della PD è sospeso prima delle simulazioni. Alle settimane 24 e 28 di STEP 4 la definizione della variazione osservata in kg richiede una fonte che documenti il calcolo sui partecipanti di ciascuna visita. [Esame delle fonti e decisione aperta](research_log.md#m13--verifica-preliminare-del-4-dicembre-2026)
+
 ## Scenari
 
 | ID | Ingresso o confronto | Stato |
