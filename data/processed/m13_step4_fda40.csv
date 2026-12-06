@@ -1,0 +1,17 @@
+arm,week,reference_week,n,x_px,y_px,observed_pct,reading_uncertainty_pp
+switched_to_placebo,20,20,268,262,434.5,0.00,0
+switched_to_placebo,24,20,267,296,424.5,0.58,0.25
+switched_to_placebo,28,20,265,329,407,1.59,0.25
+switched_to_placebo,36,20,258,395,387,2.75,0.25
+switched_to_placebo,44,20,260,461,370,3.74,0.25
+switched_to_placebo,52,20,254,527,359,4.38,0.25
+switched_to_placebo,60,20,246,593,344,5.25,0.25
+switched_to_placebo,68,20,250,659,322.5,6.49,0.25
+continued_semaglutide,20,20,535,260,434.5,0.00,0
+continued_semaglutide,24,20,527,294,462,-1.59,0.25
+continued_semaglutide,28,20,531,327,487,-3.04,0.25
+continued_semaglutide,36,20,525,393,525,-5.25,0.25
+continued_semaglutide,44,20,523,460,551,-6.75,0.25
+continued_semaglutide,52,20,521,525,567.5,-7.71,0.25
+continued_semaglutide,60,20,516,591,576,-8.20,0.25
+continued_semaglutide,68,20,520,657,576,-8.20,0.25

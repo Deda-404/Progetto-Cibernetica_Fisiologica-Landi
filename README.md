@@ -27,6 +27,8 @@ La risposta analitica controlla l’integrazione del bilancio lineare e della fa
 
 ## Risultati principali
 
+**M13 · Recupero precoce dopo il passaggio a placebo.** Alle settimane 24 e 28 di STEP 4, rispetto al peso alla settimana 20, l’RMSE è 1,132 punti percentuali con washout e 2,309 con azzeramento immediato dell’effetto. Entrambi sovrastimano il recupero. Il confronto retrospettivo usa i parametri congelati M09. [Rapporto e abstract](docs/technical_report_m13.md) · [Dati e grafici](results/m13/)
+
 | Obiettivo | Risultato |
 | --- | --- |
 | Perdita ponderale | RMSE di calibrazione STEP 1 pari a 0,356 pp nei due bracci. A settimana 68, −16,33% simulato contro −16,9% osservato *on-treatment* nel braccio semaglutide (Fig. 1B). |
@@ -48,6 +50,7 @@ Con Python 3.12 o 3.13, dalla radice del repository e con un ambiente virtuale a
 python -m pip install -r requirements-app.txt
 python -m pip check
 python -m pytest
+python -m validation.m13 --output build/m13-replay
 python -m scripts.m12_analysis
 python -m scripts.build_m12
 ~~~
