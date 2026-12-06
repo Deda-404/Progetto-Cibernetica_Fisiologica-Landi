@@ -1,5 +1,7 @@
 # Registro dei parametri
 
+**M13.** La [configurazione nominale](../results/m13/metrics.json) riprende PD0/Emax e la partizione originale di M09, con soppressione stimata al limite di 1600 kcal/giorno. B disattiva l’effetto alla prima dose omessa senza modificare la PK. Le perturbazioni di PK, PD e peso iniziale sono [scenari illustrativi prestabiliti](research_log.md#emendamento-autorizzato-e-protocollo-congelato-prima-delle-simulazioni). Nessun parametro aggiuntivo è stato stimato.
+
 Fonti e DOI nel [registro bibliografico](scientific_references.md). I valori sono pubblicati o derivati, salvo indicazione esplicita di scelta illustrativa.
 
 | Simbolo | Valore, unità | Provenienza e applicazione |
