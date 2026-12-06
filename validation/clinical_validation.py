@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 
+from cibernetica.model import IntegratedModel
 from cibernetica.scenarios import DAYS_PER_WEEK, STEP_4_RUN_IN_WEEKS, STEP_TREATMENT_WEEKS
 from identification.config import Parameters, Partition
 from identification.objective import ROOT, FloatArray, error_metrics, write_json
@@ -42,6 +43,12 @@ CALIBRATION = ROOT / "results" / "metrics" / "calibration.json"
 Trace = tuple[FloatArray, FloatArray]
 
 
+def remove_pd_immediately(model: IntegratedModel) -> IntegratedModel:
+    """Disable pharmacological intake and gain effects while preserving PK and metabolism."""
+    return replace(model, pd=replace(model.pd, suppression_at_reference_kcal_per_day=0,
+                                     gain_reduction_at_reference_kcal_per_kg_day=0))
+
+
 def forecast_protocols(
     parameters: Parameters, partition: Partition, *, counterfactual: bool = False,
 ) -> tuple[dict[str, Trace], dict[str, dict], dict[str, dict]]:
@@ -66,11 +73,9 @@ def forecast_protocols(
                     after_model.pd, baseline_gain_kcal_per_kg_day=float(before.gain_kcal_per_kg_day[-1]),
                     gain_reduction_at_reference_kcal_per_kg_day=0,
                 )
-                instant = replace(after_model.pd, suppression_at_reference_kcal_per_day=0,
-                                  gain_reduction_at_reference_kcal_per_kg_day=0)
                 hypothetical[label] = {}
-                for name, alternative in (("hold_gain_at_withdrawal", hold_gain), ("remove_pd_immediately", instant)):
-                    modified = replace(after_model, pd=alternative)
+                for name, modified in (("hold_gain_at_withdrawal", replace(after_model, pd=hold_gain)),
+                                       ("remove_pd_immediately", remove_pd_immediately(after_model))):
                     hypothetical[label][name] = phase_summary(follow_up(modified, before, follow_weeks), modified)
                 if label == "S07-C":
                     hypothetical[label]["maintain_lifestyle"] = phase_summary(

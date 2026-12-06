@@ -54,13 +54,15 @@ def treatment_model(
     )
 
 
-def run_in(model: IntegratedModel, weeks: int) -> IntegratedTrajectory:
+def run_in(model: IntegratedModel, weeks: int, *, rtol: float = 1e-9, atol: float = 1e-11) -> IntegratedTrajectory:
     """Integrate the nominal treatment period up to its phase boundary."""
-    return simulate_integrated(model, np.arange(weeks * DAYS_PER_WEEK + 1), nominal_step_doses(weeks))
+    return simulate_integrated(model, np.arange(weeks * DAYS_PER_WEEK + 1), nominal_step_doses(weeks),
+                               rtol=rtol, atol=atol)
 
 
 def follow_up(
     model: IntegratedModel, before: IntegratedTrajectory, weeks: int, *, continue_drug: bool = False,
+    rtol: float = 1e-9, atol: float = 1e-11,
 ) -> IntegratedTrajectory:
     """Switch phase inputs while retaining every PK and metabolic state."""
     doses = [
@@ -68,6 +70,7 @@ def follow_up(
     ] if continue_drug else []
     return simulate_integrated(
         model, np.arange(weeks * DAYS_PER_WEEK + 1), doses, initial_state=before.states[:, -1],
+        rtol=rtol, atol=atol,
     )
 
 
