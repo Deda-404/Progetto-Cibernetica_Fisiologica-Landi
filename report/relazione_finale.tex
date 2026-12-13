@@ -12,7 +12,7 @@
 \definecolor{teal}{HTML}{126A68}
 \titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries\raggedright\color{ink}}{\thechapter}{.65em}{}
 \titlespacing*{\chapter}{0pt}{-9pt}{20pt}
-\hypersetup{pdftitle={Modellazione dinamica degli effetti della semaglutide sul peso corporeo e analisi della sicurezza durante e dopo il trattamento},pdfauthor={Alessio De Dato}}
+\hypersetup{pdftitle={Modellazione e controllo della dinamica ponderale durante e dopo il trattamento con semaglutide},pdfauthor={Alessio De Dato}}
 \graphicspath{{build/m12/figures/}{results/figures/}{docs/block_diagrams/}}
 \input{build/m12/values.tex}
 \newcommand{\sv}{\mathrm{sv}}
@@ -23,7 +23,7 @@
 Evento & #1 & #2 & $\Delta$ (pp) & IC 95\% (pp)\\\midrule}
 \raggedbottom
 \begin{document}
-\begin{titlepage}
+\hypersetup{pageanchor=false}\begin{titlepage}
 \color{ink}
 {\Large Università di Pisa\par}
 \vspace{.4em}
@@ -31,25 +31,31 @@ Laurea Magistrale in Ingegneria Robotica e dell'Automazione\par
 Cibernetica Fisiologica \textbullet{} 260II \textbullet{} 6 CFU\par
 \vfill
 \noindent\rule{\linewidth}{.7pt}\par\medskip
-{\huge\bfseries\raggedright Modellazione dinamica degli effetti\\
-della semaglutide sul peso corporeo\\
-e analisi della sicurezza durante\\
-e dopo il trattamento\par}
+{\huge\bfseries\raggedright Modellazione e controllo della dinamica ponderale durante e dopo il trattamento con semaglutide\par}
+\medskip
+{\LARGE Un approccio integrato PK/PD--Hall\par}
 \vfill
 \noindent\begin{tabular}{@{}ll@{}}
 Studente & Alessio De Dato\\
 Docenti di riferimento & Prof. Alberto Landi e Prof. Paolo Piaggi\\
-Revisione & 22 novembre 2026
+Revisione & 13 dicembre 2026
 \end{tabular}
-\end{titlepage}
+\end{titlepage}\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\input{report/exam/00.tex}
 \setcounter{tocdepth}{1}
 \tableofcontents
-\input{report/m12/01_introduzione.tex}
-\input{report/m12/02_fondamenti.tex}
-\input{report/m12/03_modello.tex}
-\input{report/m12/04_metodi.tex}
-\input{report/m12/05_risultati.tex}
-\input{report/m12/06_conclusioni.tex}
+\clearpage\pagenumbering{arabic}
+\input{report/exam/01.tex}
+\input{report/exam/02.tex}
+\input{report/exam/03.tex}
+\input{report/exam/04.tex}
+\input{report/exam/05.tex}
+\input{report/exam/06.tex}
+\input{report/exam/07.tex}
+\input{report/exam/08.tex}
+\input{report/exam/09.tex}
+\input{report/exam/10.tex}
 \bibliographystyle{plainnat}
 \bibliography{report/references,report/references_m12}
 \end{document}

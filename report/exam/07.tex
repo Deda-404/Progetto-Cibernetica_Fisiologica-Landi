@@ -1,0 +1,44 @@
+\chapter{Progettazione del controllo}
+\section{Un secondo anello sul sistema ibrido}
+Il richiamo fisiologico usa $W_0$ e resta attivo in ogni esperimento. L'anello esterno valuta il recupero rispetto a $W_s$, peso simulato alla fine del periodo iniziale. Si legge $x_j$ immediatamente prima dell'evento settimanale. Con scala $D_*$ del mantenimento STEP~4 \citep[Methods, eFig. 1]{rubino2021}, parametri $\theta$ congelati e ingressi esterni $d_j$, la mappa di progetto è
+\begin{equation}
+ x_{j+1}=\Phi_7(x_j+D_*u_je_d;d_j,\theta),\qquad
+ e_j=\frac{W_j-W_s}{2\,\mathrm{kg}} .
+\end{equation}
+Il flusso numerico DOP853 copre sette giorni e tiene conto della risposta continua dell'apporto. Il salto precede il flusso. Il comando è una frazione adimensionale in $[0,1]$, con $u_{-1}=1$, $|\Delta u_j|\leq1$ e $u_j=0$ da $j=12$ incluso. Il vincolo incrementale permette anche lo stop immediato. La scala di 2 kg rende confrontabili i termini di costo. È una scelta simulativa.
+
+\fig{results/m15/architecture.png}{Sistema M15. Il controllore modifica il calendario. L'anello interno agisce sull'apporto. Il piano prefissato ignora le misure successive al cambio, mentre il predittore ideale accede allo stato.}{exam:control}
+
+\section{Dalla misura alla decisione}
+Il proporzionale P usa il peso misurato $y_j$ ogni settimana attiva:
+\begin{equation}
+ u_j=\min\{1,\max\{0,(y_j-W_s)/(8\,\mathrm{kg})\}\}.
+\end{equation}
+Un aumento di peso genera un comando positivo perché l'azione attraverso $P(C)$ riduce l'apporto. Al riferimento il comando è nullo. Questa scelta può ritardare la risposta e trasmettere rumore. Il simbolo P del controllore va distinto dalla soppressione farmacodinamica.
+
+Per confrontare pianificazione e ripianificazione si usa la stessa funzione, su orizzonti $H$ differenti. L'indice riparte da zero a ogni ottimizzazione e si conserva l'ultimo ingresso applicato:
+\begin{equation}
+ J_H=\sum_{i=0}^{H-1}\left[e_{i+1}^2+r u_i^2+0{,}25(u_i-u_{i-1})^2\right]+2e_H^2.
+\end{equation}
+Lo scarto quadratico penalizza anche ulteriori perdite. La variazione scoraggia salti e il termine terminale aumenta il peso dell'ultima deviazione. I pesi di progetto $r\in\{0{,}05;0{,}5;5\}$ esplorano il costo dell'ingresso. Il confronto centrale usa $0{,}5$ senza riottimizzare la scelta sui risultati.
+
+\begin{description}
+\item[Piano OL.] Tre blocchi di quattro settimane con livelli $0,1/2,1$ danno $3^3=27$ sequenze. Ciascuna comprende poi la coda forzata. Si sceglie una volta il minimo a 48 settimane e si mantiene il piano anche nelle perturbazioni.
+\item[NMPC a insieme finito.] Alle settimane 0, 4 e 8 si riparte dallo stato ideale e si predicono otto settimane. Si applica soltanto il primo blocco. L'ultimo secondo blocco è obbligatoriamente nullo. Le alternative sono quindi $9+9+3$. In assenza di candidati validi il ripiego è zero.
+\end{description}
+L'enumerazione dà l'ottimo sulla griglia ammissibile di ciascun problema. La diversa visibilità della coda confonde l'effetto dell'orizzonte con quello della retroazione. Un ottimo locale nel tempo non implica un minimo sull'intera prova.
+
+\section{Che cosa si può stimare dal peso?}
+Sulla superficie di Forbes siano $z_r$ le coordinate ridotte scalate, $S$ le scale degli stati, $F_r$ la mappa settimanale e $C_j$ la derivata dell'uscita normalizzata. La traslazione del deposito dà per la regola della catena
+\begin{equation}
+ A_j=\partial_{z_r} F_r,\quad B_j=A_j S^{-1}D_*e_d,\quad
+ A_{P,j}=A_j+\tfrac14 B_j C_j .
+\end{equation}
+La terza espressione vale nel ramo interno con riferimento fisso. In saturazione si annulla la pendenza, al bordo si distinguono i due lati. La derivata include la propagazione dopo il salto. Per dodici passi, partendo da $R_0$ vuota e $T_0=I$, si costruiscono
+\begin{equation}
+ R_{j+1}=[A_jR_j\;\;B_j],\qquad T_{j+1}=A_jT_j,\qquad
+ O=\operatorname{col}_{j=0}^{11}(C_jT_j).
+\end{equation}
+$R$ descrive raggiungibilità linearizzata senza vincoli. $O$ confronta perturbazioni dello stato iniziale a ingressi noti. In M15, alla soglia relativa $10^{-8}$, entrambe hanno rango numerico 5 su 6 con il solo peso. Il condizionamento è dell'ordine di $10^{10}$--$10^{11}$ per $R$ e $10^8$ per $O$. Aggiungere la concentrazione riporta $O$ a rango 6 con condizionamento ancora dell'ordine di $3\cdot10^5$. Mancano serie PK e una caratterizzazione verificata del rumore per giustificare un osservatore operativo.
+
+Le matrici congelate sono Schur sulle traiettorie studiate. La norma del prodotto dei dodici Jacobiani effettivi di P vale però 2,106 in STEP~4 e 2,405 nell'Extension nelle coordinate scelte. È ammessa amplificazione transitoria. Il calcolo non garantisce contrazione uniforme o stabilità globale del controllo predittivo. Spettri, scale e verifica del passo di differenziazione sono archiviati in \path{results/m15/local.json}.

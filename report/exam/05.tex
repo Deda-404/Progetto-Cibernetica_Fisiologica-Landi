@@ -1,0 +1,59 @@
+\chapter{Identificazione e confronti retrospettivi}
+\section{Identificazione e conflitti fra parametri}
+
+Il protocollo fissato prima della stima usa 11 visite post-basale per ciascun braccio, Fig.~1B STEP~1. Dette $y_{ai}$ le medie osservate e $\widehat y_{ai}=100(W_a(t_i)/W_{0a}-1)$ le previsioni, il residuo è $r_{ai}=\widehat y_{ai}-y_{ai}$ in punti percentuali (pp). Si minimizza $\sum r_{ai}^2$ con pari peso per visita e quattro partenze per candidato. Per confrontare gli esiti si riportano $\mathrm{RMSE}=\sqrt{\operatorname{media}(r^2)}$ e $\mathrm{MAE}=\operatorname{media}(|r|)$. L'incertezza di digitalizzazione indicativa è 0,20 pp. La covarianza fra visite e il meccanismo dei mancanti restano ignoti. Il placebo condivide il deficit efficace e il guadagno basale, con $C=P=0$. \citep[Tab. 1 e Fig. 1B]{wilding2021}
+
+Il riferimento selezionato dalla calibrazione M09 è PD0/Emax originale. Stima $D_{\sv}=\MZeroNineDeficit$ e $P_{\rm ref}=\MZeroNineSuppression$ kcal/giorno. $P_{\rm ref}$ raggiunge il limite superiore del fit. PD1/Emax originale riduce l'RMSE di 0,023 pp (6,4\%), a fronte delle soglie preregistrate di 0,20 pp e 10\%. Nel ramo modificato PD1 dà un miglioramento più ampio sul rispettivo PD0, e Hill riduce ulteriormente il costo con $\eta$ al bound. Il cambiamento fra partizioni descrive una dipendenza dalla struttura metabolica.
+
+Nel Jacobiano scalato di PD1/Emax originale il coseno fra le colonne $P_{\rm ref}$ e $\eta$ è 0,977. Includendo anche la forma $n$ ed $EC_{50}$ il condizionamento sale a 218,25. Una variazione di $k_0$ condiviso del 10\% muove l'ottimo M10 di circa 111 kcal/giorno a tetto comune 2000. A guadagno nominale allargare solo il tetto sposta l'ottimo di 0,43 kcal/giorno. Il peso da solo lascia quindi margine a compensazioni fra ampiezza, guadagno, composizione e forma della curva. Le riottimizzazioni diagnostiche M10 rispettano il dominio in entrambi i bracci e il riferimento resta congelato.
+
+\section{Confini dei confronti clinici e di sicurezza}
+
+Il protocollo ha riservato i dati post-sospensione alla verifica prima della stima M09. Il fit congelato viene applicato a STEP~4 ed Extension con i rispettivi calendari e pesi iniziali. I confronti restano retrospettivi perché gli esiti erano già stati esaminati nella fase esplorativa M07 e l'Extension deriva dalla coorte di STEP~1. Le due curve usano medie osservate \emph{in-trial}, con incertezza di lettura di circa 0,25 e 0,20 pp. Gli endpoint in kg provengono dalla stima \emph{treatment policy} in STEP~4 e dalle differenze appaiate descrittive nell'Extension, per cui il protocollo non ha definito un estimand formale. L'errore ancorato sottrae il residuo al cambio di fase da ciascun residuo seguente. \citep[Fig. 2C e Tab. 2]{rubino2021}\citep[sez. 2.4, Fig. 1A e Tab. S1]{wilding2022}
+
+Per gli eventi avversi (EA) le fonti principali sono le tabelle di sicurezza STEP~1 e STEP~4. Con $a$ soggetti su $N_a$ nel primo braccio e $b$ su $N_b$ nel secondo, si riporta $\Delta=100(a/N_a-b/N_b)$ in pp. Gli intervalli di Newcombe combinano limiti di Wilson per proporzioni indipendenti e restano informativi anche con zero eventi in un braccio. Gli IC al 95\% sono descrittivi, puntuali e senza correzione per confronti multipli. Il calcolo usa i conteggi esatti e mantiene separati studi, finestre e denominatori, mentre episodi e tassi per tempo-persona sono trascritti. L'abbandono e la durata osservata possono influire sui confronti grezzi. Le analisi di Wharton, di SELECT e delle revisioni sono lette nel disegno di ciascuna fonte. \citep[Tab. 3]{wilding2021,rubino2021}\citep[metodo 10]{newcombe1998}
+
+
+\section{Perdita ponderale durante il trattamento}
+
+STEP~1 ha randomizzato 1961 adulti, 1306 a semaglutide e 655 a placebo, con supporto sullo stile di vita in entrambi i bracci. La Fig.~\ref{m12:step1} mostra tutte le visite usate nel fit. Nel gruppo semaglutide la perdita è più rapida durante titolazione e rallenta verso fine trattamento. A settimana 68 M09 stima $-16{,}33$\% contro $-16{,}9$\% della curva osservata on-treatment (1059 partecipanti disponibili). Nel placebo il modello stima $-3{,}41$\% contro $-3{,}1$\% (499 partecipanti). La discrepanza finale è rispettivamente $+0{,}57$ e $-0{,}31$ pp. I volumi di osservazione differiscono da quelli dell'analisi primaria. \citep[Methods e Fig. 1B]{wilding2021}
+
+\fig{step1_weight.pdf}{Calibrazione STEP~1 del riferimento M09. Le linee collegano le previsioni alle visite di valutazione, i cerchi rappresentano le medie osservate on-treatment. In basso i residui aritmetici con segno.}{m12:step1}
+
+\begin{table}[!htbp]\centering\small
+\caption{Errori nel target STEP~1 on-treatment, in pp. I due bracci contribuiscono con 11 visite ciascuno.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Serie & RMSE & MAE & Residuo finale\\\midrule
+Semaglutide & 0,488 & 0,443 & $+0{,}569$\\
+Placebo & 0,121 & 0,091 & $-0{,}308$\\
+Due bracci & $\MZeroNineRMSE$ & 0,267 & --\\
+\bottomrule\end{tabular}
+\end{table}
+
+Con l'estimand \emph{treatment policy} a settimana 68, STEP~1 riporta $-14{,}9$\% e $-2{,}4$\%, con differenza stimata $-12{,}4$ pp (IC 95\% $-13{,}4$ a $-11{,}5$). L'analisi include gli eventi intercorrenti come interruzione o terapie di salvataggio. Le medie on-treatment della Fig.~1B sono il target della calibrazione. Il valore $\MZeroNineRMSE$ pp misura l'accordo descrittivo in-sample con quel target. Il modello interpreta la dinamica come variazione dell'apporto in retroazione. La concentrazione, la soppressione, il guadagno e i flussi energetici di queste traiettorie rimangono uscite simulate. \citep[Fig. 1B, Tab. 2 e Statistical Analysis]{wilding2021}
+
+\section{Recupero ponderale dopo la sospensione}
+
+In STEP~4, 902 adulti iniziano 20 settimane di run-in. Fra gli 803 randomizzati, 535 proseguono semaglutide e 268 passano a placebo. Il sostegno allo stile di vita continua in entrambi i bracci. Nell'Extension terminano il farmaco e l'intervento strutturato a settimana 68. Il sottogruppo include 327 partecipanti, 228 ex semaglutide e 99 ex placebo, seguiti fino a settimana 120. La Fig.~\ref{m12:withdraw} distingue l'ultima dose nominale dalla prima dose omessa e mette in evidenza la diversa evoluzione tra le due fasi. \citep[Methods, Fig. 1 e Fig. 2C]{rubino2021}\citep[sez. 2.1--2.4 e Fig. 1A]{wilding2022}
+
+\fig{withdrawal_weight.pdf}{Verifica retrospettiva M09. Le linee sono simulazioni e i cerchi sono medie osservate. La dose nominale del ramo di sospensione precede di una settimana l'omissione programmata. STEP~4 ha un run-in comune. Nell'Extension è riportato il braccio originariamente assegnato a semaglutide.}{m12:withdraw}
+
+\begin{table}[!htbp]\centering\small
+\caption{Variazione dal cambio di fase in kg. Gli RMSE ancorati sono in pp del peso a settimana 0. Fonte degli endpoint STEP~4, Tab.~2 treatment policy. Extension, Tab.~S1 con 197 differenze appaiate.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Scenario & M07 (kg) & M09 (kg) & Clinica (kg) & RMSE M09\\\midrule
+STEP 4, prosecuzione & $-8{,}87$ & $\RegainFourA$ & $\ObservedFourA$ & $\AnchoredRMSEFourA$\\
+STEP 4, sospensione & $+4{,}21$ & $+\RegainFourB$ & $+\ObservedFourB$ & $\AnchoredRMSEFourB$\\
+STEP 1 Extension & $+17{,}15$ & $+\RegainExtension$ & $+\ObservedExtension$ & $\AnchoredRMSEExtension$\\
+\bottomrule\end{tabular}
+\label{m12:recovery}
+\end{table}
+
+Nella sospensione STEP~4 lo scarto finale è $+0{,}59$ kg e il recupero supera inizialmente la pendenza osservata. L'RMSE dal cambio di fase aumenta da 0,68 pp in M07 a 1,54 in M09, mentre l'endpoint si avvicina alla stima clinica. Nell'Extension lo scarto finale è $+4{,}74$ kg. Il tempo a metà recupero è 9,7 settimane nel modello e circa 25,5 mediante interpolazione delle medie osservate. Il confronto tra giorni e settimane distingue decadimento farmacologico e risposta tissutale. \citep[Fig. 2C e Tab. 2]{rubino2021}\citep[Fig. 1A e Tab. S1]{wilding2022}
+
+A stato iniziale comune, eliminare istantaneamente $P$ in M09 aumenterebbe il recupero alle prime sette settimane di circa 1,05 kg in STEP~4 e 1,07 kg nell'Extension. Il washout limita quindi la velocità iniziale nel modello. In PD0 il guadagno resta costante e la risposta dipende dal richiamo già presente per $W<W_0$. In PD1/Emax originale, far ritornare $k$ al basale invece di mantenerlo al valore alla sospensione aggiunge 0,37 e 0,14 kg finali. L'effetto è più grande nel comparatore M07. Conservare il deficit nel controfattuale Extension produce 13,22 kg di recupero invece dei $\RegainExtension$ kg del riferimento. Le 256 traiettorie Sobol M10 sono fisicamente ammissibili e l'inviluppo centrale M09 con azzeramento del deficit è 15,54--17,98 kg, che lascia lo scarto Extension. Questi confronti sono simulati. Manca una misura longitudinale di apporto e dispendio dopo l'interruzione che distingua compensazione dell'appetito, termogenesi e comportamento.
+
+\section{Isolare la risposta residua}
+M13 conserva lo stato alla sospensione. Nel caso A continua ad agire $P(C)$, nel caso B si azzera subito la risposta farmacodinamica mantenendo la cinetica. Si confrontano le variazioni di peso ancorate al cambio. Per STEP~4 M09 usa il peso della settimana 0 come denominatore e M13 quello della settimana 20. L'RMSE di 1,566 pp sulle sette visite successive nel caso A usa dunque una scala diversa da 1,54 pp. Alle settimane 24 e 28 si passa da 2,309 pp con B a 1,132 pp con A. Due osservazioni precoci distinguono le curve senza identificare da sole la farmacodinamica. Nell'Extension, su quattro visite in punti percentuali del basale, l'RMSE passa da 4,176 a 3,741 pp. Rimane una discrepanza tardiva. Dati e residui sono in \path{results/m13/visits.csv}.
+
+\fig{results/m13/figures/02_finestra.png}{Finestra iniziale dopo il passaggio a placebo in STEP~4. La differenza fra i casi A e B quantifica nel modello l'effetto residuo sulla traiettoria media. Dati aggregati da \citet[Fig. 2C]{rubino2021}.}{exam:wash}

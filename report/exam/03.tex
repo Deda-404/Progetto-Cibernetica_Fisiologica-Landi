@@ -1,0 +1,11 @@
+\chapter{Riproduzione dei modelli pubblicati}
+
+\section{Verifiche prima della stima}
+
+Nel codice, \texttt{pk.py} applica i salti e integra fra le dosi. \texttt{pd.py} valuta le mappe di concentrazione e \texttt{hall\_nonlinear.py} calcola i bilanci metabolici. \texttt{model.py} chiude l'anello e accetta lo stato finale di una fase come condizione iniziale della successiva. Calibrazione, verifica e preset usano le stesse equazioni.
+
+Il ramo lineare riproduce la soluzione a ingresso costante con errore massimo di $1{,}73\times10^{-10}$ kg. Nel caso di Hall 2011, Fig.~3, al giorno 365 il modello produce 80,527 kg contro 80,5 kg e una percentuale grassa del 18,074\% contro 18,1\%. Sono confronti con un esempio di simulazione pubblicato e le differenze sono riportate rispetto a valori arrotondati. I controlli includono bilancio energetico, dominio fisico, eventi di somministrazione e verifica PK con la risposta analitica. L'errore centrale massimo della PK è $1{,}33\times10^{-10}$ mg equivalenti. Cambiando la tolleranza relativa dell'integrazione da $10^{-5}$ a $10^{-11}$ nel caso M06, il massimo scarto numerico è $4{,}27\times10^{-6}$ kg sul peso. \citep[Fig. 3 e Webappendix]{hall2011}
+
+La Fig.~\ref{m12:hall} mostra il confronto con le curve originali di Hall 2024. In M03 quattro uscite sono confrontate con valori digitalizzati dalla Fig.~1G--H. Gli RMSE sono 0,501 pp per il peso, 0,279 pp per la massa grassa, 17,19 kcal/giorno per l'apporto e 11,56 kcal/giorno per il dispendio. Lo scarto medio di peso resta positivo (+0,485 pp) anche con la griglia di arrotondamento dei parametri. Inizializzazione e apporto di carboidrati influenzano la ricostruzione. La Fig.~\ref{m12:hall} riporta anche la ricostruzione con partizione modificata. Le serie complete e i localizzatori di estrazione sono conservati nel repository. \citep[Tab. 1, Fig. 1G--H e legenda]{hall2024}
+
+\fig{hall_figure_1gh.png}{Ricostruzione M03 di peso, grasso, apporto e dispendio. Le letture della curva simulata sono distinte dai marcatori clinici. Il confronto numerico di scarto usa la simulazione originale pubblicata.}{m12:hall}

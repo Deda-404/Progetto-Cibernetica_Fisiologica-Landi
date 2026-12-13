@@ -1,0 +1,44 @@
+\chapter{Quanto resta dopo lo stop comune?}
+\section{Confronto nominale a 48 settimane}
+Ogni strategia eredita lo stesso stato entro il proprio profilo. L'origine è la settimana di studio 20 in STEP~4 ($W_s=96{,}636$ kg, supporto mantenuto) e 68 nell'Extension ($88{,}387$ kg, supporto interrotto). Gli endpoint M16 sono perciò 68 e 116. Il recupero $R_j=W_j-W_s$ conserva il segno. Per Stop nell'Extension si ottengono 16,587 kg a 48 settimane e 16,736 kg a 52 settimane nel confronto originale. Tenere separati i due tempi evita di attribuire al controllo una differenza dovuta al calendario.
+
+\begin{table}[!htbp]\centering
+\caption{Recupero simulato in kg, costo centrale $r=0{,}5$ per OL e NMPC. R12 è la riduzione prefissata in dodici settimane. Fonte: \texttt{results/m16/metrics.csv}, righe nominali.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{STEP~4}&\multicolumn{2}{c}{Extension}\\
+Strategia & $R_{12}$ & $R_{48}$ & $R_{12}$ & $R_{48}$\\\midrule
+Stop & 3,85 & 6,69 & 9,90 & 16,59\\
+R12 & -0,47 & 6,34 & 5,58 & 16,24\\
+P & 1,61 & 6,51 & 4,90 & 16,17\\
+OL & -2,68 & 6,14 & 2,12 & 15,93\\
+NMPC & -0,02 & 6,37 & 2,12 & 15,93\\
+\bottomrule\end{tabular}
+\end{table}
+
+Con NMPC il vantaggio su Stop scende da 3,87 a 0,32 kg in STEP~4 e da 7,78 a 0,65 kg nell'Extension. Qui OL e NMPC scelgono gli stessi comandi. L'area sotto la concentrazione (AUC) passa da circa 575 con Stop a 6958 nmol giorno/L con NMPC. In STEP~4 OL scende temporaneamente sotto il riferimento e recupera 8,82 kg nella coda. La differenza iniziale riflette in parte un rinvio del recupero.
+
+\fig{results/m16/STEP4.png}{Profilo STEP~4. Comandi, stati di esposizione e risposta ponderale nella fase attiva e dopo la settimana 12. Le concentrazioni sono campionate prima dell'evento.}{exam:tail}
+
+\section{Vincoli, esposizione e fronti di Pareto}
+Sommando le equazioni PK, per $Q=A_d+A_c^*$ si ha $\dot Q=-k_e A_c^*$ fra i salti. Integrando su $T$ giorni e includendo gli eventi nell'intervallo semiaperto si ricava
+\begin{equation}
+ \mathrm{AUC}_{[0,T]}=\frac{10^6}{M\,CL_{\rm app}}
+ \left[Q(0^-)+D_*\sum_{0\leq 7j<T}u_j-Q(T^-)\right] .
+\end{equation}
+L'AUC rimane positiva con comando nullo se resta farmaco. A somma sei, R12 e il profilo costante Flat hanno esposizioni totali pressoché uguali, ma le rispettive AUC nella coda STEP~4 sono 69,0 e 287,5 nmol giorno/L. Le somme dei quadrati degli incrementi valgono 0,080 e 0,500. La collocazione temporale è quindi informativa anche a risorse appaiate.
+
+Si minimizzano recupero finale, somma dei comandi, AUC e somma dei quadrati degli incrementi. Una soluzione domina un'altra se non peggiora alcun criterio e ne migliora almeno uno (tolleranza assoluta $10^{-8}$). In proiezione AUC--recupero sono dominati R8, R12 e Flat in STEP~4 e solo R12 nell'Extension. Con tutti e quattro i criteri ogni strategia nominale è non dominata. Questo esito dipende dall'insieme discreto esplorato.
+
+\fig{results/m16/tradeoff.png}{Confronti M16 per profilo. La proiezione sui due obiettivi nasconde la regolarità del comando. Gli estremi degli scarti appaiati si riferiscono agli scenari esplorati.}{exam:pareto}
+
+\section{Controesempi e validazione computazionale}
+Nei primi otto scenari Sobol M14, con condizioni al cambio ricalcolate, lo scarto mediano appaiato NMPC meno Stop è $-0{,}372$ kg in STEP~4 e $-0{,}567$ kg nell'Extension. Nei casi STEP~4 S2 e S7 NMPC resta a zero. Anche con lo stato esatto, se il glicogeno basale coincide il predittore e il sistema perturbato possono leggere lo stesso vettore come pesi diversi:
+\begin{equation}
+ h_{\rm pred}(x)-h_{\rm plant}(x)=
+ (W_{0,\rm pred}-W_{0,\rm plant})-(F_{0,\rm pred}-F_{0,\rm plant}).
+\end{equation}
+In questi due casi lo scarto è negativo. La diagnosi è successiva alla simulazione e più fattori variano insieme. Non è possibile attribuire l'intero effetto a un singolo fattore.
+
+\fig{results/m16/counterexamples.png}{Due scenari STEP~4 in cui l'azione predittiva coincide con lo stop. Le coordinate basali aiutano a interpretare la discrepanza tra peso ricostruito e peso simulato.}{exam:counter}
+
+Tre prove separate cambiano la struttura (PD1 con partizione modificata), aggiungono rumore al peso di P oppure sovrastimano del 20\% la quantità centrale letta da NMPC. Nel primo caso Stop e NMPC danno 17,187 e 16,810 kg nell'Extension. Il rumore cambia l'esito finale di P di meno di 0,006 kg nei due profili. La distorsione del centrale sposta NMPC STEP~4 da 6,369 a 6,330 kg. I 132 casi comprendono 90 ottimizzazioni riuscite e nessuna violazione dei vincoli. Questi controlli verificano l'esecuzione. Otto scenari e singole perturbazioni mirate non stimano una distribuzione degli effetti.
