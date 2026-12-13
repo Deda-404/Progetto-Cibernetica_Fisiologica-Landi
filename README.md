@@ -6,6 +6,12 @@ Progetto di Cibernetica Fisiologica (260II), Laurea Magistrale in Ingegneria Rob
 
 Quanto del recupero medio di peso dopo la sospensione della semaglutide è compatibile con il calo dell’esposizione e la risposta compensatoria dell’appetito? La popolazione obiettivo comprende adulti con obesità senza diabete. I confronti usano le medie delle coorti STEP, che includono anche persone con sovrappeso e comorbidità correlate. Il regime studiato è quello sottocutaneo settimanale dei trial, con mantenimento a 2,4 mg. [Proposta e disegno](docs/project_proposal.md)
 
+## Controllo del recupero · M15–M16
+
+Quanto del vantaggio iniziale rimane dopo 36 settimane senza nuovi ingressi? Il [progetto del controllo](docs/technical_report_m15.md) confronta sospensione, rampe, regolatore proporzionale sul peso, piano ottimo e controllo predittivo ideale. La [verifica computazionale](docs/technical_report_m16.md) separa l'effetto sul peso dall'esposizione e dagli eventi avversi. Tutte le strategie sono simulazioni di gruppo. Il benchmark storico resta disponibile nella prima sezione di Streamlit.
+
+[Protocollo congelato](docs/control_validation_protocol.md) · [Tabelle e figure](results/m16/) · [Riproduzione](docs/getting_started.md) · [Domande d'esame](docs/control_exam_defense.md)
+
 ## Obiettivi
 
 1. Descrivere la perdita ponderale durante il trattamento e confrontarla con STEP 1.

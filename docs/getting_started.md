@@ -74,3 +74,20 @@ python -m scripts.build_m12 --output-dir build/replay/consegna
 Il fit M09 usa il protocollo archiviato sugli stessi dati STEP 1. L’analisi M10 verifica gli hash delle configurazioni congelate prima di iniziare. Calibrazione e M10 possono richiedere diversi minuti. Il build finale usa gli artefatti versionati per comporre i documenti, mentre il replay consente di controllare la riproducibilità di quegli artefatti.
 
 Confrontare JSON, CSV e figure con i corrispondenti artefatti della base M12 (`06033c0`). Per gli hash dei file di testo normalizzare i terminatori CRLF in LF. Per le figure distinguere identità del file e identità dei pixel dopo il rendering con lo stesso strumento. [Audit della consegna](final_audit.md)
+
+## Replay M15–M16
+
+Usare Python 3.12 o 3.13 nell'ambiente indicato sopra, dalla radice. Il pacchetto completo include le dipendenze del pannello, delle figure e dell'audit. Le simulazioni possono richiedere diversi minuti. Ridurre il numero di processi su macchine con poca memoria.
+
+~~~sh
+python -m pip install -r requirements-app.txt
+python -m pip check
+python -m pytest
+python -m analysis.control_linearization --output build/control-m15
+python -m simulations.control_benchmark --output build/control-m16 --workers 6
+python -m scripts.control_audit
+python -m scripts.control_figures --m15 build/control-m15 --m16 build/control-m16
+python -m streamlit run app.py --server.address 127.0.0.1
+~~~
+
+L'audit confronta gli archivi scientifici con la replica ed esclude il tempo di parete. Per due esecuzioni nuove usare anche le directory build/first/m15 e build/first/m16 e passare --first build/first dopo avervi copiato il manifest results/m15/baseline.sha256 nella sottocartella m15. Per il replay storico usare [M14, Riproduzione](technical_report_m14.md#riproduzione). In Streamlit scegliere **Controllo M15–M16**. Le curve provengono dai CSV versionati, indipendenti dai comandi della sezione Simulatore.
