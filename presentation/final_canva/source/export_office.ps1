@@ -2,16 +2,23 @@ param(
     [Parameter(Mandatory)]
     [ValidateSet('Draft', 'Final')]
     [string] $Round,
-    [switch] $DeckOnly
+    [switch] $DeckOnly,
+    [switch] $Short
 )
 
 $ErrorActionPreference = 'Stop'
-$work = (Resolve-Path 'build/final-canva').Path
+$work = (Resolve-Path 'build/exam').Path
 $output = (Resolve-Path 'presentation/final_canva').Path
 $deckName = 'Presentazione_Cibernetica_Fisiologica'
 $scriptName = 'Copione_Cibernetica_Fisiologica'
 $questionsName = 'Domande_e_Risposte_Esame'
-$roundFolder = Join-Path $work $Round
+$inputFile = 'draft.pptx'
+if ($Short) {
+    $deckName += '_Sintesi'
+    $inputFile = 'short.pptx'
+    $DeckOnly = $true
+}
+$roundFolder = Join-Path $work ($Round + $(if ($Short) {'Short'} else {''}))
 $renderFolder = Join-Path $roundFolder 'slides'
 New-Item -ItemType Directory -Force $renderFolder | Out-Null
 $destination = if ($Round -eq 'Final') { $output } else { $roundFolder }
@@ -20,11 +27,11 @@ New-Item -ItemType Directory $officeLocal | Out-Null
 $localDraft = Join-Path $officeLocal 'draft.pptx'
 $localDeck = Join-Path $officeLocal "$deckName.pptx"
 $localDeckPdf = Join-Path $officeLocal "$deckName.pdf"
-Copy-Item -LiteralPath (Join-Path $work 'draft.pptx') -Destination $localDraft
+Copy-Item -LiteralPath (Join-Path $work $inputFile) -Destination $localDraft
 
 $powerPoint = New-Object -ComObject PowerPoint.Application
 $presentation = $powerPoint.Presentations.Open($localDraft, 0, 0, 0)
-$animatedSlides = @(2, 5, 11, 12, 16)
+$animatedSlides = 1..$presentation.Slides.Count
 try {
     foreach ($slide in $presentation.Slides) {
         $number = $slide.SlideIndex
@@ -71,7 +78,7 @@ try {
             }
         }
         $image = Join-Path $renderFolder ('slide-{0:00}.png' -f $number)
-        $slide.Export($image, 'PNG', 1920, 1080)
+        $slide.Export($image, 'PNG', 3840, 2160)
     }
     $presentation.SaveAs($localDeckPdf, 32)
     Copy-Item -LiteralPath $localDeck -Destination (Join-Path $destination "$deckName.pptx") -Force
@@ -94,7 +101,7 @@ if (-not $DeckOnly) {
         $word.DisplayAlerts = 0
         $info.Word = $word.Version
         foreach ($name in @($scriptName, $questionsName)) {
-            $folder = if ($name -eq $scriptName) { $output } else { $work }
+            $folder = $output
             $localDoc = Join-Path $officeLocal "$name.docx"
             $localPdf = Join-Path $officeLocal "$name.pdf"
             Copy-Item -LiteralPath (Join-Path $folder "$name.docx") -Destination $localDoc

@@ -1,0 +1,28 @@
+\chapter{Stabilità, sensibilità e identificabilità}
+\section{Equilibrio e orbita settimanale}
+A ingresso nullo il sottosistema PK ha autovalori $-k_a$ e $-k_e$. Una volta esaurita l'esposizione, con $D_{\sv}=0$ e attività basale, lo stato iniziale soddisfa di nuovo i bilanci. Se il deficit persiste cambia anche il punto di equilibrio. Nel ramo lineare del capitolo 4 si ottiene
+\begin{equation}
+ w(t)=w^*+[w(0)-w^*]e^{-(\varepsilon+k)t/\rho},
+ \qquad w^*=-\frac{D_{\sv}+P}{\varepsilon+k}
+\end{equation}
+per ingressi e guadagno costanti. Il segno di $\varepsilon+k$ stabilisce il richiamo. A dose periodica si cerca invece $x^\star=\Pi(x^\star)$, perché la concentrazione oscilla anche a regime.
+
+Nel ramo completo $\dot H_F=\dot{\Delta L}-(C_F/F)\dot F=0$. Differenziando $H_F\circ\Pi=H_F$ nel punto fisso si ottiene $\nabla H_F^\top D\Pi=\nabla H_F^\top$. Perciò il moltiplicatore unitario è atteso. Sul livello basale si elimina $\Delta L=C_F\log(F/F_0)$. Il moltiplicatore massimo in modulo $\WeeklyRadius$ di M10 su queste sei coordinate implica stabilità asintotica locale del ciclo sulla superficie ammessa. Al cessare delle dosi torna rilevante lo spettro del flusso libero. Il tempo lento di $\MetabolicTau$ giorni spiega perché un peso ancora variabile possa coesistere con concentrazioni trascurabili.
+
+\section{Quanto dipende il risultato dai parametri?}
+Il protocollo M10 perturba congiuntamente le grandezze selezionate e ricalcola anche la fase precedente al cambio. Nei 64 punti Sobol del riferimento M09, i percentili empirici 5 e 95 del recupero sono 6,09 e 7,09 kg in STEP~4, 15,54 e 17,98 kg nell'Extension. La seconda fascia rimane sopra il dato appaiato. L'intervallo descrive il disegno esplorativo scelto. Non assegna probabilità alle ipotesi e non include tutte le possibili strutture. La sensibilità a un parametro con gli altri fissati può essere elevata anche quando una combinazione dei parametri risulta invisibile.
+
+\section{Una famiglia indistinguibile dal peso}
+Nel nominale si scriva $z(C,K)=C/(K+C)$, $K=EC_{50}$, con $C_r=C_{\rm ref}$ numericamente fissata nella normalizzazione. La seguente trasformazione è una costruzione del progetto (M14, sezione D). Per $s>0$ si ponga
+\begin{equation}
+ V'=sV,\quad CL'=sCL,\quad K'=K/s,\quad
+ P'_{\rm ref}=P_{\rm ref}\frac{z(C_r,K')}{z(C_r,K)} .
+\end{equation}
+Le quantità apparenti mantengono lo stesso rapporto $CL'/V'=k_e$. Per unicità delle soluzioni e identità dei salti le due masse PK coincidono per ogni calendario condiviso. La conversione in concentrazione dà $C'=C/s$, dunque
+\begin{equation}
+ P'(C')=\frac{P'_{\rm ref}}{z(C_r,K')}\frac{C/s}{K/s+C/s}
+ =\frac{P_{\rm ref}}{z(C_r,K)}z(C,K)=P(C).
+\end{equation}
+A parità di stato metabolico iniziale e disturbi, l'apporto e quindi l'intera traiettoria di peso coincidono. Per $s\leq1$ la trasformazione non aumenta $P_{\rm ref}$, già al limite superiore. Per $s=0{,}95$ la concentrazione aumenta del 5,26\% con scarto ponderale massimo entro $1{,}43\cdot10^{-13}$ kg. La famiglia continua prova la non identificabilità congiunta se il dominio consente tali variazioni. M09 fissava PK e $K$. Una misura indipendente di concentrazione a esposizione positiva distinguerebbe queste scale, senza garantire da sola la stima di tutti gli altri parametri.
+
+\fig{results/m14/02_identifiability.png}{Diagnostica M14 della separabilità dei parametri. Il condizionamento locale dipende dalla parametrizzazione. L'identità algebrica dimostrata nel testo vale per qualunque calendario comune nel dominio.}{exam:m14}
