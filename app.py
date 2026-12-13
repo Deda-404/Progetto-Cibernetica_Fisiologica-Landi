@@ -6,6 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from delivery.control_panel import display_control
 from delivery.simulator import LIFESTYLE_NAMES, MODEL_NAMES, PROTOCOL_NAMES, Settings, Simulation, preset, simulate
 
 
@@ -90,6 +91,9 @@ def main() -> None:
     st.set_page_config(page_title="Semaglutide e regolazione ponderale", layout="wide")
     st.title("Semaglutide e regolazione ponderale")
     st.caption("Simulatore didattico PK/PD–Hall per scenari medi di gruppo. Uso non clinico.")
+    if st.sidebar.radio("Sezione", ["Simulatore", "Controllo M15–M16"], key="section") == "Controllo M15–M16":
+        display_control()
+        return
     with st.sidebar:
         model = st.selectbox("Configurazione", list(MODEL_NAMES), format_func=MODEL_NAMES.__getitem__, key="model")
         protocol = st.selectbox("Protocollo", list(PROTOCOL_NAMES), format_func=PROTOCOL_NAMES.__getitem__, key="protocol")
