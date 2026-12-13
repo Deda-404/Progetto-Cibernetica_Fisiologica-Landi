@@ -20,7 +20,7 @@ La priorità è spiegare il recupero ponderale dopo sospensione. Gli scenari pas
 
 **M13 · Confronto retrospettivo completato.** Il washout riduce l’RMSE precoce di 1,177 pp in STEP 4. Resta una sovrastima di 4,74 kg nell’Extension. [Emendamento e criteri](research_log.md#emendamento-autorizzato-e-protocollo-congelato-prima-delle-simulazioni) · [Risultati e limiti](technical_report_m13.md)
 
-**M14 · Proposta da valutare.** Confrontare strategie di sospensione a orizzonte comune, controllando dose cumulativa, esposizione residua e ipotesi sulla persistenza del supporto comportamentale.
+**M14 · Checkpoint scientifico in revisione.** [Rapporto decisionale A–I](technical_report_m14.md) e [diagnostica](../results/m14/). Il solo peso lascia una simmetria PK/PD e una forte confondibilità fra guadagno e attività. Il vantaggio precoce del washout persiste nei 64 scenari, insieme alla sovrastima tardiva. Prossima decisione sulla comparabilità delle coorti e sulla disponibilità di un ingresso comportamentale indipendente. Strategie di controllo e nuove stime rinviate.
 
 ## Scenari
 
