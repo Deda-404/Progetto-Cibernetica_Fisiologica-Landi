@@ -45,7 +45,9 @@ def audit(first: Path, second: Path) -> None:
         if milestone == "m15":
             compare(json.loads(a.read_text()), json.loads(b.read_text()))
             continue
-        x, y = pd.read_csv(a), pd.read_csv(b)
+        # An empty diagnostics column means no failures, not missing measurements.
+        types = {"failures": "string"} if name == "metrics.csv" else {}
+        x, y = pd.read_csv(a, dtype=types), pd.read_csv(b, dtype=types)
         pd.testing.assert_frame_equal(x, y, check_exact=False, rtol=1e-7, atol=1e-7)
         if not np.isfinite(x.select_dtypes("number")).all().all():
             raise ValueError("Missing or non-finite numeric entry")
@@ -56,7 +58,8 @@ def audit(first: Path, second: Path) -> None:
             if len(x) != 2 * 11 * (HORIZON+1):
                 raise ValueError("Incomplete nominal trajectories")
         else:
-            if x.violations.sum() or x.rejected.sum() or (x.success != x.solves).any():
+            if (x.violations.sum() or x.rejected.sum() or (x.success != x.solves).any()
+                    or x.failures.notna().any() or x.solves.sum() != 90):
                 raise ValueError("Simulation or optimization failure")
             if x.duplicated(["protocol", "case", "policy"]).any():
                 raise ValueError("Duplicate policy")
