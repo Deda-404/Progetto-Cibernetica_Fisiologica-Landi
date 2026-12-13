@@ -27,6 +27,9 @@ def build() -> None:
     ax.legend(loc="upper right", bbox_to_anchor=(1, 0.81), frameon=False)
     for ext in ("svg", "png"):
         fig.savefig(root / f"presentation/final_canva/assets/tail.{ext}", dpi=384, metadata={"Date": None})
+    svg = root / "presentation/final_canva/assets/tail.svg"
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
     plt.close(fig)
 
 
