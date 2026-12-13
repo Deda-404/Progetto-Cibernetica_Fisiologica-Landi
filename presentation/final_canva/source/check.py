@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import posixpath
@@ -16,9 +17,11 @@ from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageOps
 from pypdf import PdfReader
 
+from presentation.final_canva.source.oral import questions
+
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "presentation/final_canva"
-WORK = ROOT / "build/final-canva"
+WORK = ROOT / "build/exam"
 DECK = "Presentazione_Cibernetica_Fisiologica"
 SCRIPT = "Copione_Cibernetica_Fisiologica"
 QUESTIONS = "Domande_e_Risposte_Esame"
@@ -59,7 +62,7 @@ def pptx(path: Path, slides: list[dict]) -> dict[str, int]:
         size = main.find("p:sldSz",NS)
         assert size is not None and int(size.attrib["cx"])*9 == int(size.attrib["cy"])*16
         summary["slides"] = len(main.findall("p:sldIdLst/p:sldId",NS))
-        assert summary["slides"] == len(slides) == 30
+        assert summary["slides"] == len(slides)
         for index, editorial in enumerate(slides,1):
             slide = ET.fromstring(archive.read(f"ppt/slides/slide{index}.xml"))
             notes = ET.fromstring(archive.read(f"ppt/notesSlides/notesSlide{index}.xml"))
@@ -67,7 +70,7 @@ def pptx(path: Path, slides: list[dict]) -> dict[str, int]:
             assert editorial["talk"][:65] in text, (index,"missing speaker notes")
             assert editorial["sources"][0] in text, (index,"missing note provenance")
             visible = " ".join(n.text or "" for n in slide.findall(".//a:t",NS))
-            assert f"{index:02d} / 30" in visible
+            assert f"{index:02d} / {len(slides)}" in visible
             if index != 1:
                 assert editorial["title"] in visible, (index,"wrong slide title")
             summary["notes"] += 1
@@ -78,9 +81,9 @@ def pptx(path: Path, slides: list[dict]) -> dict[str, int]:
     return summary
 
 
-def pdf(folder: Path, slides: list[dict]) -> dict[str,int]:
+def pdf(folder: Path, slides: list[dict], suffix: str = '') -> dict[str,int]:
     """Verify the delivered PDF page sequence and the study pagination."""
-    deck = PdfReader(folder/f"{DECK}.pdf")
+    deck = PdfReader(folder/f"{DECK}{suffix}.pdf")
     script = PdfReader(folder/f"{SCRIPT}.pdf")
     questions = PdfReader(folder/f"{QUESTIONS}.pdf")
     assert len(deck.pages) == len(slides)
@@ -88,13 +91,16 @@ def pdf(folder: Path, slides: list[dict]) -> dict[str,int]:
         width, height = float(page.mediabox.width),float(page.mediabox.height)
         assert abs(width/height-16/9) < 0.001
         text = " ".join(page.extract_text().split())
-        assert f"{index:02d} / 30" in text, (index,text[-90:])
+        assert f"{index:02d} / {len(slides)}" in text, (index,text[-90:])
         if index != 1:
             assert editorial["title"] in text, (index,text[:110])
     script_pages = [" ".join(page.extract_text().split()) for page in script.pages]
     assert all(len(page)>75 for page in script_pages)
-    assert all(any(f"SLIDE {i:02d} DI 30" in page for page in script_pages) for i in range(1,31))
-    assert all(len(page.extract_text())>140 for page in questions.pages)
+    assert all(any(f"SLIDE {i:02d} DI 36" in page for page in script_pages) for i in range(1,37))
+    answers = [" ".join(page.extract_text().split()) for page in questions.pages]
+    assert all(len(page)>140 for page in answers)
+    assert "Scheda di ripasso" in answers[-1]
+    assert all(re.search(rf"\b{i:02d}\s", answers[(i-1)//3]) for i in range(1,52))
     return {"deck":len(deck.pages), "script":len(script.pages), "questions":len(questions.pages)}
 
 
@@ -140,7 +146,7 @@ def contact(paths: list[Path], dest: Path, columns: int, cell: tuple[int,int]) -
 def images(round_dir: Path, folder: Path) -> None:
     """Render each PDF independently and assemble visual review files."""
     src = sorted((round_dir/"slides").glob("slide-*.png"))
-    assert len(src)==30
+    assert len(src)==36
     contact(src,round_dir/"contact_all.png",5,(370,223))
     for start in range(0,len(src),6):
         contact(src[start:start+6],round_dir/f"slide_review_{start+1:02d}.png",2,(650,382))
@@ -168,14 +174,30 @@ def main() -> None:
         assert all((ROOT/source).is_file() for source in item["sources"]), item["title"]
     counts=pptx(folder/f"{DECK}.pptx",editorial["slides"])
     pages=pdf(folder,editorial["slides"])
+    short = read_json(WORK/"short.json")["slides"]
+    assert len(short) == 15 and len(editorial["slides"]) == 36
+    short_package = pptx(folder/f"{DECK}_Sintesi.pptx",short)
+    pdf(folder,short,"_Sintesi")
+    assert pages["questions"] == 18 and pages["script"] == 37
     numbers=get_numbers()
+    with (ROOT/"results/m16/metrics.csv").open(encoding="utf-8") as file:
+        nominal = {(r["protocol"],r["policy"]):r for r in csv.DictReader(file) if r["case"]=="nominal"}
+    table = editorial["slides"][27]["rows"]
+    for row, policy in zip(table, ("Stop","R12","P","OL-0.5","NMPC-0.5"),strict=True):
+        expected = [round(float(nominal[group,policy][metric]),2)
+                    for group in ("STEP4","Extension") for metric in ("week12_kg","final_kg")]
+        assert [float(value.replace("−","-").replace(",",".")) for value in row[1:]] == expected
+    count = len(questions(editorial["questions"]))
+    assert count == 51
     metrics=read_json(round_dir/"bounds.json")
+    metrics.extend(read_json(WORK/(args.round+"Short")/"bounds.json"))
     overflow=[x for x in metrics if (x["textWidth"]>x["shapeWidth"]+1.5 or x["textHeight"]>x["shapeHeight"]+2)]
     summary=dict(package=counts,pdf=pages,numbers=numbers,overflow=overflow,
                  charts=sum(len(item.get("assets",[])) for item in editorial["slides"]),
                  diagrams=sum(item["kind"] in ("architecture","flow","roadmap") for item in editorial["slides"]),
-                 questions=len(editorial["questions"]))
+                 short=short_package, questions=count)
     (round_dir/"validation.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
+    assert not overflow, overflow
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     if not args.skip_images:
         images(round_dir,folder)

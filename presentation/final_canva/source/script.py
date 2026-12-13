@@ -7,6 +7,7 @@ from math import floor
 from pathlib import Path
 from typing import Any
 
+from presentation.final_canva.source.oral import REVIEW, questions
 from docx import Document
 from docx.document import Document as WordDocument
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -16,10 +17,10 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "presentation/final_canva"
-WORK = ROOT / "build/final-canva"
+WORK = ROOT / "build/exam"
 DATA: dict[str, Any] = json.loads((WORK/"editorial.json").read_text(encoding="utf-8"))
 SLIDES: list[dict[str, Any]] = DATA["slides"]
-BASE = "796e5f6229376ea1d90e321296e584436ac8a5e3"
+BASE = "89c7fd1535aff96afb885780bc00af72411f8eae"
 
 
 def page_field(paragraph: Any) -> None:
@@ -97,12 +98,12 @@ def source_text(doc: WordDocument, values: list[str]) -> None:
 
 
 def timing() -> list[int]:
-    """Allocate the 27-minute delivery budget by spoken word count."""
+    """Allocate the 24-minute delivery budget by spoken word count."""
     weights = [len(slide["talk"].split()) for slide in SLIDES]
-    exact = [1620*weight/sum(weights) for weight in weights]
+    exact = [1440*weight/sum(weights) for weight in weights]
     base = [floor(value) for value in exact]
     order = sorted(range(len(base)), key=lambda index: exact[index]-base[index], reverse=True)
-    for index in order[:1620-sum(base)]:
+    for index in order[:1440-sum(base)]:
         base[index] += 1
     return base
 
@@ -112,22 +113,22 @@ def fmt(seconds: int) -> str:
     return f"{seconds//60}:{seconds%60:02}"
 
 
-def write_questions(doc: WordDocument, *, standalone: bool) -> None:
-    """Lay out three exam questions per page, keeping answers together."""
-    for index, (question, answer, source) in enumerate(DATA["questions"]):
-        if index == 0:
-            if not standalone:
+def write_questions(doc: WordDocument) -> None:
+    """Prepare a separate study guide with a one-page review."""
+    for index, (topic, (question, answer, source)) in enumerate(questions(DATA["questions"])):
+        if index % 3 == 0:
+            if index:
                 doc.add_page_break()
-            doc.add_paragraph("Domande e risposte d’esame", style="Title")
-            doc.add_paragraph("Cibernetica Fisiologica · Alessio De Dato")
-            doc.add_paragraph("Le risposte riprendono le decisioni del progetto, le equazioni implementate e i risultati archiviati.")
-        elif index % 3 == 0:
-            doc.add_page_break()
-            label(doc,"DOMANDE E RISPOSTE")
+            label(doc, "DOMANDE E RISPOSTE    /    ALESSIO DE DATO")
+            doc.add_paragraph(topic, style="Heading 1")
         doc.add_paragraph(f"{index+1:02d}  {question}", style="Heading 2")
-        p = doc.add_paragraph(answer)
-        p.paragraph_format.keep_with_next = True
+        doc.add_paragraph(answer)
         source_text(doc, [source.replace("; ", " · ")])
+    doc.add_page_break()
+    doc.add_paragraph("Scheda di ripasso", style="Heading 1")
+    for title, body in REVIEW:
+        doc.add_paragraph(title, style="Heading 2")
+        doc.add_paragraph(body)
 
 
 def write_documents() -> None:
@@ -140,11 +141,11 @@ def write_documents() -> None:
     doc.add_paragraph("Laurea Magistrale in Ingegneria Robotica e dell’Automazione")
     doc.add_paragraph("Prof. Alberto Landi e Prof. Paolo Piaggi")
     doc.add_paragraph("Esposizione principale", style="Heading 2")
-    doc.add_paragraph("Leggi i paragrafi Esposizione in ordine e accompagna formule e grafici con le pause indicate dai tempi. La durata di riferimento è 27 minuti. Le sezioni Approfondimento e Domande servono allo studio e alla discussione.")
-    doc.add_paragraph("Scansione dei 27 minuti", style="Heading 2")
+    doc.add_paragraph("Leggi i paragrafi Esposizione in ordine e accompagna formule e grafici con le pause indicate dai tempi. La durata di riferimento è 24 minuti. Gli approfondimenti e il fascicolo di domande sono riservati alla discussione.")
+    doc.add_paragraph("Scansione dei 24 minuti", style="Heading 2")
     budget = timing()
-    for lo, hi, topic in [(1,5,"Domanda e metodo"),(6,10,"Fondamenti di Hall"),(11,18,"Sviluppo ingegneristico"),
-                          (19,23,"Risultati ponderali"),(24,26,"Sicurezza"),(27,30,"Discussione")]:
+    for lo, hi, topic in [(1,5,"Domanda e metodo"),(6,9,"Modelli di Hall"),(10,18,"Modello e dati"),
+                          (19,21,"Analisi sistemistica"),(22,31,"Controllo"),(32,36,"Sicurezza e conclusioni")]:
         doc.add_paragraph(f"Slide {lo:02d}–{hi:02d}  ·  {topic}  ·  {fmt(sum(budget[lo-1:hi]))}")
     for index, (slide, seconds) in enumerate(zip(SLIDES,budget,strict=True)):
         doc.add_page_break()
@@ -166,20 +167,19 @@ def write_documents() -> None:
             source_text(doc, [" · ".join(slide["sources"]), *exact])
         else:
             source_text(doc, slide["sources"] + exact)
-    write_questions(doc, standalone=False)
     doc.save(OUT/"Copione_Cibernetica_Fisiologica.docx")
     qa = Document()
     setup(qa, "Domande e risposte di Cibernetica Fisiologica")
-    write_questions(qa, standalone=True)
-    qa.save(WORK/"Domande_e_Risposte_Esame.docx")
+    write_questions(qa)
+    qa.save(OUT/"Domande_e_Risposte_Esame.docx")
 
 
 def write_manifest() -> None:
     """Trace each slide and derived resource to the base Git snapshot."""
     lines = [
         "# Fonti delle slide", "",
-        f"Base scientifica Git `{BASE}`. I risultati M02–M12 si riferiscono ai dati aggregati e alle simulazioni versionate. Le nuove figure riorganizzano gli archivi o ripetono le configurazioni M09 congelate. La mappa PD valuta la legge implementata sul dominio di concentrazione nominale. Ogni punto osservato deriva da una riga disponibile.", "",
-        "Le unità del progetto sono giorni, kg, kcal, mg e L. Il tempo dei grafici clinici è espresso in settimane da 7 giorni. Le percentuali ponderali partono dalla settimana 0 del protocollo e i residui sono in punti percentuali. Per le conversioni e per le definizioni delle visite, si vedano [provenienza dei dati](../../data/processed/README.md), [registro dei parametri](../../docs/parameter_registry.md) e [protocollo](../../docs/identification_protocol.md).", "",
+        f"Base scientifica Git `{BASE}`. I risultati M02–M16 si riferiscono ai dati aggregati e alle simulazioni versionate. Le nuove figure riorganizzano gli archivi o ripetono le configurazioni M09 congelate. La mappa PD valuta la legge implementata sul dominio di concentrazione nominale. Ogni punto osservato deriva da una riga disponibile.", "",
+        "Le unità del progetto sono giorni, kg, kcal, mg e L. Il tempo dei grafici clinici è espresso in settimane da 7 giorni. Le percentuali ponderali M09 partono dalla settimana 0 del protocollo, i residui STEP 4 M13 usano la settimana 20 e i residui sono in punti percentuali. Per le conversioni e per le definizioni delle visite, si vedano [provenienza dei dati](../../data/processed/README.md), [registro dei parametri](../../docs/parameter_registry.md) e [protocollo](../../docs/identification_protocol.md).", "",
         "## Fonti per slide", "",
     ]
     for index, slide in enumerate(SLIDES,1):
@@ -189,7 +189,7 @@ def write_manifest() -> None:
             lines.append(f"- {author}, {locator}. [{reference if not reference.startswith('https:') else 'Documento'}]({reference_url(reference).replace('<','%3C').replace('>','%3E')})")
         lines.append("- Repository. " + ", ".join(f"[`{name}`](../../{name})" for name in slide["sources"]) + ".")
         if slide.get("assets"):
-            lines.append("- Risorse. " + ", ".join(f"[`{name}.png`](assets/{name}.png)" for name in slide["assets"]) + ".")
+            lines.append("- Risorse. " + ", ".join(f"[`{name}.png`]({'../../' if name.startswith('results/') else 'assets/'}{name}.png)" for name in slide["assets"]) + ".")
         if slide["equations"]:
             lines.append("- Equazioni. " + ", ".join(f"[`{name}.svg`](assets/{name}.svg)" for name,_ in slide["equations"]) + ".")
         lines.extend([f"- Nota di interpretazione. {slide['detail']}", ""])
@@ -198,6 +198,7 @@ def write_manifest() -> None:
         "- Hall, titolazione PK, pannelli del sistema integrato e stabilità periodica riprendono i raster di `results/figures`. Le tre diagnostiche M10 usano direttamente le serie nel JSON archiviato. Il diamante nel grafico d’incertezza indica l’endpoint clinico appaiato dell’Extension riportato in Tab. S1.",
         "- La calibrazione, le durate e la sequenza washout/peso derivano dai PDF M12. I grafici per STEP 4 ed Extension riproducono il simulatore archiviato senza rifit e sovrappongono i marcatori digitalizzati.",
         "- I residui provengono da `clinical_validation_residuals.csv`. Le frequenze derivano da persone con almeno un evento divise per persone del braccio. Le mediane GI provengono dalla Fig. S8 STEP 1.",
+        "- Il grafico Stop meno NMPC deriva dai campioni nominali di M16. Si rigenera con `python -m presentation.final_canva.source.tail`. I pannelli M13 e M16 usano direttamente le figure congelate.",
         "- I biomarcatori mantengono unità e natura delle medie. I denominatori e le dispersioni rimangono in `m12_extension_markers.csv`.",
         "- I grafici vettoriali ridisegnati e le formule sono disponibili anche come SVG. Le slide usano PNG incorporati per compatibilità. Schemi e tabelle quantitative rimangono elementi editabili in PowerPoint.",
     ]

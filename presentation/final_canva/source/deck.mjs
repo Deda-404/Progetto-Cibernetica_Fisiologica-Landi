@@ -1,10 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { Presentation, PresentationFile } from "@oai/artifact-tool";
-import { bibliography, slides } from "../../presentation/final_canva/source/slides.mjs";
+import { bibliography, slides as full } from "../../presentation/final_canva/source/slides.mjs";
 import { questions } from "../../presentation/final_canva/source/questions.mjs";
 
-const work = "build/final-canva";
+const short = process.argv.includes("--short");
+const subset = [1,3,5,9,12,15,16,17,18,21,22,25,28,29,36];
+const slides = full.map((s,i)=>({...s,order:i+1})).filter(s=>!short || subset.includes(s.order));
+const work = "build/exam";
 const output = "presentation/final_canva";
 const W = 1280;
 const H = 720;
@@ -18,21 +21,21 @@ const color = {
 };
 const sections = [
   {name:"Domanda e metodo", start:1, end:5},
-  {name:"Fondamenti di Hall", start:6, end:10},
-  {name:"Sviluppo ingegneristico", start:11, end:18},
-  {name:"Risultati ponderali", start:19, end:23},
-  {name:"Sicurezza", start:24, end:26},
-  {name:"Discussione", start:27, end:30},
+  {name:"Modelli di Hall",end:9},
+  {name:"Modello e dati",end:18},
+  {name:"Analisi sistemistica",end:21},
+  {name:"Controllo",end:31},
+  {name:"Sicurezza e conclusioni",end:36},
 ];
 const equationEntries = (slide, i) => (slide.equations ?? (slide.equation ? [slide.equation] : []))
-  .map((formula, j) => [`eq-${i+1}-${j+1}`, formula]);
+  .map((formula, j) => [`eq-${slide.original??(i+1)}-${j+1}`, formula]);
 await fs.mkdir(work, { recursive:true });
 if (process.argv.includes("--equations")) {
   await fs.writeFile(path.join(work,"equations.json"), JSON.stringify(Object.fromEntries(slides.flatMap(equationEntries))));
   process.exit(0);
 }
 
-const markers = JSON.parse(await fs.readFile(path.join(work,"markers.json"),"utf8"));
+
 const pres = Presentation.create({slideSize:{width:W*scaleFactor,height:H*scaleFactor}});
 const noLine = {fill:"none",width:0};
 const formatNumber = (i) => String(i).padStart(2,"0");
@@ -69,7 +72,7 @@ function graphicMeta(bytes) {
 }
 
 async function picture(slide, stem, x, y, w, h, align="center") {
-  const buf = await fs.readFile(path.join(output,"assets",`${stem}.png`));
+  const buf = await fs.readFile(stem.startsWith("results/") ? stem+".png" : path.join(output,"assets",`${stem}.png`));
   const size = graphicMeta(buf);
   const scale = Math.min(w / size.width, h / size.height);
   const width = size.width * scale;
@@ -141,8 +144,8 @@ function roadmap(slide) {
     ["Sistema integrato","Metabolismo a retroazione"],
     ["Identificazione","STEP 1 e scelta PD0"],
     ["Confronto clinico","STEP 4 ed Extension"],
-    ["Sicurezza","Finestre e tollerabilità"],
-    ["Conclusioni","Scarti e misure mancanti"],
+    ["Controllo","P, piano ottimo e NMPC"],
+    ["Conclusioni","Persistenza e sicurezza"],
   ];
   const w=345, gap=(width-3*w)/2, stepY=149, y0=183, h=104;
   sequence.forEach(([title,body],i)=>{
@@ -169,7 +172,7 @@ function architecture(slide) {
   txt(slide,"Richiamo    −k(C)(W − W₀)",sum+17,391,out-sum-34,42,{size:23,bold:true,align:"center",color:color.navy,name:"stage-7-e"});
   txt(slide,"EI₀ − Dsv",sum-70,162,140,28,{size:19,align:"center",color:color.muted,name:"stage-4-input"});
   arrow(slide,sum-6,190,12,19,"down","stage-4-input-arrow");
-  rowList(slide,[["PD0 selezionato","k è costante"],["PD1 candidato","C modula anche k"]],left,520,585,47,true);
+  rowList(slide,[["PD0 selezionato","k è costante"],["PD1 candidato","C modula anche k"]],left,510,585,57,true);
 }
 
 function refsLine(spec) {
@@ -179,7 +182,7 @@ function refsLine(spec) {
 
 function footer(slide, spec, n) {
   block(slide,left,654,width,1,color.line);
-  const section=sections.findIndex((part)=>n<=part.end);
+  const section=sections.findIndex((part)=>spec.order<=part.end);
   sections.forEach((part,i)=>{
     block(slide,left+i*31,669,24,4,i===section?color.blue:color.line);
   });
@@ -195,8 +198,8 @@ function cover(slide, spec, n) {
   txt(slide,"UNIVERSITÀ DI PISA",left,53,900,31,{size:25,bold:true,color:color.navy});
   txt(slide,"Laurea Magistrale in Ingegneria Robotica e dell’Automazione",left,89,1050,33,{size:23,color:color.muted});
   txt(slide,"Insegnamento di Cibernetica Fisiologica",left,119,950,28,{size:20,color:color.muted});
-  txt(slide,"Modellazione dinamica degli effetti\ndella semaglutide sul peso corporeo",left,194,1140,150,{size:51,bold:true,color:color.navy,valign:"top"});
-  txt(slide,"e analisi della sicurezza durante e dopo il trattamento",left,350,1140,60,{size:35,color:color.navy});
+  txt(slide,"Modellazione e controllo del peso\ndurante e dopo la terapia con semaglutide",left,194,1140,150,{size:49,bold:true,color:color.navy,valign:"top"});
+  txt(slide,"Un approccio integrato PK/PD–Hall",left,350,1140,60,{size:35,color:color.navy});
   block(slide,left,464,width,1,color.line);
   txt(slide,"Alessio De Dato",left,481,560,45,{size:29,bold:true});
   txt(slide,"Prof. Alberto Landi e Prof. Paolo Piaggi",left,530,1000,36,{size:22,color:color.muted});
@@ -217,15 +220,18 @@ function notes(spec,i) {
 }
 
 async function body(slide,spec,i) {
-  const n=i+1;
+  const n=spec.original;
   const entries=equationEntries(spec,i);
-  const rows=spec.markerTable?markers:spec.rows;
+  const rows=spec.rows;
   switch(spec.kind){
     case "roadmap":
       roadmap(slide);
       break;
     case "architecture":
       architecture(slide);
+      break;
+    case "comparison":
+      table(slide,spec.headers,rows,left,197,width,65,21,[1.25,1,1,1,1]);
       break;
     case "matrix":
       rowList(slide,rows,left,199,width,91);
@@ -315,6 +321,7 @@ for(const [i,spec] of slides.entries()){
     txt(slide,spec.title,left,238,width,108,{size:65,bold:true,color:color.navy});
     txt(slide,"Alessio De Dato",left,357,width,45,{size:30,color:color.ink});
     txt(slide,"Università di Pisa · Cibernetica Fisiologica",left,414,width,37,{size:24,color:color.muted});
+    txt(slide,spec.takeaway,left,516,width,70,{size:25,color:color.navy});
     footer(slide,spec,n);
     continue;
   }
@@ -326,7 +333,7 @@ for(const [i,spec] of slides.entries()){
 }
 
 const pptx=await PresentationFile.exportPptx(pres);
-await pptx.save(path.join(work,scaleFactor===2?"canva_uhd.pptx":"draft.pptx"));
-await fs.writeFile(path.join(work,"editorial.json"), JSON.stringify({
+await pptx.save(path.join(work,short?"short.pptx":scaleFactor===2?"canva_uhd.pptx":"draft.pptx"));
+await fs.writeFile(path.join(work,short?"short.json":"editorial.json"), JSON.stringify({
   slides:slides.map((s,i)=>({...s, note:notes(s,i), equations:equationEntries(s,i)})), questions,bibliography,
 },null,2));
