@@ -1,5 +1,7 @@
 # Avvio, compilazione e riproduzione
 
+Per la consegna M00–M16 seguire l’[audit di esame](exam_release_audit.md). La sezione storica che esegue nuovamente calibrazione e analisi M10 è separata dalla verifica del modello congelato. Per riprodurre la consegna usare la calibrazione versionata e l’output separato in `build/exam`. Per le slide si veda la [procedura Office](../presentation/final_canva/QA_Report.md).
+
 Aprire la radice del repository sul ramo della consegna. Servono Git e Python 3.12 o 3.13. Dopo il clone, selezionare il ramo della pull request per riprodurre la sua revisione. Streamlit apre l’interfaccia in locale all’indirizzo `http://127.0.0.1:8501`.
 
 ## Windows · PowerShell
@@ -73,7 +75,7 @@ python -m scripts.build_m12 --output-dir build/replay/consegna
 
 Il fit M09 usa il protocollo archiviato sugli stessi dati STEP 1. L’analisi M10 verifica gli hash delle configurazioni congelate prima di iniziare. Calibrazione e M10 possono richiedere diversi minuti. Il build finale usa gli artefatti versionati per comporre i documenti, mentre il replay consente di controllare la riproducibilità di quegli artefatti.
 
-Confrontare JSON, CSV e figure con i corrispondenti artefatti della base M12 (`06033c0`). Per gli hash dei file di testo normalizzare i terminatori CRLF in LF. Per le figure distinguere identità del file e identità dei pixel dopo il rendering con lo stesso strumento. [Audit della consegna](final_audit.md)
+Confrontare JSON, CSV e figure con i corrispondenti artefatti della base M12 (`06033c0`). Per gli hash dei file di testo normalizzare i terminatori CRLF in LF. Per le figure distinguere identità del file e identità dei pixel dopo il rendering con lo stesso strumento. [Audit storico M12](final_audit.md)
 
 ## Replay M15–M16
 
